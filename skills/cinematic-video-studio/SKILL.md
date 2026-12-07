@@ -48,3 +48,15 @@ bash skills/cinematic-video-studio/scripts/walk-test.sh
 2. **Preserve mastered audio:** When patching video-only B-roll or clean-plates, stream-copy audio (`-c:a copy`) for zero sync drift, and verify `-16 LUFS` / `≤ -2 dBTP` via FFmpeg `loudnorm`.
 3. **Prefer real pixels over generative AI for cleanup:** On locked-tripod shots, use feathered clean-plates sampled from adjacent real fabric/wall rather than generative inpainting.
 4. **Never commit API keys:** `gpu-i2v-bridge.py` reads `COMFYUI_URL`, `FAL_KEY`, or `REPLICATE_API_TOKEN` strictly from environment variables.
+
+---
+
+## Agentic Multi-Shot Animation & Storyboarding (`HKUDS/ViMax`)
+
+- **Repository:** `https://github.com/HKUDS/ViMax` (MIT, Python 3.12 / `uv`)
+- **Best used for:** Animated cartoons, stylized explainers, and multi-shot Image-to-Video (`Idea2Video` / `Script2Video`) where character references and first/last keyframes must stay consistent across cuts (supports Seedance 2.0 Fast, MiniMax H3 Max, Google Omni, OpenRouter).
+- **Quick install (optional, separate from documentary finishing):**
+  ```bash
+  git clone https://github.com/HKUDS/ViMax.git ~/.tools/ViMax && cd ~/.tools/ViMax && uv sync
+  ```
+- **Rule:** Use ViMax for **animation, storyboards, and clearly labeled creative visuals** — never to fabricate real documentary footage (real documentary work stays in FFmpeg / MLT `melt` / OpenTimelineIO).
