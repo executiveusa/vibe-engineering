@@ -21,8 +21,10 @@ else
   echo "  [WARN] blender not installed yet (run install-studio.sh for 3D/Grease Pencil)"
 fi
 
+PY="${STUDIO_PYTHON:-python3}"
+
 # 2. Core Python cinema/audio/NLE modules
-python3 - << 'EOF'
+"$PY" - << 'EOF'
 required = [
     "opentimelineio", "faster_whisper", "soundfile", "noisereduce",
     "pyloudnorm", "pedalboard", "scenedetect", "pysubs2", "cv2", "PIL", "scipy"
