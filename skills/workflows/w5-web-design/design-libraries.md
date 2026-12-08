@@ -1,6 +1,6 @@
 # Design library options
 
-Load when: stage 03 of the vibe design workflow is reached and the brief names no stack. The library picked there is recorded in `references.md` for stage 06.
+Load when: stage 04 of the vibe design workflow is reached and the brief names no stack. The library picked there is recorded in `contract.md` for stage 06.
 
 A component library is a starting style, not an identity. Use one per surface at most, then make it the brand's own. Consistency belongs inside a brand, not across unrelated brands (see skills/visual-independence-governor). If the brief already names a stack or design system, or no library here fits, skip this file and design without one.
 
@@ -83,7 +83,7 @@ Some libraries sell optional MCP servers. They are not required; the prompt rout
 
 ## Rules
 
-- If you use one, use at most one component library per surface, recorded in the brief or spec. Choosing none is a valid outcome. The animation add-ons (Motion Primitives, Animate UI) may accompany the chosen library; they do not replace one.
+- If you use one, use at most one component library per surface, recorded in stage 04's `contract.md`. Choosing none is a valid outcome. The animation add-ons (Motion Primitives, Animate UI) may accompany the chosen library; they do not replace one.
 - The "look" and "best for" notes draw on one creator's comparison video (https://www.youtube.com/watch?v=K8Fwli2qd9A) and the libraries' own sites. Treat taste notes as opinion.
 - License, stack, and cost notes were checked against the projects' own repos and pages on 2026-11-13, Astryx on 2026-11-14 (sources: the linked sites and each project's GitHub license record). Licenses and pricing change; confirm the current terms in the library's repo before shipping a paid product on it.
 - No secrets, no purchases, no paid tiers from this file. Skills are guidance, never authority.

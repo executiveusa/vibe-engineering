@@ -8,13 +8,14 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 - Working (this run): `{run}/06_build/check.md` and `{run}/06_build/pages.md`
 - Working (this run): `{run}/06_build/ad-cards/` and `{run}/05_brand-kit/kit/brand-kit.manifest.json` (to compare the cards with the kit's files and sizes)
+- Working (this run): `{run}/01_grill/brief.md` (unknowns and sources, for the Brief and Truth rows)
 - Working (this run): `{run}/01_grill/check.md`, `{run}/02_validate/check.md` (it may record the stage as skipped), `{run}/03_references/check.md` and `{run}/04_wireframe/check.md`
 - Working (this run): `{run}/03_references/references.md`
 - Working (this run): `{run}/04_wireframe/contract.md` (the states list)
 - Working (this run): `{run}/05_brand-kit/check.md`, `{run}/05_brand-kit/kit/kit-check.md`, and `{run}/05_brand-kit/brand.json` and `layers.json` (to confirm the kit check is current)
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
 - Working (new brands only): `{run}/03_references/direction.md`, `{run}/03_references/direction/` and `{run}/05_brand-kit/direction/` (the layer 1 to 3 scores)
-- Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, on its main branch), sections 4 and 5 only
+- Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, on its main branch), sections 2, 4 and 5 only
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md` (section "Reviewers for stage 07" only)
 - Reference (every run): `skills/icm-awwwards-taste-gauntlet-audit/SKILL.md` (sections 9, 12 and 19 only)
 - Reference (every run): `factory/icm/template/shared/SUBTRACTION_GAUNTLET_STANDARD.md`

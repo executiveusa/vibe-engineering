@@ -19,8 +19,9 @@ Do NOT load: references, fonts, brand kit or build files; other stages' contract
 2. Look in the repo, site and files first. Never ask the owner for something they already show.
 3. Ask one question at a time, each with your recommended answer, until every project-lock field in landing-page-strategy.md has an answer or is marked unknown.
 4. Mark each answer: owner said, found (with the path or URL), or unknown. Never fill an unknown with a guess.
-5. Write two lines: new product or concept (stage 02 runs) or existing product (stage 02 is skipped); and new brand (creative direction runs in stages 03, 05 and 07) or existing brand.
-6. Read the brief back to the owner.
+5. Write who approves each stage: for client work, the client signs the logo in stage 05 and the owner says which of stages 01 to 04 the client also signs; otherwise the owner signs them all (the rule is in quality-bar.md, Authority).
+6. Write two lines: new product or concept (stage 02 runs) or existing product (stage 02 is skipped); and new brand (creative direction runs in stages 03, 05 and 07) or existing brand.
+7. Read the brief back to the owner.
 
 ## Outputs
 
@@ -28,4 +29,4 @@ Do NOT load: references, fonts, brand kit or build files; other stages' contract
 
 ## Check
 
-The owner reads the brief and says it is right. Write `{run}/01_grill/check.md`: first line `pass`, then the date and the owner's words; or `fail: <what is still open>`.
+The approver of stage 01, as the brief names, reads the brief and says it is right. Write `{run}/01_grill/check.md`: first line `pass`, then the date and the owner's words; or `fail: <what is still open>`.

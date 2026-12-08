@@ -24,4 +24,4 @@ Do NOT load: design references, brand files or build files.
 
 ## Check
 
-The owner answers proceed, reshape or stop. Record the answer in `{run}/02_validate/check.md`: `pass` for proceed, `fail: <reshape or stop, and why>` otherwise.
+The approver named in `{run}/01_grill/brief.md` answers proceed, reshape or stop. Record the answer in `{run}/02_validate/check.md`: `pass` for proceed, `fail: <reshape or stop, and why>` otherwise.
