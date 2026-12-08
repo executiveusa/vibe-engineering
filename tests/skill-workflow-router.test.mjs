@@ -20,7 +20,7 @@ test('nine existing workflows are indexed without loading procedure text', () =>
 
 test('source registry retains optional and quarantined upstream references', () => {
   const sources = listSkillSources();
-  assert.equal(sources.length, 56);
+  assert.equal(sources.length, 61);
   const local = sources.filter((source) => source.kind === 'in-repository');
   assert.equal(local.length, 33);
   for (const item of local) assert.ok(existsSync(item.path), item.path);
@@ -49,7 +49,7 @@ test('job evidence overrides generic stage match when a specialist task is named
 
 test('routing returns a bounded plan, never all skill bodies or external execution', () => {
   const packet = routeWorkflow({ workflowId: 'w5-web-design', request: 'impeccable design', builderModel: 'Codex' });
-  assert.ok(packet.steps.length <= 6);
+  assert.ok(packet.steps.length <= 7);
   assert.ok(packet.specialists.length <= 3);
   assert.ok(packet.specialists.find((source) => source.id === 'impeccable')?.activation === 'blocked');
   assert.deepEqual(packet.readOrder.slice(0, 3), ['AGENTS.md', 'ICMR.yaml', 'CONTEXT.md']);

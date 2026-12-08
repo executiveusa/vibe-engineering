@@ -1,6 +1,6 @@
 # Design library options
 
-Load when: reached from the Web design workflow's library step and a component library fits the brief.
+Load when: stage 06 of the vibe design workflow is reached, the brief names no stack, and a component library fits the brief.
 
 A component library is a starting style, not an identity. Use one per surface at most, then make it the brand's own. Consistency belongs inside a brand, not across unrelated brands (see skills/visual-independence-governor). If the brief already names a stack or design system, or no library here fits, skip this file and design without one.
 

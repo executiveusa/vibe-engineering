@@ -1,0 +1,30 @@
+# 01_grill - agree the brief with the owner
+
+One job: interview the owner until the brief, the main action and every open question are written down.
+
+Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+
+## Inputs
+
+- Working (this run): `{run}/` (create it), plus the live site, repo or files the owner names
+- Reference (every run): `skills/grill/SKILL.md`
+- Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md`
+
+Do NOT load: references, fonts, brand kit or build files; other stages' contracts; the quality bar.
+
+## Process
+
+1. Create `{run}/01_grill/` and write `brief.md` before the first question. Save it after every answer: the file, not the chat, is the record of the brief. Settled project terms still go where `skills/grill/SKILL.md` says.
+2. Look in the repo, site and files first. Never ask the owner for something they already show.
+3. Ask one question at a time, each with your recommended answer, until every project-lock field in landing-page-strategy.md has an answer or is marked unknown.
+4. Mark each answer: owner said, found (with the path or URL), or unknown. Never fill an unknown with a guess.
+5. Write one line: new product or concept (stage 02 runs), or existing product (stage 02 is skipped).
+6. Read the brief back to the owner.
+
+## Outputs
+
+- `brief.md` -> `{run}/01_grill/`
+
+## Check
+
+The owner reads the brief and says it is right. Write `{run}/01_grill/check.md`: first line `pass`, then the date and the owner's words; or `fail: <what is still open>`.

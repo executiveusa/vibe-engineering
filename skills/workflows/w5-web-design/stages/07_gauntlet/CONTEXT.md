@@ -1,0 +1,34 @@
+# 07_gauntlet - independent review before launch
+
+One job: reviewers who did not build it try to break it, and nothing moves to launch until every ship check passes.
+
+Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+
+## Inputs
+
+- Working (this run): `{run}/06_build/check.md` and `{run}/06_build/pages.md`
+- Working (this run): `{run}/03_references/references.md`
+- Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
+- Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md` (section "Reviewers for stage 07" only)
+- Reference (every run): `skills/icm-awwwards-taste-gauntlet-audit/SKILL.md` (sections 9, 12 and 19 only)
+- Reference (every run): `factory/icm/template/shared/SUBTRACTION_GAUNTLET_STANDARD.md`
+- Reference (every run): `skills/mobile-first-site-proof/SKILL.md`
+
+Do NOT load: the builder's notes or self-scores, other runs, the rest of the gauntlet skill.
+
+## Process
+
+1. The reviewer is not the builder, and a different model family where one is available (authority rules in quality-bar.md).
+2. Run Judge A and Judge B (section 12), the Krug test (section 9) and the Subtraction Gauntlet; take the reviewer roles from landing-page-strategy.md.
+3. Check the real pages in a browser at the review sizes in quality-bar.md, every state, with screenshots.
+4. Compare blind against the primary reference and name the one biggest gap (section 19).
+5. Record each ship-checklist row as pass or fail with its evidence. On any fail, return to stage 06 for that gap and any P0 or P1 finding only, then review again.
+
+## Outputs
+
+- `gauntlet.md` (every ship-checklist row, evidence, biggest gap, P0 to P2 findings) -> `{run}/07_gauntlet/`
+- screenshots -> `{run}/07_gauntlet/screens/`
+
+## Check
+
+The reviewer writes `{run}/07_gauntlet/check.md`: `pass` only when every ship-checklist row passes, otherwise `fail: <rows>`. Launch then goes through `skills/workflows/w4-ship-and-operate/WORKFLOW.md`.
