@@ -42,6 +42,50 @@ def _download_file(url: str, out_path: str) -> None:
 
 
 def generate_fal(image_path: str, prompt: str, out_path: str, model: str) -> int:
+"""
+Pluggable GPU Image-to-Video Bridge for Cinematic Video Studio.
+
+Supports real Image-to-Video generation via stdlib urllib (zero extra deps):
+  - Fal.ai GPU API (FAL_KEY) — e.g. Wan 2.1 / LTX-Video / Kling
+  - Replicate GPU API (REPLICATE_API_TOKEN)
+  - Self-hosted ComfyUI GPU server (COMFYUI_URL)
+
+Usage:
+  python3 gpu-i2v-bridge.py --status
+  python3 gpu-i2v-bridge.py --provider fal --image frame.png --prompt "gentle camera push-in" --out clip.mp4
+"""
+import argparse
+import base64
+import json
+import mimetypes
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+
+def _http_json(url: str, payload: dict | None = None, headers: dict | None = None, method: str = "GET") -> dict:
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _image_to_data_uri(path: str) -> str:
+    mime, _ = mimetypes.guess_type(path)
+    mime = mime or "image/png"
+    with open(path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode("ascii")
+    return f"data:{mime};base64,{b64}"
+
+
+def _download_file(url: str, out_path: str) -> None:
+    with urllib.request.urlopen(url, timeout=180) as resp, open(out_path, "wb") as out:
+        out.write(resp.read())
+
+
+def generate_fal(image_path: str, prompt: str, out_path: str, model: str) -> int:
     key = os.environ.get("FAL_KEY")
     if not key:
         print("Error: FAL_KEY not set.", file=sys.stderr)
@@ -102,21 +146,30 @@ def generate_comfyui(workflow_path: str, out_path: str) -> int:
         method="POST",
     )
     prompt_id = queued["prompt_id"]
-    while True:
+    deadline = time.time() + int(os.environ.get("COMFYUI_TIMEOUT_S", "1800"))
+    while time.time() < deadline:
         time.sleep(2)
         hist = _http_json(f"{base}/history/{prompt_id}", method="GET")
         if prompt_id in hist:
             outputs = hist[prompt_id].get("outputs", {})
             for node_out in outputs.values():
-                for item in node_out.get("gifs", []) + node_out.get("videos", []):
+                items = node_out.get("gifs", []) + node_out.get("videos", []) + node_out.get("images", [])
+                for item in items:
                     fname = item["filename"]
-                    sub = item.get("subfolder", "")
-                    ftype = item.get("type", "output")
-                    _download_file(f"{base}/view?filename={fname}&subfolder={sub}&type={ftype}", out_path)
+                    if not fname.lower().endswith((".mp4", ".webm", ".mov", ".gif", ".mkv")):
+                        continue
+                    query = urllib.parse.urlencode({
+                        "filename": fname,
+                        "subfolder": item.get("subfolder", ""),
+                        "type": item.get("type", "output"),
+                    })
+                    _download_file(f"{base}/view?{query}", out_path)
                     print(f"Saved ComfyUI I2V clip -> {out_path}")
                     return 0
             print("Error: ComfyUI completed with no video output.", file=sys.stderr)
             return 1
+    print("Error: timed out waiting for ComfyUI (set COMFYUI_TIMEOUT_S to wait longer).", file=sys.stderr)
+    return 1
 
 
 def check_status() -> int:
