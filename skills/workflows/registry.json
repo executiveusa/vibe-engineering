@@ -229,7 +229,7 @@
     },
     {
       "id": "w5-web-design",
-      "title": "Web and product design",
+      "title": "Vibe design (web, product and brand)",
       "stages": [
         "SPEC",
         "BUILD",
@@ -249,39 +249,57 @@
         "layout",
         "figma",
         "visual",
-        "dashboard"
+        "dashboard",
+        "brand kit",
+        "logo",
+        "wireframe",
+        "launch",
+        "redesign",
+        "landing page"
       ],
       "entry": "skills/workflows/w5-web-design/WORKFLOW.md",
       "steps": [
         {
-          "name": "Research comparable design references",
+          "name": "Grill the brief",
+          "skill": "grill",
+          "source": "skills/workflows/w5-web-design/stages/01_grill/CONTEXT.md",
+          "tool": "Capture file + one question at a time"
+        },
+        {
+          "name": "Validate a new concept",
+          "skill": "validation",
+          "source": "skills/workflows/w5-web-design/stages/02_validate/CONTEXT.md",
+          "tool": "Web research"
+        },
+        {
+          "name": "References and type",
           "skill": "research",
-          "source": "skills/workflows/w5-web-design/design-references.md",
-          "tool": "Inspo MCP / Refero"
+          "source": "skills/workflows/w5-web-design/stages/03_references/CONTEXT.md",
+          "tool": "godly.design / Awwwards / Refero MCP"
         },
         {
-          "name": "Define style and success bar",
-          "skill": "taste",
-          "source": "src/skills/index.mjs",
-          "tool": "Design brief"
+          "name": "Journey and wireframe",
+          "skill": "wireframe",
+          "source": "skills/workflows/w5-web-design/stages/04_wireframe/CONTEXT.md",
+          "tool": "Greyscale HTML or SVG"
         },
         {
-          "name": "Create the bounded interface",
-          "skill": "build",
-          "source": "src/skills/index.mjs",
-          "tool": "Existing UI stack"
+          "name": "Brand kit and launch pack",
+          "skill": "brand-kit",
+          "source": "skills/workflows/w5-web-design/stages/05_brand-kit/CONTEXT.md",
+          "tool": "brand-kit-builder- launch kit"
         },
         {
-          "name": "Run mobile, accessibility and journey proof",
-          "skill": "mobile-first-site-proof",
-          "source": "skills/mobile-first-site-proof/SKILL.md",
-          "tool": "Browser + screenshots"
+          "name": "Build and cook",
+          "skill": "cook",
+          "source": "skills/workflows/w5-web-design/stages/06_build/CONTEXT.md",
+          "tool": "Cook loop with fresh critics"
         },
         {
-          "name": "Obtain independent taste review",
-          "skill": "project-review",
-          "source": "skills/project-review/SKILL.md",
-          "tool": "Separate model critic"
+          "name": "Gauntlet",
+          "skill": "icm-awwwards-taste-gauntlet-audit",
+          "source": "skills/workflows/w5-web-design/stages/07_gauntlet/CONTEXT.md",
+          "tool": "Separate reviewer + browser"
         }
       ],
       "specialists": [
@@ -296,7 +314,11 @@
         "native-feel",
         "stageshow",
         "wondel-ux",
-        "awwwards-mcp"
+        "awwwards-mcp",
+        "godly",
+        "rea",
+        "replica-skill",
+        "leonxlnx-taste"
       ]
     },
     {
@@ -694,6 +716,51 @@
       "kind": "mcp",
       "status": "optional",
       "warning": "Source commit 0560b94e646db37edcdba5249beeabf8c58ba6c7 (v1.20.0); companion nine skills at https://github.com/INSANE0777/awwwards-skills tag skills-v2026.11.16. Source code MIT; Awwwards content personal/non-commercial inspiration only. No auto-execution, crawling, captures, installation or copying; use one relevant upstream skill on demand."
+    },
+    {
+      "id": "godly",
+      "title": "Godly (website inspiration)",
+      "url": "https://godly.design/",
+      "workflow": "w5-web-design",
+      "kind": "inspiration",
+      "status": "reference",
+      "warning": "Owner's first reference stop. Not reachable from the agent sandbox proxy on 2026-12-08; open it in an allowed browser lane or ask the owner for links. Do not scrape."
+    },
+    {
+      "id": "awwwards-best-fonts",
+      "title": "Awwwards best fonts collection",
+      "url": "https://www.awwwards.com/awwwards/collections/best-fonts/",
+      "workflow": "w5-web-design",
+      "kind": "inspiration",
+      "status": "reference",
+      "warning": "Type shortlist source for stage 03. Not reachable from the agent sandbox proxy on 2026-12-08. Record each face's licence before use."
+    },
+    {
+      "id": "rea",
+      "title": "rea (reverse-engineer anything)",
+      "url": "https://github.com/morluto/rea",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "optional",
+      "warning": "Commit 29b93d8, MIT. Study flows and structure only, on public pages or the owner's own products; its disclaimer forbids reproducing protected code or assets. Not installed; install needs owner approval."
+    },
+    {
+      "id": "replica-skill",
+      "title": "Replica skill (clean-room app rebuild)",
+      "url": "https://github.com/Jakeschincariol/replica-skill",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "optional",
+      "warning": "Commit 77c9436, MIT. Recon and architect steps for flows only; rebuilds what an app does, never what it owns. Not installed; install needs owner approval."
+    },
+    {
+      "id": "leonxlnx-taste",
+      "title": "Leonxlnx taste-skill (principles adapted)",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": "Commit 952435f, MIT. High-level principles rewritten in w5-web-design/_shared/taste-principles.md for generating options only; never a judge; its scripts and style rules are not used."
     }
   ],
   "review": {
@@ -1037,7 +1104,7 @@
   ],
   "sourceCoverage": {
     "inRepositorySkills": 33,
-    "externalReferences": 23,
+    "externalReferences": 28,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
   }

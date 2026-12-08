@@ -11,4 +11,4 @@ Load order: this file only. Open a step's source only when you reach that step.
 
 ## Gate
 
-Keep rollback ready. No release without a recorded proof receipt.
+Keep rollback ready. No release without a recorded proof receipt. For a vibe design (W5) run, the receipt and the owner's yes to launch are defined in `skills/workflows/w5-web-design/_shared/runs.md` (Handoff to launch); release only the commit the receipt names.

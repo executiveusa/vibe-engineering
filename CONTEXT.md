@@ -32,7 +32,8 @@ This repository is the Client Zero implementation of Vibe Engineering: public st
 | Understand global generated-project law | `factory/icm/template/shared/VIBE_HOUSE_STANDARD.md` |
 | Understand Heart & Soul design doctrine | `factory/icm/template/shared/HEART_AND_SOUL_STANDARD.md` |
 | Understand House architecture | `docs/architecture/VIBE-HOUSE-ARCHITECTURE.md`, `ARCHITECTURE.md` |
-| Understand public voice and design | `DESIGN.md`, `docs/BRAND.md`, then `src/` |
+| Design, build or launch a website, app or brand (any project) | `skills/workflows/INDEX.md`, then Vibe design (`skills/workflows/w5-web-design/WORKFLOW.md`) |
+| Understand this repository's own public voice and design | `DESIGN.md`, `docs/BRAND.md`, then `src/` |
 | Understand studio law | `docs/STUDIO-SYSTEM-PROMPT.md`, `docs/GOVERNANCE.md` |
 | Start another repository with current Vibe | `docs/PROJECT-START-PROMPT.md`, `docs/INSTALL.md` |
 | Create a governed project | `factory/icm/README.md`, then `npm run factory:new` |
