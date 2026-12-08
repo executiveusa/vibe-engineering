@@ -11,14 +11,14 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Reference (every run): `skills/workflows/w5-web-design/design-references.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
 - Reference (every run): `skills/visual-independence-governor/SKILL.md` (sections 4 and 5 only)
-- Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, branch as in stage 05's Inputs), sections "Non-negotiable sequence", 1, 2 and "Human territory selection" only, and studio/_system/skills/creative-direction/SKILL.md in the same repository
+- Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, branch `main`), sections "Non-negotiable sequence", 1, 2 and "Human territory selection" only, and studio/_system/skills/creative-direction/SKILL.md in the same repository
 - Reference (only when the brief names no stack): `skills/workflows/w5-web-design/design-libraries.md`
 
 Do NOT load: the quality bar, cook, the gauntlet skills, other runs' references.
 
 ## Process
 
-1. For a new brand, first run layers 1 and 2 of the creative direction contract: write the governing idea and the distinctiveness test to `{run}/03_references/direction/`, have a critic who did not write them score them at the contract's thresholds, and let the owner pick one territory. Record it in `{run}/03_references/direction.md`. Search, references and type then stay inside that territory.
+1. For a new brand (as the brief says), first run layers 1 and 2 of the creative direction contract: the governing idea, then three bounded territories, each with its distinctiveness test. Use the contract's own file names and schemas, stored in `{run}/03_references/direction/` in place of the studio's `10_strategy/`; have a critic who did not write them score them at the contract's thresholds, and let the owner pick one territory. Record it in `{run}/03_references/direction.md`. Search, references and type then stay inside that territory.
 2. Name the kind of business and the one main action from the brief (taste-principles.md).
 3. Search in the order design-references.md gives. Collect 6 to 10 candidates that fit this kind and audience, each with its URL and one line on what it does well.
 4. Share them as links, a few at a time. Ask what the owner likes and dislikes in each, and write the answers down.

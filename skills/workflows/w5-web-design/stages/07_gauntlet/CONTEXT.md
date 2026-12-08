@@ -13,7 +13,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Working (this run): `{run}/04_wireframe/contract.md` (the states list)
 - Working (this run): `{run}/05_brand-kit/check.md` and `{run}/05_brand-kit/kit/kit-check.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
-- Working (new brands only): `{run}/03_references/direction.md` and `{run}/05_brand-kit/direction/`
+- Working (new brands only): `{run}/03_references/direction.md`, `{run}/03_references/direction/` and `{run}/05_brand-kit/direction/` (the layer 1 to 3 scores)
 - Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, branch as in stage 05's Inputs), sections 4 and 5 only
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md` (section "Reviewers for stage 07" only)
 - Reference (every run): `skills/icm-awwwards-taste-gauntlet-audit/SKILL.md` (sections 9, 12 and 19 only)

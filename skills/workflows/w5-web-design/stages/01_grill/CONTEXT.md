@@ -19,7 +19,7 @@ Do NOT load: references, fonts, brand kit or build files; other stages' contract
 2. Look in the repo, site and files first. Never ask the owner for something they already show.
 3. Ask one question at a time, each with your recommended answer, until every project-lock field in landing-page-strategy.md has an answer or is marked unknown.
 4. Mark each answer: owner said, found (with the path or URL), or unknown. Never fill an unknown with a guess.
-5. Write one line: new product or concept (stage 02 runs), or existing product (stage 02 is skipped).
+5. Write two lines: new product or concept (stage 02 runs) or existing product (stage 02 is skipped); and new brand (creative direction runs in stages 03, 05 and 07) or existing brand.
 6. Read the brief back to the owner.
 
 ## Outputs
