@@ -6,8 +6,8 @@ Sources are named per line. The full texts stay where they are; open one only wh
 
 ## Authority
 
-- The owner is the person who commissioned the run. When the work is for a client, the client approves the logo in stage 05 and the owner records their words.
-- The owner approves stages 01, 02 (when it runs), 03, 04 and 05, and says yes before anything is published, deployed or paid for, ad spend included.
+- The owner is the person who commissioned the run. For client work, the client always approves the logo in stage 05; the owner writes in `{run}/01_grill/brief.md` which of stages 01 to 04 the client also signs, and records the client's words in those stages' `check.md`.
+- Otherwise the owner approves stages 01, 02 (when it runs), 03, 04 and 05. The owner always says yes before anything is published, deployed or paid for, ad spend included.
 - Stages 06 and 07 are passed only by agents that did not build the work, a different model family where one is available.
 - Sub-agents may research, generate options and critique. They never pass their own work and never message the owner.
 
@@ -73,4 +73,4 @@ One fail is a hold. No average covers a fail. Stage 07's reviewer records each r
 | Accessibility        | Text contrast 4.5:1 (3:1 large); targets 44x44 px; keyboard and visible focus; labels; alt text; reduced motion; 200% zoom holds                                           |
 | Brand kit            | `{run}/05_brand-kit/kit/kit-check.md` and `{run}/05_brand-kit/check.md` both pass                                                                                          |
 | Launch assets        | The finished ad cards in `{run}/06_build/ad-cards/` match the kit's sizes, use the kit's logo files and the final copy, and pass the Truth and Bans rows                   |
-| Owner approvals      | Stages 01 to 05 carry the owner's approval in their `check.md`; the owner's yes to launch comes after stage 07, in W4                                                      |
+| Approvals            | Stages 01 to 05 carry the named approver's words in their `check.md`; the owner's yes to launch comes after stage 07, in W4                                                |

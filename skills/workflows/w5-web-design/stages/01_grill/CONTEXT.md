@@ -6,7 +6,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 ## Inputs
 
-- Working (this run): `{run}/` (create it), plus the live site, repo or files the owner names
+- Source (read only, not a Working input, so later changes to it never make this stage stale): the live site, repo or files the owner names
 - Reference (every run): `skills/grill/SKILL.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md`
 - Reference (every run, read once at the start of the run): `docs/governance/DIGITAL-PRINCIPLES.md`
@@ -15,7 +15,7 @@ Do NOT load: references, fonts, brand kit or build files; other stages' contract
 
 ## Process
 
-1. Create `{run}/01_grill/` and write `brief.md` before the first question. Save it after every answer: the file, not the chat, is the record of the brief. Settled project terms still go where `skills/grill/SKILL.md` says.
+1. Create `{run}/01_grill/` (where `{run}` lives, including for a business with no repository yet, is in runs.md) and write `brief.md` before the first question. Save it after every answer: the file, not the chat, is the record of the brief. Settled project terms still go where `skills/grill/SKILL.md` says.
 2. Look in the repo, site and files first. Never ask the owner for something they already show.
 3. Ask one question at a time, each with your recommended answer, until every project-lock field in landing-page-strategy.md has an answer or is marked unknown.
 4. Mark each answer: owner said, found (with the path or URL), or unknown. Never fill an unknown with a guess.

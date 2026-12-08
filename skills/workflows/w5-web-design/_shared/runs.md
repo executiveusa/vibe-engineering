@@ -6,7 +6,7 @@ Every stage of the vibe design workflow reads this file for paths and for how a 
 
 - `{run}` means `design/runs/<YYYY-MM-DD>-<slug>/` in the target project, where `<slug>` is the project or page name in lowercase words joined by hyphens.
 - Paths that start with `skills/`, `factory/` or `docs/` are in this repository; `{run}` paths are in the target project.
-- A new business may have no project repository yet. Stage 06 then starts by creating one, private, and the run folder moves into it.
+- A new business may have no project repository yet. Stage 01 then creates one, private, named `<slug>`, and `{run}` lives in it from the start; stage 06 builds in the same repository.
 - The cook loop works in `{run}/06_build/cook/` (its `BRIEF.md`, `ROUNDS.md` and side-by-side images).
 
 ## Verdicts

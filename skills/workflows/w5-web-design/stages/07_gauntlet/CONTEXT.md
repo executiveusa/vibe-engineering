@@ -7,7 +7,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 ## Inputs
 
 - Working (this run): `{run}/06_build/check.md` and `{run}/06_build/pages.md`
-- Working (this run): `{run}/06_build/ad-cards/`
+- Working (this run): `{run}/06_build/ad-cards/` and `{run}/05_brand-kit/kit/brand-kit.manifest.json` (to compare the cards with the kit's files and sizes)
 - Working (this run): `{run}/01_grill/check.md`, `{run}/02_validate/check.md` (it may record the stage as skipped), `{run}/03_references/check.md` and `{run}/04_wireframe/check.md`
 - Working (this run): `{run}/03_references/references.md`
 - Working (this run): `{run}/04_wireframe/contract.md` (the states list)

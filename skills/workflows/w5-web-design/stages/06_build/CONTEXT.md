@@ -19,7 +19,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Reference (every run): `skills/human-voice/SKILL.md`
 - Reference (every run): `skills/stop-slop/SKILL.md`
 
-Do NOT load: other runs, the gauntlet skills, `skills/workflows/w5-web-design/design-libraries.md` (stage 03 already chose any library).
+Do NOT load: other runs, the gauntlet skills, the files in `skills/cook/references/` (this contract and quality-bar.md already give the targets, critics and stop check), `skills/workflows/w5-web-design/design-libraries.md` (stage 03 already chose any library).
 
 ## Process
 
