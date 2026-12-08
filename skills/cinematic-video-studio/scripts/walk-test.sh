@@ -21,7 +21,8 @@ else
   echo "  [WARN] blender not installed yet (run install-studio.sh for 3D/Grease Pencil)"
 fi
 
-PY="${STUDIO_PYTHON:-python3}"
+PY="${STUDIO_PYTHON:-${STUDIO_VENV_DIR:-$HOME/.venvs/cinematic-video-studio}/bin/python}"
+[ -x "$PY" ] || PY="python3"
 
 # 2. Core Python cinema/audio/NLE modules
 "$PY" - << 'EOF'
@@ -45,7 +46,7 @@ ffmpeg -y -f lavfi -i color=c=black:s=640x360:d=1 -f lavfi -i anullsrc=r=48000:c
   -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart "$TMP_DIR/test.mp4" -loglevel error
 echo "  [PASS] functional: 1s H.264 +faststart render"
 
-python3 - "$TMP_DIR" << 'EOF'
+"$PY" - "$TMP_DIR" << 'EOF'
 import sys, opentimelineio as otio
 out = f"{sys.argv[1]}/walk_test.otio"
 tl = otio.schema.Timeline(name="WalkTest")
