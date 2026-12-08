@@ -11,7 +11,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Reference (every run): `skills/workflows/w5-web-design/design-references.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
 - Reference (every run): `skills/visual-independence-governor/SKILL.md` (sections 4 and 5 only)
-- Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, branch `main`), sections "Non-negotiable sequence", 1, 2 and "Human territory selection" only, and studio/_system/skills/creative-direction/SKILL.md in the same repository
+- Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, on its main branch), sections "Non-negotiable sequence", 1, 2 and "Human territory selection" only, and studio/_system/skills/creative-direction/SKILL.md in the same repository
 - Reference (only when the brief names no stack): `skills/workflows/w5-web-design/design-libraries.md`
 
 Do NOT load: the quality bar, cook, the gauntlet skills, other runs' references.
