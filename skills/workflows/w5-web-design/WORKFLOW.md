@@ -5,13 +5,9 @@ Input: an owner request and whatever already exists. Output: a built surface wit
 
 This file only routes. Rules live in `_shared/`; each stage's job lives in its own `CONTEXT.md`. Open one stage at a time and only what its Inputs list.
 
-## Where a run lives
+## Run files
 
-- `{run}` in every stage contract means `design/runs/<YYYY-MM-DD>-<slug>/` in the target project, where `<slug>` is the project or page name in lowercase words joined by hyphens.
-- Paths that start with `skills/`, `factory/` or `docs/` are in this repository; `{run}` paths are in the target project.
-- A stage has passed when the first line of its `check.md` is `pass` or starts with `pass:`.
-- The run's status is the last stage in an unbroken line of passed stages from 01. The next stage is the one to work on; its `check.md`, if it has one, says why it is held.
-- A pass is stale when any earlier stage it read from has changed or failed since. Redo the stale stage, and every stage after it, before going on.
+Paths, the verdict format, status and stale passes are in [\_shared/runs.md](_shared/runs.md).
 
 ## Stages
 
@@ -29,6 +25,7 @@ After 07 passes, launch continues in [W4 ship and operate](../w4-ship-and-operat
 
 ## Shared rules (read when a stage names them)
 
+- [\_shared/runs.md](_shared/runs.md): run paths, verdict format, status and stale passes.
 - [\_shared/quality-bar.md](_shared/quality-bar.md): authority (who approves what), bans, rulings and the ship checklist.
 - [\_shared/taste-principles.md](_shared/taste-principles.md): generating options without defaults; never a judge.
 - [\_shared/landing-page-strategy.md](_shared/landing-page-strategy.md): project lock, conversion contract, CTA rules, reviewers.

@@ -2,7 +2,7 @@
 
 One job: produce the vector logo, colour, type and launch assets the build and the launch need.
 
-Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 ## Inputs
 
@@ -10,20 +10,23 @@ Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-de
 - Working (this run): `{run}/03_references/type.md`
 - Working (this run): `{run}/04_wireframe/contract.md` (headings and buttons for the ad-card headlines)
 - Reference (every run): `skills/workflows/w5-web-design/_shared/brand-kit.md`
+- Reference (every run, outside this repository): the launch kit README, https://github.com/executiveusa/brand-kit-builder-/tree/main/kits/launch-kit (branch launch-kit until its pull request merges)
+- Reference (new brands only, outside this repository): studio/_system/contracts/CREATIVE_DIRECTION.md in the same repository
 
 Do NOT load: the wireframe drawing, cook or gauntlet files.
 
 ## Process
 
-1. Open the launch kit's `README.md` at https://github.com/executiveusa/brand-kit-builder-/tree/main/kits/launch-kit and follow its W5 paths.
+1. Open the launch kit README listed in Inputs and follow its W5 paths.
 2. Get the logo master as brand-kit.md's master logo rule says: the client's original as filled paths, or a redraw traced into `layers.json` with `logo_source.kind` set to `redraw` and no `approved_by` yet.
-3. For a new brand, run the governing-idea and distinctiveness layers in `studio/_system/contracts/CREATIVE_DIRECTION.md` of that repository; the owner picks the territory.
+3. For a new brand, run the governing-idea and distinctiveness layers in CREATIVE_DIRECTION.md and write the territories, scores and the owner's pick to `{run}/05_brand-kit/direction.md`.
 4. Write `brand.json` (colours with roles, contrast pairs, lockups, fonts from `type.md`, headlines from the contract, `logo_source`) and `layers.json`, then run the generator into `{run}/05_brand-kit/kit/`.
 5. Run its checker, which writes `{run}/05_brand-kit/kit/kit-check.md`. Fix and rerun until its first line is `pass`; never edit the checker.
-6. Show the owner the contact sheet and the logo in every colour version. For a redraw, show the original beside it; once they approve, add their name to `logo_source.approved_by` and run the checker again.
+6. Show the person who approves the logo (quality-bar.md, Authority) the contact sheet and the logo in every colour version. For a redraw, show the original beside it; once they approve, add their name to `logo_source.approved_by` and run the checker again.
 
 ## Outputs
 
+- `direction.md` (new brands only) -> `{run}/05_brand-kit/`
 - `brand.json` and `layers.json` (with `logo_source`: original or redraw, and who approved it) -> `{run}/05_brand-kit/`
 - the kit folder (every file the README lists) with its `kit-check.md` -> `{run}/05_brand-kit/kit/`
 

@@ -4,11 +4,11 @@ What stage 05 must deliver for every product, so it can launch without a designe
 
 ## Where the tool and its rules live
 
-The generator and its checker live in the owner's brand kit repository (PARÉ), https://github.com/executiveusa/brand-kit-builder-, folder `kits/launch-kit/`. Its `README.md` is the one home for the commands, the input fields, the full list of files and sizes (with the Meta and Google pages they were read from), the redraw steps and the paths for a W5 run. Read it there; do not copy its tables here. The governing-idea and distinctiveness layers are `studio/_system/contracts/CREATIVE_DIRECTION.md` in the same repository. Use its default branch and record the commit in `{run}/05_brand-kit/kit/kit-check.md`. If that repository is unreachable, stop the stage and tell the owner; do not hand-draw a substitute kit.
+The generator and its checker live in the owner's brand kit repository (PARÉ), https://github.com/executiveusa/brand-kit-builder-, folder `kits/launch-kit/`. Its `README.md` is the one home for the commands, the input fields, the full list of files and sizes (with the Meta and Google pages they were read from), the redraw steps and the paths for a W5 run. Read it there; do not copy its tables here. The governing-idea and distinctiveness layers are `studio/_system/contracts/CREATIVE_DIRECTION.md` in the same repository. Use its default branch (branch `launch-kit` until that pull request merges) and record the commit in `{run}/05_brand-kit/kit/kit-check.md`. If that repository is unreachable, stop the stage and tell the owner; do not hand-draw a substitute kit.
 
 ## Master logo rule
 
-The master logo is vector: filled paths only, no embedded raster image, no live text, no strokes. A generated raster image is never the master (PARÉ quality law). This rule is repeated in the README on purpose, because each repository must stand alone. When the client has original artwork, use it; when only a small raster exists, redraw it as described in the README and leave it unapproved until the client compares it with the original.
+The master logo is vector: filled paths only, no embedded raster image, no live text, no strokes. A generated raster image is never the master (PARÉ quality law). This rule is repeated in the README on purpose, because each repository must stand alone; for this workflow, this file is its home. When the client has original artwork, use it; when only a small raster exists, redraw it as described in the README and leave it unapproved until the person who approves the logo (quality-bar.md, Authority) compares it with the original.
 
 ## What the kit covers
 

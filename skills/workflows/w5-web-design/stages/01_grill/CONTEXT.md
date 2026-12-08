@@ -2,7 +2,7 @@
 
 One job: interview the owner until the brief, the main action and every open question are written down.
 
-Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 ## Inputs
 

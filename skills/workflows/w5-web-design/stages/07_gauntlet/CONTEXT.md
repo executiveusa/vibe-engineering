@@ -2,7 +2,7 @@
 
 One job: reviewers who did not build it try to break it, and nothing moves to launch until every ship check passes.
 
-Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 ## Inputs
 
@@ -31,4 +31,4 @@ Do NOT load: the builder's notes or self-scores, other runs, the rest of the gau
 
 ## Check
 
-The reviewer writes `{run}/07_gauntlet/check.md`: `pass` only when every ship-checklist row passes, otherwise `fail: <rows>`. Launch then goes through `skills/workflows/w4-ship-and-operate/WORKFLOW.md`.
+The reviewer writes `{run}/07_gauntlet/check.md`: `pass` only when every ship-checklist row passes, otherwise `fail: <rows>`. Launch then goes through `skills/workflows/w4-ship-and-operate/WORKFLOW.md`, with `gauntlet.md` as its proof receipt.

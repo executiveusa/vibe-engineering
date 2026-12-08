@@ -2,14 +2,15 @@
 
 One job: build the approved wireframe in the locked direction and loop it against the references until fresh critics say it holds up.
 
-Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 ## Inputs
 
 - Working (this run): `{run}/01_grill/brief.md`
 - Working (this run): `{run}/03_references/references.md`
 - Working (this run): `{run}/04_wireframe/contract.md`
-- Working (this run): `{run}/05_brand-kit/kit/`
+- Working (this run): `{run}/04_wireframe/wireframe.html` or `wireframe.svg`
+- Working (this run): `{run}/05_brand-kit/kit/brand-kit.manifest.json` (open the kit files it names only when placing them)
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
 - Reference (every run): `skills/cook/PROVENANCE.md`
@@ -24,14 +25,14 @@ Do NOT load: other runs, the gauntlet skills, `skills/workflows/w5-web-design/de
 1. Write all the copy from the brief and contract only, then run it through human-voice and stop-slop.
 2. For each open visual choice, generate three options with taste-principles.md and pick by the primary reference, not by taste.
 3. Build in the project's own stack (or the library recorded in `references.md`), using the kit's files, never redrawn copies. Finish the ad cards' headlines from the final copy.
-4. Run the cook loop under the guardrails in PROVENANCE.md: shots are the locked references at the review sizes in quality-bar.md, the time cap and budget are written in `cook/BRIEF.md` first, and critics are fresh agents that see only the side-by-side images and the rubric.
+4. Run the cook loop under the guardrails in PROVENANCE.md: shots are the locked references at the review sizes in quality-bar.md, the time cap and budget are written in `{run}/06_build/cook/BRIEF.md` first, and critics are fresh agents that see only the side-by-side images and the rubric.
 5. Stop at cook's stop check or the time cap, whichever comes first.
 
 ## Outputs
 
 - the built pages, at the paths the project's stack uses, listed in `{run}/06_build/pages.md` with their local or preview URL
-- `ROUNDS.md` and the latest side-by-side images, copied from `cook/` to `{run}/06_build/`
+- `BRIEF.md`, `ROUNDS.md` and the latest side-by-side images -> `{run}/06_build/cook/`
 
 ## Check
 
-A critic who did not build the pages reads the latest round in `ROUNDS.md` and writes `{run}/06_build/check.md`: `pass` with the round number when every dimension is at or above the bar by the critics' median, or `fail: <dimension below the bar>`. The builder's own score never counts.
+A critic who did not build the pages reads the latest round in `{run}/06_build/cook/ROUNDS.md` and writes `{run}/06_build/check.md`: `pass` with the round number when every dimension is at or above the bar by the critics' median, or `fail: <dimension below the bar>`. The builder's own score never counts.

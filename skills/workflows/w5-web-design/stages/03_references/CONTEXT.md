@@ -2,7 +2,7 @@
 
 One job: show the owner strong real references and typefaces, let them choose, and lock one direction before any wireframe.
 
-Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 ## Inputs
 

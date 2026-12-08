@@ -76,3 +76,10 @@ test('registry step names match the stage names in WORKFLOW.md', () => {
   const steps = registry.workflows.find((w) => w.id === 'w5-web-design').steps.map((s) => s.name);
   assert.deepEqual(steps, tableNames);
 });
+
+test('every stage reads run paths and the verdict format from one file', () => {
+  const runs = read(`${w5}/_shared/runs.md`);
+  assert.match(runs, /A pass is stale/);
+  for (const stage of stages)
+    assert.match(read(`${w5}/stages/${stage}/CONTEXT.md`), /_shared\/runs\.md/, stage);
+});

@@ -2,7 +2,7 @@
 
 One job: run a new product or concept through Proven-Better-New and then the MVP cut, before design time is spent.
 
-Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 ## Inputs
 

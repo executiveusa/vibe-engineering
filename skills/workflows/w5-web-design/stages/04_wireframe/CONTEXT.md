@@ -2,7 +2,7 @@
 
 One job: draft the user journey, the conversion contract, the headings and buttons, and a grey wireframe before any styling.
 
-Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-design/WORKFLOW.md` (Where a run lives).
+Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 
 ## Inputs
 
@@ -21,7 +21,7 @@ Do NOT load: the quality bar, brand kit, cook, colour or type files.
 3. Plan the page as screens: one idea per section, its proof, its picture.
 4. Write the headings and button labels from the brief only; they also feed the ad-card headlines in stage 05.
 5. Where a reference's flow or structure is worth reusing, study it under the rules in design-references.md. Note what was borrowed.
-6. Draft the wireframe in greyscale (HTML or SVG) at the desktop and mobile review sizes in `_shared/quality-bar.md`, with labelled placeholders for missing facts and pictures.
+6. Draft the wireframe in greyscale (HTML or SVG) at the review sizes, 1440x900 desktop and 390x844 mobile (the real-render row of `_shared/quality-bar.md`), with labelled placeholders for missing facts and pictures.
 
 ## Outputs
 

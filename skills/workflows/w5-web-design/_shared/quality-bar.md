@@ -6,6 +6,7 @@ Sources are named per line. The full texts stay where they are; open one only wh
 
 ## Authority
 
+- The owner is the person who commissioned the run. When the work is for a client, the client approves the logo in stage 05 and the owner records their words.
 - The owner approves stages 01, 02 (when it runs), 03, 04 and 05, and says yes before anything is published, deployed or paid for, ad spend included.
 - Stages 06 and 07 are passed only by agents that did not build the work, a different model family where one is available.
 - Sub-agents may research, generate options and critique. They never pass their own work and never message the owner.
