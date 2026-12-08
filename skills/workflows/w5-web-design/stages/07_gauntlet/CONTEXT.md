@@ -7,7 +7,8 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 ## Inputs
 
 - Working (this run): `{run}/06_build/check.md` and `{run}/06_build/pages.md`
-- Working (this run): `{run}/01_grill/check.md` and `{run}/03_references/references.md`
+- Working (this run): `{run}/01_grill/check.md`, `{run}/02_validate/check.md` (it may record the stage as skipped), `{run}/03_references/check.md` and `{run}/04_wireframe/check.md`
+- Working (this run): `{run}/03_references/references.md`
 - Working (this run): `{run}/04_wireframe/contract.md` (the states list)
 - Working (this run): `{run}/05_brand-kit/check.md` and `{run}/05_brand-kit/kit/kit-check.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
@@ -20,7 +21,7 @@ Do NOT load: the builder's notes or self-scores, other runs, the rest of the gau
 
 ## Process
 
-1. Confirm you are not the builder, as the Authority section of quality-bar.md requires; it is the rule's home.
+1. Confirm you are not the builder named in `pages.md`, as the Authority section of quality-bar.md requires; it is the rule's home. Review the commit named in `pages.md`.
 2. Run Judge A and Judge B (section 12), the Krug test (section 9) and the Subtraction Gauntlet; take the reviewer roles from landing-page-strategy.md.
 3. Check the real pages in a browser at the review sizes in quality-bar.md, every state, with screenshots.
 4. Compare blind against the primary reference and name the one biggest gap (section 19).
@@ -28,7 +29,7 @@ Do NOT load: the builder's notes or self-scores, other runs, the rest of the gau
 
 ## Outputs
 
-- `gauntlet.md` (every ship-checklist row, evidence, biggest gap, P0 to P2 findings) -> `{run}/07_gauntlet/`
+- `gauntlet.md` (the target project's commit reviewed, every ship-checklist row, evidence, biggest gap, P0 to P2 findings) -> `{run}/07_gauntlet/`
 - screenshots -> `{run}/07_gauntlet/screens/`
 
 ## Check

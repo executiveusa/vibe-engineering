@@ -4,7 +4,7 @@ What stage 05 must deliver for every product, so it can launch without a designe
 
 ## Where the tool and its rules live
 
-The generator and its checker live in the owner's brand kit repository (PARÉ), https://github.com/executiveusa/brand-kit-builder-, folder `kits/launch-kit/`. Its `README.md` is the one home for the commands, the input fields, the full list of files and sizes (with the Meta and Google pages they were read from), the redraw steps and the paths for a W5 run. Read it there; do not copy its tables here. The governing-idea and distinctiveness layers are `studio/_system/contracts/CREATIVE_DIRECTION.md` in the same repository. Use its default branch (branch `launch-kit` until that pull request merges) and record the commit in `{run}/05_brand-kit/kit/kit-check.md`. If that repository is unreachable, stop the stage and tell the owner; do not hand-draw a substitute kit.
+The generator and its checker live in the owner's brand kit repository (PARÉ), https://github.com/executiveusa/brand-kit-builder-, folder `kits/launch-kit/`. Its `README.md` is the one home for the commands, the input fields, the full list of files and sizes (with the Meta and Google pages they were read from), the redraw steps and the paths for a W5 run. Read it there; do not copy its tables here. The governing-idea and distinctiveness layers are `studio/_system/contracts/CREATIVE_DIRECTION.md` in the same repository. Use branch `launch-kit` until the launch kit pull request merges, then `main`, and record the commit in `{run}/05_brand-kit/kit/kit-check.md`. If that repository is unreachable, stop the stage and tell the owner; do not hand-draw a substitute kit.
 
 ## Master logo rule
 

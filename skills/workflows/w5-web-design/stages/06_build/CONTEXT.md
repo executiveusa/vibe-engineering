@@ -31,7 +31,7 @@ Do NOT load: other runs, the gauntlet skills, `skills/workflows/w5-web-design/de
 
 ## Outputs
 
-- the built pages, at the paths the project's stack uses, listed in `{run}/06_build/pages.md` with their local or preview URL
+- the built pages, at the paths the project's stack uses, listed in `{run}/06_build/pages.md` with their local or preview URL, the target project's commit they were built at, and the builder (person, or agent and model)
 - `BRIEF.md`, `ROUNDS.md` and the latest side-by-side images -> `{run}/06_build/cook/`
 
 ## Check
