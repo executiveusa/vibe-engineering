@@ -1,6 +1,6 @@
 # Vibe design quality bar
 
-The one home, for design work, for who approves what, what counts as slop, how the owner's sources were reconciled, and what must pass before anything ships. It applies the factory's general `factory/icm/template/shared/NO_SLOP_STANDARD.md` to design. Stages 06 and 07 load this file; the other files point here.
+The one home, for design work, for who approves what, what counts as slop, how the owner's sources were reconciled, and what must pass before anything ships. It applies the factory's general `factory/icm/template/shared/NO_SLOP_STANDARD.md` to design. Stages 06 and 07 load this file, and stage 05 loads its Authority section; the other files point here.
 
 Sources are named per line. The full texts stay where they are; open one only when a line here is unclear.
 
