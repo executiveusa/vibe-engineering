@@ -260,43 +260,43 @@
       "entry": "skills/workflows/w5-web-design/WORKFLOW.md",
       "steps": [
         {
-          "name": "Grill the brief with the owner",
+          "name": "Grill the brief",
           "skill": "grill",
           "source": "skills/workflows/w5-web-design/stages/01_grill/CONTEXT.md",
           "tool": "Capture file + one question at a time"
         },
         {
-          "name": "Validate a new concept (Proven-Better-New, MVP)",
+          "name": "Validate a new concept",
           "skill": "validation",
           "source": "skills/workflows/w5-web-design/stages/02_validate/CONTEXT.md",
           "tool": "Web research"
         },
         {
-          "name": "Choose references and type with the owner",
+          "name": "References and type",
           "skill": "research",
           "source": "skills/workflows/w5-web-design/stages/03_references/CONTEXT.md",
           "tool": "godly.design / Awwwards / Refero MCP"
         },
         {
-          "name": "Draft the journey and wireframe",
+          "name": "Journey and wireframe",
           "skill": "wireframe",
           "source": "skills/workflows/w5-web-design/stages/04_wireframe/CONTEXT.md",
           "tool": "Greyscale HTML or SVG"
         },
         {
-          "name": "Make the vector brand kit and launch pack",
+          "name": "Brand kit and launch pack",
           "skill": "brand-kit",
           "source": "skills/workflows/w5-web-design/stages/05_brand-kit/CONTEXT.md",
           "tool": "brand-kit-builder- launch kit"
         },
         {
-          "name": "Build and cook against the references",
+          "name": "Build and cook",
           "skill": "cook",
           "source": "skills/workflows/w5-web-design/stages/06_build/CONTEXT.md",
           "tool": "Cook loop with fresh critics"
         },
         {
-          "name": "Independent gauntlet and real-browser proof",
+          "name": "Gauntlet",
           "skill": "icm-awwwards-taste-gauntlet-audit",
           "source": "skills/workflows/w5-web-design/stages/07_gauntlet/CONTEXT.md",
           "tool": "Separate reviewer + browser"

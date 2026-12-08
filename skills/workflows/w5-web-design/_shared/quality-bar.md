@@ -70,5 +70,5 @@ One fail is a hold. No average covers a fail. Stage 07's reviewer records each r
 | Real render          | Screenshots from a real browser at the review sizes, 1440x900 desktop and 390x844 mobile; mobile composed for the thumb, not shrunk; no console errors; no sideways scroll |
 | States               | Loading, empty, error, success, longest and shortest real content                                                                                                          |
 | Accessibility        | Text contrast 4.5:1 (3:1 large); targets 44x44 px; keyboard and visible focus; labels; alt text; reduced motion; 200% zoom holds                                           |
-| Brand kit            | `{run}/05_brand-kit/kit-check.md` and `check.md` both pass                                                                                                                 |
+| Brand kit            | `{run}/05_brand-kit/kit/kit-check.md` and `{run}/05_brand-kit/check.md` both pass                                                                                          |
 | Owner                | The owner has said yes (Authority, above)                                                                                                                                  |

@@ -68,3 +68,11 @@ test('the brand kit contract forbids a raster master logo', () => {
   assert.match(kit, /master logo is vector/i);
   assert.match(kit, /never the master/);
 });
+
+test('registry step names match the stage names in WORKFLOW.md', () => {
+  const workflow = read(`${w5}/WORKFLOW.md`);
+  const tableNames = [...workflow.matchAll(/^\| 0\d\s+\| ([^|]+?)\s+\|/gm)].map((m) => m[1]);
+  const registry = JSON.parse(read('skills/workflows/registry.json'));
+  const steps = registry.workflows.find((w) => w.id === 'w5-web-design').steps.map((s) => s.name);
+  assert.deepEqual(steps, tableNames);
+});

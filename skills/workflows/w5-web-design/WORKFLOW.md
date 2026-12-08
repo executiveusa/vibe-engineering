@@ -11,6 +11,7 @@ This file only routes. Rules live in `_shared/`; each stage's job lives in its o
 - Paths that start with `skills/`, `factory/` or `docs/` are in this repository; `{run}` paths are in the target project.
 - A stage has passed when the first line of its `check.md` is `pass` or starts with `pass:`.
 - The run's status is the last stage in an unbroken line of passed stages from 01. The next stage is the one to work on; its `check.md`, if it has one, says why it is held.
+- A pass is stale when any earlier stage it read from has changed or failed since. Redo the stale stage, and every stage after it, before going on.
 
 ## Stages
 

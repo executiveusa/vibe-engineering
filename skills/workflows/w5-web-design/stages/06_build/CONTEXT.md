@@ -9,7 +9,7 @@ Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-de
 - Working (this run): `{run}/01_grill/brief.md`
 - Working (this run): `{run}/03_references/references.md`
 - Working (this run): `{run}/04_wireframe/contract.md`
-- Working (this run): `{run}/05_brand-kit/`
+- Working (this run): `{run}/05_brand-kit/kit/`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
 - Reference (every run): `skills/cook/PROVENANCE.md`
@@ -17,13 +17,13 @@ Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-de
 - Reference (every run): `skills/human-voice/SKILL.md`
 - Reference (every run): `skills/stop-slop/SKILL.md`
 
-Do NOT load: other runs, the gauntlet skills, every design library at once (`skills/workflows/w5-web-design/design-libraries.md` only when the brief names no stack).
+Do NOT load: other runs, the gauntlet skills, `skills/workflows/w5-web-design/design-libraries.md` (stage 03 already chose any library).
 
 ## Process
 
 1. Write all the copy from the brief and contract only, then run it through human-voice and stop-slop.
 2. For each open visual choice, generate three options with taste-principles.md and pick by the primary reference, not by taste.
-3. Build in the project's own stack, using the kit's files, never redrawn copies. Finish the ad cards' headlines from the final copy.
+3. Build in the project's own stack (or the library recorded in `references.md`), using the kit's files, never redrawn copies. Finish the ad cards' headlines from the final copy.
 4. Run the cook loop under the guardrails in PROVENANCE.md: shots are the locked references at the review sizes in quality-bar.md, the time cap and budget are written in `cook/BRIEF.md` first, and critics are fresh agents that see only the side-by-side images and the rubric.
 5. Stop at cook's stop check or the time cap, whichever comes first.
 

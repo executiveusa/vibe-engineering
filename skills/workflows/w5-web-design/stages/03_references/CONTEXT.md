@@ -11,6 +11,7 @@ Paths: `{run}` and the two path roots are defined in `skills/workflows/w5-web-de
 - Reference (every run): `skills/workflows/w5-web-design/design-references.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
 - Reference (every run): `skills/visual-independence-governor/SKILL.md` (sections 4 and 5 only)
+- Reference (only when the brief names no stack): `skills/workflows/w5-web-design/design-libraries.md`
 
 Do NOT load: the quality bar, cook, the gauntlet skills, other runs' references.
 
@@ -21,11 +22,12 @@ Do NOT load: the quality bar, cook, the gauntlet skills, other runs' references.
 3. Share them as links, a few at a time. Ask what the owner likes and dislikes in each, and write the answers down.
 4. Lock 2 to 4 references, each with a job: clarity, craft, motion, same kind of business. Mark one primary; the others lend one or two named details (the averaging ban is in `_shared/quality-bar.md`).
 5. Shortlist two or three type pairings that fit the brief and the primary reference, each with licence, source URL, weights, language support (accents for Spanish) and why it fits. The owner picks.
-6. Run the governor's portfolio test (section 4) and three-dimension rule (section 5); record the projects or references compared.
+6. If the brief names no stack, offer at most one component library from design-libraries.md that fits the primary reference, or none; the owner picks.
+7. Run the governor's portfolio test (section 4) and three-dimension rule (section 5); record the projects or references compared.
 
 ## Outputs
 
-- `references.md` (URL, job, what to take, what not to take, owner's comment, governor result) -> `{run}/03_references/`
+- `references.md` (URL, job, what to take, what not to take, owner's comment, governor result, component library or none) -> `{run}/03_references/`
 - `type.md` (faces, licence, source, weights, reason) -> `{run}/03_references/`
 
 ## Check
