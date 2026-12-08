@@ -10,9 +10,9 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Working (this run): `{run}/03_references/references.md`
 - Working (this run): `{run}/04_wireframe/contract.md`
 - Working (this run): `{run}/04_wireframe/wireframe.html` or `wireframe.svg`
-- Working (new brands only): `{run}/03_references/direction.md` (the chosen territory, for copy and visual choices)
+- Working (new brands only): `{run}/03_references/direction.md` (the chosen territory) and `{run}/05_brand-kit/direction/` (the behavior grammar), for copy and visual choices
 - Working (this run): `{run}/05_brand-kit/kit/brand-kit.manifest.json` (open the kit files it names only when placing them)
-- Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
+- Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md` (sections "Authority", "Hard bans" and "Rulings where the sources disagree", plus the "Real render" row of the ship checklist; the rest is stage 07's)
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
 - Reference (every run): `skills/cook/PROVENANCE.md`
 - Reference (every run): `skills/cook/SKILL.md`
@@ -27,7 +27,8 @@ Do NOT load: other runs, the gauntlet skills, the files in `skills/cook/referenc
 2. For each open visual choice, generate three options with taste-principles.md and pick by the primary reference, not by taste.
 3. Build in the project's own stack (or the library recorded in `references.md`), using the kit's files, never redrawn copies. Finish the ad cards' headlines from the final copy.
 4. Run the cook loop under the guardrails in PROVENANCE.md: shots are the locked references at the review sizes in quality-bar.md, the time cap and budget are written in `{run}/06_build/cook/BRIEF.md` first, and critics are fresh agents that see only the side-by-side images and the rubric.
-5. Stop at cook's stop check or the time cap, whichever comes first.
+5. Stop at cook's stop check or the time cap, whichever comes first. Cook's stop check includes the owner approving the stills: ask them, and record their words.
+6. Where cook's own slop ban list and quality-bar.md differ, quality-bar.md wins; it is the one home for bans in this workflow.
 
 ## Outputs
 
@@ -37,4 +38,4 @@ Do NOT load: other runs, the gauntlet skills, the files in `skills/cook/referenc
 
 ## Check
 
-A critic who did not build the pages reads the latest round in `{run}/06_build/cook/ROUNDS.md` and writes `{run}/06_build/check.md`: `pass` with the round number when every dimension is at or above the bar by the critics' median, or `fail: <dimension below the bar>`. The builder's own score never counts.
+A critic who did not build the pages reads the latest round in `{run}/06_build/cook/ROUNDS.md` and writes `{run}/06_build/check.md`: `pass` with the round number when every dimension is at or above the bar by the critics' median and the owner's approval of the stills is recorded there, or `fail: <dimension below the bar>`. The builder's own score never counts.

@@ -8,10 +8,13 @@ Sources are named per line. The full texts stay where they are; open one only wh
 
 - The owner is the person who commissioned the run. For client work, the client always approves the logo in stage 05; the owner writes in `{run}/01_grill/brief.md` which of stages 01 to 04 the client also signs, and records the client's words in those stages' `check.md`.
 - Otherwise the owner approves stages 01, 02 (when it runs), 03, 04 and 05. The owner always says yes before anything is published, deployed or paid for, ad spend included.
-- Stages 06 and 07 are passed only by agents that did not build the work, a different model family where one is available.
+- Stages 06 and 07 are passed only by agents that did not build the work, a different model family where one is available. A fresh session of the builder's own model counts only when no other family is available, and its check says so.
+- The owner approves the final stills in stage 06 (cook's stop check).
 - Sub-agents may research, generate options and critique. They never pass their own work and never message the owner.
 
 ## Hard bans
+
+This table wins over any ban list in a skill a stage loads, cook's included.
 
 A banned pattern may appear only when the brief or a locked reference justifies it in writing, in `references.md`: "chosen because <specific reason for this project>".
 

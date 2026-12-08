@@ -13,7 +13,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md` (section "Authority" only)
 - Reference (every run, outside this repository): the launch kit README. Until the launch kit pull request merges, it is at https://github.com/executiveusa/brand-kit-builder-/tree/launch-kit/kits/launch-kit; after that, at https://github.com/executiveusa/brand-kit-builder-/tree/main/kits/launch-kit
 - Working (new brands only): `{run}/03_references/direction.md`
-- Reference (new brands only, outside this repository): studio/_system/contracts/CREATIVE_DIRECTION.md in the same repository, section 3 only
+- Reference (new brands only, outside this repository): studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, on its main branch, section 3 only
 
 Do NOT load: the wireframe drawing, cook or gauntlet files.
 
