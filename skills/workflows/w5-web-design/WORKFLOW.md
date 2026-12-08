@@ -33,6 +33,6 @@ After 07 passes, launch continues in [W4 ship and operate](../w4-ship-and-operat
 - [\_shared/brand-kit.md](_shared/brand-kit.md): the vector kit and launch-pack contract.
 - [design-references.md](design-references.md): where references come from, in the owner's order, and what may be studied.
 - [design-libraries.md](design-libraries.md): optional component libraries.
-- Conduct in every stage: [Digital Principles](../../../docs/governance/DIGITAL-PRINCIPLES.md), read once per run, not loaded with each stage.
+- Conduct in every stage: [Digital Principles](../../../docs/governance/DIGITAL-PRINCIPLES.md), read once at the start of the run (stage 01 lists it), not loaded with each stage.
 
 Awwwards MCP is one optional research tool inside stage 03 (see design-references.md). Do not preload Inspo, Awwwards and every visual library at once.

@@ -10,6 +10,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Working (this run): `{run}/03_references/references.md`
 - Working (this run): `{run}/04_wireframe/contract.md`
 - Working (this run): `{run}/04_wireframe/wireframe.html` or `wireframe.svg`
+- Working (new brands only): `{run}/05_brand-kit/direction.md` (the chosen territory, for copy and visual choices)
 - Working (this run): `{run}/05_brand-kit/kit/brand-kit.manifest.json` (open the kit files it names only when placing them)
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`

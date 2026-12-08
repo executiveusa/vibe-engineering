@@ -18,11 +18,11 @@ Do NOT load: the wireframe drawing, cook or gauntlet files.
 ## Process
 
 1. Open the launch kit README listed in Inputs and follow its W5 paths.
-2. Get the logo master as brand-kit.md's master logo rule says: the client's original as filled paths, or a redraw traced into `layers.json` with `logo_source.kind` set to `redraw` and no `approved_by` yet.
+2. Get the logo master as brand-kit.md's master logo rule says: the client's original as filled paths, or a redraw traced into `layers.json` with `logo_source.kind` set to `redraw`. Leave `approved_by` out for either kind until step 6.
 3. For a new brand, run the governing-idea and distinctiveness layers in CREATIVE_DIRECTION.md and write the territories, scores and the owner's pick to `{run}/05_brand-kit/direction.md`.
 4. Write `brand.json` (colours with roles, contrast pairs, lockups, fonts from `type.md`, headlines from the contract, `logo_source`) and `layers.json`, then run the generator into `{run}/05_brand-kit/kit/`.
-5. Run its checker, which writes `{run}/05_brand-kit/kit/kit-check.md`. Fix and rerun until its first line is `pass`; never edit the checker.
-6. Show the person who approves the logo (quality-bar.md, Authority) the contact sheet and the logo in every colour version. For a redraw, show the original beside it; once they approve, add their name to `logo_source.approved_by` and run the checker again.
+5. Run its checker, which writes `{run}/05_brand-kit/kit/kit-check.md`. Fix and rerun until its first line is `pass`, or `hold:` when only the logo approval is missing; never edit the checker.
+6. Show the person who approves the logo (quality-bar.md, Authority) the contact sheet and the logo in every colour version. For a redraw, show the original beside it; once they approve, add their name to `logo_source.approved_by` and run the checker again until its first line is `pass`.
 
 ## Outputs
 
@@ -32,4 +32,4 @@ Do NOT load: the wireframe drawing, cook or gauntlet files.
 
 ## Check
 
-The owner approves the logo and kit after `kit/kit-check.md` passes. Write `{run}/05_brand-kit/check.md`: `pass` with the date and the owner's words, or `fail: <what to change>`. Never write `pass` while `kit/kit-check.md` fails or a redraw has no `approved_by`.
+The owner approves the logo and kit after `kit/kit-check.md` passes. Write `{run}/05_brand-kit/check.md`: `pass` with the date and the owner's words, or `fail: <what to change>`. Never write `pass` unless the first line of `kit/kit-check.md` is exactly `pass`.

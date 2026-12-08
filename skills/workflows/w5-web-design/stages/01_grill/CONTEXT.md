@@ -9,6 +9,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Working (this run): `{run}/` (create it), plus the live site, repo or files the owner names
 - Reference (every run): `skills/grill/SKILL.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md`
+- Reference (every run, read once at the start of the run): `docs/governance/DIGITAL-PRINCIPLES.md`
 
 Do NOT load: references, fonts, brand kit or build files; other stages' contracts; the quality bar.
 

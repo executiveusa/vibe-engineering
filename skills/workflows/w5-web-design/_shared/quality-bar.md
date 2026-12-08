@@ -72,4 +72,4 @@ One fail is a hold. No average covers a fail. Stage 07's reviewer records each r
 | States               | Loading, empty, error, success, longest and shortest real content                                                                                                          |
 | Accessibility        | Text contrast 4.5:1 (3:1 large); targets 44x44 px; keyboard and visible focus; labels; alt text; reduced motion; 200% zoom holds                                           |
 | Brand kit            | `{run}/05_brand-kit/kit/kit-check.md` and `{run}/05_brand-kit/check.md` both pass                                                                                          |
-| Owner                | The owner has said yes (Authority, above)                                                                                                                                  |
+| Owner approvals      | Stages 01 to 05 carry the owner's approval in their `check.md`; the owner's yes to launch comes after stage 07, in W4                                                      |

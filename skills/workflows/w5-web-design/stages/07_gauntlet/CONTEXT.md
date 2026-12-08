@@ -7,7 +7,9 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 ## Inputs
 
 - Working (this run): `{run}/06_build/check.md` and `{run}/06_build/pages.md`
-- Working (this run): `{run}/03_references/references.md`
+- Working (this run): `{run}/01_grill/check.md` and `{run}/03_references/references.md`
+- Working (this run): `{run}/04_wireframe/contract.md` (the states list)
+- Working (this run): `{run}/05_brand-kit/check.md` and `{run}/05_brand-kit/kit/kit-check.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md` (section "Reviewers for stage 07" only)
 - Reference (every run): `skills/icm-awwwards-taste-gauntlet-audit/SKILL.md` (sections 9, 12 and 19 only)
@@ -18,7 +20,7 @@ Do NOT load: the builder's notes or self-scores, other runs, the rest of the gau
 
 ## Process
 
-1. The reviewer is not the builder, and a different model family where one is available (authority rules in quality-bar.md).
+1. Confirm you are not the builder, as the Authority section of quality-bar.md requires; it is the rule's home.
 2. Run Judge A and Judge B (section 12), the Krug test (section 9) and the Subtraction Gauntlet; take the reviewer roles from landing-page-strategy.md.
 3. Check the real pages in a browser at the review sizes in quality-bar.md, every state, with screenshots.
 4. Compare blind against the primary reference and name the one biggest gap (section 19).
