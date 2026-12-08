@@ -1,6 +1,9 @@
 schema_version: 1
 name: Vibe Engineering Semantic Stage System
-source_of_truth: docs/architecture/VIBE-HOUSE-ARCHITECTURE.md
+# One home for the lifecycle: stage order, labels and ICM stage folders are defined here.
+# docs/architecture/VIBE-HOUSE-ARCHITECTURE.md explains the rationale.
+source_of_truth: _config/stage-system.yaml
+rationale: docs/architecture/VIBE-HOUSE-ARCHITECTURE.md
 
 principles:
   formatter: prettier

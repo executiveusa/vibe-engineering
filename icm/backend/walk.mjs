@@ -6,6 +6,7 @@ import { listSkills } from '../../src/skills/index.mjs';
 
 export const ICM_REQUIRED_PATHS = Object.freeze([
   'AGENTS.md',
+  'docs/governance/HOUSE-LAW.md',
   'ICMR.yaml',
   'icm/README.md',
   'icm/WALK.md',
@@ -45,11 +46,14 @@ export async function runIcmWalk({ root = process.cwd() } = {}) {
   const pathChecks = await Promise.all(ICM_REQUIRED_PATHS.map(async (relative) => ({ path: relative, ok: await exists(root, relative) })));
   const missing = pathChecks.filter((item) => !item.ok).map((item) => item.path);
 
-  const [agents, mcpSource, vercelSource] = await Promise.all([
+  const [entryFile, houseLaw, mcpSource, vercelSource] = await Promise.all([
     readFile(path.join(root, 'AGENTS.md'), 'utf8'),
+    readFile(path.join(root, ICM_BACKEND_MAP.entry.houseLaw), 'utf8').catch(() => ''),
     readFile(path.join(root, 'src', 'mcp', 'core.mjs'), 'utf8'),
     readFile(path.join(root, 'vercel.json'), 'utf8'),
   ]);
+  // AGENTS.md routes; the full law lives in docs/governance/HOUSE-LAW.md. Check both together.
+  const agents = `${entryFile}\n${houseLaw}`;
   const lifecycle = ICM_BACKEND_MAP.lifecycle.join(' → ');
   const lifecycleOk = ICM_BACKEND_MAP.lifecycle.every((stage) => agents.includes(stage));
   const releaseAuthorityOk = /SHIP|HOLD/.test(agents) && /review|reviewer/i.test(agents);

@@ -7,7 +7,7 @@ The walk test answers one question:
 ## Expected walk
 
 ### 0. Law
-Read `AGENTS.md`.
+Read `AGENTS.md` (entry and routing), then `docs/governance/HOUSE-LAW.md` (the full law it routes to).
 
 You should learn that substantial work cannot jump straight to implementation, production claims need proof, the builder cannot be the only approver, and release requires authority and rollback.
 

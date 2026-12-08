@@ -42,6 +42,10 @@ One job: turn the approved human outcome into one buildable decision contract.
 
 The human approves the blueprint once before implementation begins, including the chosen design direction and any HIGH-consequence architecture, cost, rights, data, or ownership choice.
 
+## Check
+
+Checked by the owner, against the Human gate above. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 Describe the system like a neighborhood map: where people enter, where information travels, what they notice first, how they move through the experience, who controls each key, which choices were considered, what “good” is being compared against, what must survive subtraction, what can go wrong, and how to get back safely.

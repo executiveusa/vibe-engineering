@@ -38,6 +38,10 @@ Do NOT load discarded Blueprint candidates unless new evidence formally reopens 
 
 No routine pause is required after an approved blueprint unless a hard blocker, new consequence, rights question, cost boundary, or prohibited-scope decision appears.
 
+## Check
+
+Checked by the builder, against the Human gate above: `pass` when no hard blocker, new consequence, rights question, cost boundary or prohibited-scope decision is open. Stage 04 then verifies the build independently. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 Explain what changed, what was deliberately left alone, why the important choices exist, and which visible behavior should now be different.

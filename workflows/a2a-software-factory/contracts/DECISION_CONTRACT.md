@@ -4,8 +4,8 @@ All material architectural and technical decisions made during workflow executio
 
 ## Reference Authority
 
-Canonical doctrine: [`docs/governance/CONSEQUENCE_DOCTRINE.md`](../../docs/governance/CONSEQUENCE_DOCTRINE.md)  
-Decision contract schema: [`docs/governance/DECISION_CONTRACT.yaml`](../../docs/governance/DECISION_CONTRACT.yaml)
+Canonical doctrine: [`docs/governance/CONSEQUENCE_DOCTRINE.md`](../../../docs/governance/CONSEQUENCE_DOCTRINE.md)  
+Decision contract schema: [`docs/governance/DECISION_CONTRACT.yaml`](../../../docs/governance/DECISION_CONTRACT.yaml)
 
 ## Core Consequence Test
 

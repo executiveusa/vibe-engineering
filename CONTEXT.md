@@ -18,15 +18,7 @@ Public memory aid:
 
 `Choose → See → Shape → Make → Prove → Challenge → Decide → Release → Learn`
 
-Canonical lifecycle:
-
-`INTENT → SPEC → PLAN → BUILD → PROOF → COUNCIL → JUDGE → SHIP → OPERATE`
-
-Compatible physical ICM route:
-
-`00_intake → 01_vision → 02_blueprint → 03_build → 04_verify → 05_council → 06_judge → 07_ship → 08_improve`
-
-The semantic lifecycle is authoritative. Physical names remain for compatibility.
+Canonical lifecycle and its compatible physical ICM stage folders: one home, `_config/stage-system.yaml` (`stages[].label` in order, mapped to `stages[].icm_stage`). The semantic lifecycle is authoritative. Physical names remain for compatibility.
 
 ## Where am I?
 
@@ -95,3 +87,13 @@ Teach the habit before the technical term. A motivated teenager should be able t
 ## Completion rule
 
 A generated workspace is not a completed product. A passing doctor proves only factory structure. A passing formatter proves only formatting. A passing build proves only that build. A deployment submission proves only that submission. Product behavior, security, accessibility, rights, ownership, customer value, and live production each require their own evidence. Judge returns `SHIP` or `HOLD`; builders do not self-approve.
+
+## Known deviations from ICM
+
+ICM asks for one home per fact. The lifecycle's one home is `_config/stage-system.yaml`; when any copy disagrees with it, that file wins. Copies remain on purpose in these places:
+
+- `factory/icm/template/` and `scripts/install-vibe.mjs`: generated and installed projects must stand alone without this repository, so they carry their own copy. Tests in `tests/universal-distribution.test.mjs` require it.
+- `skills/vibe-engineering/SKILL.md`, `.claude-plugin/`: the House Skill and plugin are distributed as standalone files.
+- Public explanations (`README.md`, `DESIGN.md`, `ARCHITECTURE.md`, `docs/`): they quote the lifecycle for readers and are not the definition.
+
+`skills/loop-engineering/` is a nested ICM workspace with its own root, so its stage inputs such as `_shared/...` resolve from that folder, not from this repository root.
