@@ -7,6 +7,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 ## Inputs
 
 - Working (this run): `{run}/06_build/check.md` and `{run}/06_build/pages.md`
+- Working (this run): `{run}/06_build/ad-cards/`
 - Working (this run): `{run}/01_grill/check.md`, `{run}/02_validate/check.md` (it may record the stage as skipped), `{run}/03_references/check.md` and `{run}/04_wireframe/check.md`
 - Working (this run): `{run}/03_references/references.md`
 - Working (this run): `{run}/04_wireframe/contract.md` (the states list)
@@ -15,7 +16,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md` (section "Reviewers for stage 07" only)
 - Reference (every run): `skills/icm-awwwards-taste-gauntlet-audit/SKILL.md` (sections 9, 12 and 19 only)
 - Reference (every run): `factory/icm/template/shared/SUBTRACTION_GAUNTLET_STANDARD.md`
-- Reference (every run): `skills/mobile-first-site-proof/SKILL.md`
+- Reference (every run): `skills/mobile-first-site-proof/SKILL.md` (steps 2, 3, 5 and 6 only: inspect and prove; never repair, score or write its evidence file here, because fixes go back to stage 06)
 
 Do NOT load: the builder's notes or self-scores, other runs, the rest of the gauntlet skill.
 
