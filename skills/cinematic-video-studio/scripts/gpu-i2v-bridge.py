@@ -18,49 +18,6 @@ import mimetypes
 import os
 import sys
 import time
-import urllib.request
-
-
-def _http_json(url: str, payload: dict | None = None, headers: dict | None = None, method: str = "GET") -> dict:
-    data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def _image_to_data_uri(path: str) -> str:
-    mime, _ = mimetypes.guess_type(path)
-    mime = mime or "image/png"
-    with open(path, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode("ascii")
-    return f"data:{mime};base64,{b64}"
-
-
-def _download_file(url: str, out_path: str) -> None:
-    with urllib.request.urlopen(url, timeout=180) as resp, open(out_path, "wb") as out:
-        out.write(resp.read())
-
-
-def generate_fal(image_path: str, prompt: str, out_path: str, model: str) -> int:
-"""
-Pluggable GPU Image-to-Video Bridge for Cinematic Video Studio.
-
-Supports real Image-to-Video generation via stdlib urllib (zero extra deps):
-  - Fal.ai GPU API (FAL_KEY) — e.g. Wan 2.1 / LTX-Video / Kling
-  - Replicate GPU API (REPLICATE_API_TOKEN)
-  - Self-hosted ComfyUI GPU server (COMFYUI_URL)
-
-Usage:
-  python3 gpu-i2v-bridge.py --status
-  python3 gpu-i2v-bridge.py --provider fal --image frame.png --prompt "gentle camera push-in" --out clip.mp4
-"""
-import argparse
-import base64
-import json
-import mimetypes
-import os
-import sys
-import time
 import urllib.parse
 import urllib.request
 
