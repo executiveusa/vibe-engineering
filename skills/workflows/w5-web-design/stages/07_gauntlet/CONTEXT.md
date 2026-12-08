@@ -13,6 +13,8 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Working (this run): `{run}/04_wireframe/contract.md` (the states list)
 - Working (this run): `{run}/05_brand-kit/check.md` and `{run}/05_brand-kit/kit/kit-check.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
+- Working (new brands only): `{run}/03_references/direction.md` and `{run}/05_brand-kit/direction/`
+- Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, branch as in stage 05's Inputs), sections 4 and 5 only
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md` (section "Reviewers for stage 07" only)
 - Reference (every run): `skills/icm-awwwards-taste-gauntlet-audit/SKILL.md` (sections 9, 12 and 19 only)
 - Reference (every run): `factory/icm/template/shared/SUBTRACTION_GAUNTLET_STANDARD.md`
@@ -26,11 +28,12 @@ Do NOT load: the builder's notes or self-scores, other runs, the rest of the gau
 2. Run Judge A and Judge B (section 12), the Krug test (section 9) and the Subtraction Gauntlet; take the reviewer roles from landing-page-strategy.md.
 3. Check the real pages in a browser at the review sizes in quality-bar.md, every state, with screenshots.
 4. Compare blind against the primary reference and name the one biggest gap (section 19).
-5. Record each ship-checklist row as pass or fail with its evidence. On any fail, return to stage 06 for that gap and any P0 or P1 finding only, then review again.
+5. For a new brand, run layers 4 and 5 of the creative direction contract on the built pages (application stress test, commercial desirability) at its thresholds.
+6. Record each ship-checklist row as pass or fail with its evidence. On any fail, return to stage 06 for that gap and any P0 or P1 finding only, then review again.
 
 ## Outputs
 
-- `gauntlet.md` (the target project's commit reviewed, every ship-checklist row, evidence, biggest gap, P0 to P2 findings) -> `{run}/07_gauntlet/`
+- `gauntlet.md` (the target project's commit reviewed, for new brands the application stress test and commercial desirability scores, every ship-checklist row, evidence, biggest gap, P0 to P2 findings) -> `{run}/07_gauntlet/`
 - screenshots -> `{run}/07_gauntlet/screens/`
 
 ## Check

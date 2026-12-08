@@ -8,7 +8,7 @@ The generator and its checker live in the owner's brand kit repository (PARÉ), 
 
 ## Master logo rule
 
-The master logo is vector: filled paths only, no embedded raster image, no live text, no strokes. A generated raster image is never the master (PARÉ quality law). This rule is repeated in the README on purpose, because each repository must stand alone; for this workflow, this file is its home. When the client has original artwork, use it; when only a small raster exists, redraw it as described in the README and leave it unapproved until the person who approves the logo (quality-bar.md, Authority) compares it with the original.
+The master logo is vector: filled shapes only (paths, or rect, circle, ellipse and polygon), no embedded raster image, no live text, no strokes. A generated raster image is never the master (PARÉ quality law). This rule is repeated in the README on purpose, because each repository must stand alone; for this workflow, this file is its home. When the client has original artwork, use it; when only a small raster exists, redraw it as described in the README and leave it unapproved until the person who approves the logo (quality-bar.md, Authority) compares it with the original.
 
 ## What the kit covers
 

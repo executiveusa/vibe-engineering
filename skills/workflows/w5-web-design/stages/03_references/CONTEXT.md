@@ -11,22 +11,25 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Reference (every run): `skills/workflows/w5-web-design/design-references.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
 - Reference (every run): `skills/visual-independence-governor/SKILL.md` (sections 4 and 5 only)
+- Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, branch as in stage 05's Inputs), sections "Non-negotiable sequence", 1, 2 and "Human territory selection" only, and studio/_system/skills/creative-direction/SKILL.md in the same repository
 - Reference (only when the brief names no stack): `skills/workflows/w5-web-design/design-libraries.md`
 
 Do NOT load: the quality bar, cook, the gauntlet skills, other runs' references.
 
 ## Process
 
-1. Name the kind of business and the one main action from the brief (taste-principles.md).
-2. Search in the order design-references.md gives. Collect 6 to 10 candidates that fit this kind and audience, each with its URL and one line on what it does well.
-3. Share them as links, a few at a time. Ask what the owner likes and dislikes in each, and write the answers down.
-4. Lock 2 to 4 references, each with a job: clarity, craft, motion, same kind of business. Mark one primary; the others lend one or two named details (the averaging ban is in `_shared/quality-bar.md`).
-5. Shortlist two or three type pairings that fit the brief and the primary reference, each with licence, source URL, weights, language support (accents for Spanish) and why it fits. The owner picks.
-6. If the brief names no stack, offer at most one component library from design-libraries.md that fits the primary reference, or none; the owner picks.
-7. Run the governor's portfolio test (section 4) and three-dimension rule (section 5); record the projects or references compared.
+1. For a new brand, first run layers 1 and 2 of the creative direction contract: write the governing idea and the distinctiveness test to `{run}/03_references/direction/`, have a critic who did not write them score them at the contract's thresholds, and let the owner pick one territory. Record it in `{run}/03_references/direction.md`. Search, references and type then stay inside that territory.
+2. Name the kind of business and the one main action from the brief (taste-principles.md).
+3. Search in the order design-references.md gives. Collect 6 to 10 candidates that fit this kind and audience, each with its URL and one line on what it does well.
+4. Share them as links, a few at a time. Ask what the owner likes and dislikes in each, and write the answers down.
+5. Lock 2 to 4 references, each with a job: clarity, craft, motion, same kind of business. Mark one primary; the others lend one or two named details (the averaging ban is in `_shared/quality-bar.md`).
+6. Shortlist two or three type pairings that fit the brief and the primary reference, each with licence, source URL, weights, language support (accents for Spanish) and why it fits. The owner picks.
+7. If the brief names no stack, offer at most one component library from design-libraries.md that fits the primary reference, or none; the owner picks.
+8. Run the governor's portfolio test (section 4) and three-dimension rule (section 5); record the projects or references compared.
 
 ## Outputs
 
+- `direction.md` and `direction/` (new brands only: governing idea, distinctiveness, critic scores, the owner's territory) -> `{run}/03_references/`
 - `references.md` (URL, job, what to take, what not to take, owner's comment, governor result, component library or none) -> `{run}/03_references/`
 - `type.md` (faces, licence, source, weights, reason) -> `{run}/03_references/`
 

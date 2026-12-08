@@ -21,7 +21,7 @@ Each stage writes `{run}/<stage>/check.md` in three lines:
 
 - The run is at the stage after the last stage in an unbroken line of passes from 01. That stage's `check.md`, if it has one, says why it is held.
 - A pass is stale when an earlier stage's `check.md` has a later date, or when a file the stage lists as a Working input changed after its date. Redo the stale stage and every stage after it before going on.
-- For stages 06 and 07, the built pages are part of what passed. `{run}/06_build/pages.md` records the commit of the target project they were built at, and `gauntlet.md` records the commit it reviewed. When the project's current commit differs from the commit in `gauntlet.md`, stage 07's pass is stale; when it differs from `pages.md`, stage 06's is.
+- For stages 06 and 07, the built pages are part of what passed. `{run}/06_build/pages.md` records the commit of the target project they were built at, and `gauntlet.md` records the commit it reviewed. Compare them with the project's latest commit that changes anything outside `design/runs/` (`git log -1 --format=%H -- . ':!design/runs'`), so committing the run's own records never makes a pass stale. When that commit differs from the one in `gauntlet.md`, stage 07's pass is stale; when it differs from `pages.md`, stage 06's is.
 - A pass is also stale when the stage's own outputs change after its date, because the approval covered the earlier version.
 - Stage 05's pass is also stale when `brand.json` or `layers.json` no longer match the hashes recorded in `{run}/05_brand-kit/kit/kit-check.md`.
 - `pages.md` also names the builder (person, or agent and model). A `by:` line in stage 06 or 07 that names that builder makes the pass void.

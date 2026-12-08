@@ -57,20 +57,21 @@ Status: **owner** means Bambu ruled it; **proposed** means it stands until he ru
 
 One fail is a hold. No average covers a fail. Stage 07's reviewer records each row in `{run}/07_gauntlet/gauntlet.md`.
 
-| Check                | Passes when                                                                                                                                                                |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Brief                | `{run}/01_grill/check.md` passes; unknowns are marked unknown                                                                                                              |
-| References           | 2 to 4 named, fetchable references with jobs; one primary direction kept                                                                                                   |
-| Distinct             | visual-independence-governor sections 4 and 5 pass, recorded in `{run}/03_references/references.md`                                                                        |
-| Clarity              | A fresh visitor answers what is this, who is it for and what to do next within about 2 seconds                                                                             |
-| Bans                 | Nothing from the hard-ban table without a written reason                                                                                                                   |
-| Two judges           | Taste Gauntlet Judge A (content) and Judge B (visual) both pass, run by a reviewer who did not build it                                                                    |
-| Subtraction          | Subtraction Gauntlet verdict PASS, with the quality that stops further removal named                                                                                       |
-| Reference comparison | Holds its own beside the primary reference in a blind comparison; the biggest gap is fixed or accepted by the owner                                                        |
-| Truth                | Every claim, number, quote and logo traces to a source or is a labelled placeholder                                                                                        |
-| Real render          | Screenshots from a real browser at the review sizes, 1440x900 desktop and 390x844 mobile; mobile composed for the thumb, not shrunk; no console errors; no sideways scroll |
-| States               | Loading, empty, error, success, longest and shortest real content                                                                                                          |
-| Accessibility        | Text contrast 4.5:1 (3:1 large); targets 44x44 px; keyboard and visible focus; labels; alt text; reduced motion; 200% zoom holds                                           |
-| Brand kit            | `{run}/05_brand-kit/kit/kit-check.md` and `{run}/05_brand-kit/check.md` both pass                                                                                          |
-| Launch assets        | The finished ad cards in `{run}/06_build/ad-cards/` match the kit's sizes, use the kit's logo files and the final copy, and pass the Truth and Bans rows                   |
-| Approvals            | Stages 01 to 05 carry the named approver's words in their `check.md`; the owner's yes to launch comes after stage 07, in W4                                                |
+| Check                | Passes when                                                                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Brief                | `{run}/01_grill/check.md` passes; unknowns are marked unknown                                                                                                                        |
+| References           | 2 to 4 named, fetchable references with jobs; one primary direction kept                                                                                                             |
+| Distinct             | visual-independence-governor sections 4 and 5 pass, recorded in `{run}/03_references/references.md`                                                                                  |
+| Clarity              | A fresh visitor answers what is this, who is it for and what to do next within about 2 seconds                                                                                       |
+| Bans                 | Nothing from the hard-ban table without a written reason                                                                                                                             |
+| Two judges           | Taste Gauntlet Judge A (content) and Judge B (visual) both pass, run by a reviewer who did not build it                                                                              |
+| Subtraction          | Subtraction Gauntlet verdict PASS, with the quality that stops further removal named                                                                                                 |
+| Reference comparison | Holds its own beside the primary reference in a blind comparison; the biggest gap is fixed or accepted by the owner                                                                  |
+| Truth                | Every claim, number, quote and logo traces to a source or is a labelled placeholder                                                                                                  |
+| Real render          | Screenshots from a real browser at the review sizes, 1440x900 desktop and 390x844 mobile; mobile composed for the thumb, not shrunk; no console errors; no sideways scroll           |
+| States               | Loading, empty, error, success, longest and shortest real content                                                                                                                    |
+| Accessibility        | Text contrast 4.5:1 (3:1 large); targets 44x44 px; keyboard and visible focus; labels; alt text; reduced motion; 200% zoom holds                                                     |
+| Brand kit            | `{run}/05_brand-kit/kit/kit-check.md` and `{run}/05_brand-kit/check.md` both pass                                                                                                    |
+| Creative direction   | New brands only: layers 1 and 2 (stage 03), 3 (stage 05), and 4 and 5 (stage 07) each pass at the creative direction contract's thresholds, scored by someone who did not write them |
+| Launch assets        | The finished ad cards in `{run}/06_build/ad-cards/` match the kit's sizes, use the kit's logo files and the final copy, and pass the Truth and Bans rows                             |
+| Approvals            | Stages 01 to 05 carry the named approver's words in their `check.md`; the owner's yes to launch comes after stage 07, in W4                                                          |
