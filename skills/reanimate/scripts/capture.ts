@@ -588,7 +588,7 @@ if (wantVideo && !virtual) {
   const triggerOffset = Math.max(0, (tTrigger - tPageCreated) / 1000 - preRoll / 1000);
   const videoFps = fps * rate; // frames per *video* second so that timestamps map to reference time
   const vf = [`fps=${videoFps}`];
-  if (clip) vf.push(`crop=${Math.round(clip.width * scale)}:${Math.round(clip.height * scale)}:${Math.round(clip.x * scale)}:${Math.round(clip.y * scale)}`);
+  if (clip) vf.push(`crop=${Math.round(clip.width)}:${Math.round(clip.height)}:${Math.round(clip.x)}:${Math.round(clip.y)}`);
   ffmpeg(["-y", "-ss", triggerOffset.toFixed(3), "-i", join(out, "video.webm"), "-t", ((duration + preRoll) / rate / 1000).toFixed(3), "-vf", vf.join(","), join(framesDir, "%04d.png")], { quiet: true });
   const count = readdirSync(framesDir).filter((f) => f.endsWith(".png")).length;
   frames = { fps, count, playbackRate: rate, preRollMs: preRoll, triggerFrame: Math.round((preRoll / 1000) * fps), clip, viewport, scale, clock: "real", seed, note: "frame i is at t = i/fps seconds of reference time, with t=0 at preRoll before the trigger" };

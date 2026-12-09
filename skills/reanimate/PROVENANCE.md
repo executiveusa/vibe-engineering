@@ -4,10 +4,13 @@ Vendored from https://github.com/NiazMorshed2007/reanimate (path `skills/reanima
 
 ## Local patch (apply again when re-vendoring)
 
-`scripts/compare.ts`, from the independent Codex review of the adding PR (both P2):
+`scripts/compare.ts` and `scripts/capture.ts`, from the independent Codex review of the adding PR (all P2):
 
 - Auto-align prefers the offset closest to zero when scores tie (a static start made the first offset, -5, win).
 - New `--min-coverage` (default 0.9): both pixel and timing checks fail when fewer reference frames than that could be compared (a short clone recording used to pass).
+
+- Timing window now applies the signed offset (negative offsets were ignored).
+- `scripts/capture.ts`: real-clock video crop uses viewport pixels, not multiplied by `--scale` (the recording stays viewport-sized).
 
 Syntax-checked with `node --experimental-strip-types --check`. Worth sending upstream.
 

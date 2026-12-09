@@ -160,7 +160,7 @@ const compared = frames.filter((f) => f.mismatch !== null) as { i: number; t: nu
 const sharpMean = blurR ? compared.reduce((s, f) => s + (f.sharpMismatch ?? 0), 0) / Math.max(1, compared.length) : null;
 const mean = compared.reduce((s, f) => s + f.mismatch, 0) / Math.max(1, compared.length);
 const worst = [...compared].sort((x, y) => y.mismatch - x.mismatch).slice(0, 5);
-const refWin = motionWindow(refAct), cloneWin = motionWindow(cloneAct.slice(Math.max(0, offset)));
+const refWin = motionWindow(refAct), cloneWin = motionWindow(Array.from({ length: cloneAct.length }, (_, i) => cloneAct[i + offset] ?? 0)); // signed offset: clone frame = ref frame + offset
 const timingError = {
   startS: +((cloneWin.first - refWin.first) / fps).toFixed(3),
   endS: +((cloneWin.last - refWin.last) / fps).toFixed(3),
