@@ -48,6 +48,10 @@ One job: decide whether the verified work deserves to move to release preparatio
 
 A Judge `SHIP` verdict permits release preparation, not automatic production release. Required human approvals remain explicit.
 
+## Check
+
+Checked by the Judge, against the Human gate above. `SHIP` is `pass`; `HOLD` is `fail: HOLD <why>`. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 Give the score, the weak points, the hard stops, the largest unresolved experience gap, the weakest claim, and the exact evidence that justifies SHIP or requires HOLD.

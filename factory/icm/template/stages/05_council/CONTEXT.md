@@ -49,6 +49,10 @@ Reviewers challenge the work; they do not merely summarize it. A fresh reviewer 
 
 Any of the six reviews may issue a documented HOLD. Conflicts are escalated to Judge with evidence. A builder may respond to findings but cannot erase an independent HOLD without new evidence or authorized disposition.
 
+## Check
+
+Checked by the six Council reviewers, against the Human gate above. Any documented HOLD is a `fail`. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 Show what six separately accountable reviewers would worry about before trusting this product with their time, money, privacy, safety, access, ownership, or reputation. For design-sensitive work, name the largest remaining experience gap and the quality that justified stopping subtraction. Name the weakest claim instead of smoothing it over.

@@ -3,8 +3,9 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
-const execFileAsync = promisify(execFile);
-const EVIDENCE_ROOT = path.join('.vibe', 'evidence');
+// Lazy: keeps node-only util out of the browser bundle load path.
+const execFileAsync = (...args) => promisify(execFile)(...args);
+const EVIDENCE_ROOT = ".vibe/evidence";
 
 async function exists(root, relative) {
   try {

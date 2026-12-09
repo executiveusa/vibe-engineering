@@ -32,6 +32,10 @@ Do NOT load later stage outputs or implementation details that are not part of t
 
 The human confirms the actual outcome, audience, constraints, commercial reason, and what would count as proof. A PARK or ARCHIVE classification stops the build path.
 
+## Check
+
+Checked by the owner, against the Human gate above. A PARK or ARCHIVE classification is a `fail`. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 Explain the project like a job ticket: what is real now, who it affects, what must stay safe, what is proven already, what is still a bet, and how we will know the work helped.

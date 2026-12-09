@@ -31,6 +31,10 @@ One job: compare the promise with reality and choose the smallest better move.
 
 The human decides whether to SELL, USE, MERGE, PARK, or ARCHIVE the next work and which active workstream it replaces.
 
+## Check
+
+Checked by the owner, against the Human gate above. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 Explain what people actually used, what helped, what failed, what it cost, why people stayed or left, whether the owner still controls the system, and the single next action most likely to create a paid or verified outcome.
