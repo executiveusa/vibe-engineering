@@ -1,0 +1,14 @@
+# Provenance and local guardrails
+
+Vendored from https://github.com/NiazMorshed2007/reanimate (path `skills/reanimate/`) at commit `3f7a55a2986a84ca2173e86ee9127eefe31d046d`, MIT license (copyright 2026 Niaz Morshed, see LICENSE in this folder). Added 2026-12-09 at the owner's request. Files are verbatim upstream except this note. Update by re-vendoring a newer upstream commit, not by hand edits.
+
+## Local guardrails (vibe-engineering house rules)
+
+These apply wherever they conflict with the skill's own defaults.
+
+- Clone the movement, not the creative. Never ship another maker's animation, copy, assets or brand 1:1. Restyle fully in the owner's own brand (colors, type, text, timing, message) before anything leaves a private preview.
+- Use the default "motion-faithful" level. "Pixel-faithful" only when the owner asks for it for his own reference or licensed material.
+- Respect brand separation and content rules. No footage or assets mixed across brands.
+- No paid model calls, top-ups or new subscriptions just to run it. Free or already-approved lanes only.
+- Publishing or posting anything from a run needs the owner's explicit yes. Output stays a private preview until then.
+- The skill runs capture scripts (bun, a headless browser). Nothing installs or runs on add.
