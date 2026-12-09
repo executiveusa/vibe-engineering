@@ -36,3 +36,5 @@ After 07 passes, launch continues in [W4 ship and operate](../w4-ship-and-operat
 - Conduct in every stage: [Digital Principles](../../../docs/governance/DIGITAL-PRINCIPLES.md), read once at the start of the run (stage 01 lists it), not loaded with each stage.
 
 Awwwards MCP is one optional research tool inside stage 03 (see design-references.md). Do not preload Inspo, Awwwards and every visual library at once.
+
+Optional, inside stage 06 or 03: to recreate a reference animation as original, restyled motion, use [skills/reanimate](../../reanimate/SKILL.md) (a pointer note; read its PROVENANCE.md first). Clone the movement, never the creative; output stays a private preview until the owner says yes. For an ordinary build, skip it.

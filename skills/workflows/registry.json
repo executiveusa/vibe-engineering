@@ -824,6 +824,16 @@
       "activation": "at-step"
     },
     {
+      "id": "reanimate",
+      "title": "Reanimate / motion clone and verify",
+      "workflow": "w5-web-design",
+      "when": "Only when the owner asks to recreate a reference animation as original, restyled motion and a frame-by-frame comparison is needed",
+      "path": "skills/reanimate/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
       "id": "deep-work",
       "title": "Deep Work",
       "workflow": "w2-build",

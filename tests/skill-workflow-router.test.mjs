@@ -20,9 +20,9 @@ test('nine existing workflows are indexed without loading procedure text', () =>
 
 test('source registry retains optional and quarantined upstream references', () => {
   const sources = listSkillSources();
-  assert.equal(sources.length, 65);
+  assert.equal(sources.length, 66);
   const local = sources.filter((source) => source.kind === 'in-repository');
-  assert.equal(local.length, 34);
+  assert.equal(local.length, 35);
   for (const item of local) assert.ok(existsSync(item.path), item.path);
   assert.equal(new Set(sources.map((source) => source.id)).size, sources.length);
   assert.equal(sources.find((source) => source.id === 'impeccable').status, 'quarantined');
