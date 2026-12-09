@@ -18,6 +18,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Reference (every run): `skills/cook/SKILL.md`
 - Reference (every run): `skills/human-voice/SKILL.md`
 - Reference (every run): `skills/stop-slop/SKILL.md`
+- Reference (scroll-led, layered or 3D scroll pages only): `skills/scroll-world/SKILL.md`; it runs as this stage's build and writes into `{run}/06_build/scroll/`
 
 Do NOT load: other runs, the gauntlet skills, the files in `skills/cook/references/` (this contract and quality-bar.md already give the targets, critics and stop check), `skills/workflows/w5-web-design/design-libraries.md` (stage 04 already chose any library).
 
@@ -25,7 +26,7 @@ Do NOT load: other runs, the gauntlet skills, the files in `skills/cook/referenc
 
 1. Write all the copy from the brief and contract only, then run it through human-voice and stop-slop.
 2. For each open visual choice, generate three options with taste-principles.md and pick by the primary reference, not by taste.
-3. Build in the project's own stack (or the library recorded in `contract.md`), using the kit's files, never redrawn copies. Finish the ad cards' headlines from the final copy.
+3. Build in the project's own stack (or the library recorded in `contract.md`), using the kit's files, never redrawn copies. When `contract.md` calls for a scroll-led, layered or 3D scroll page, build it through `skills/scroll-world/SKILL.md` stages 01 to 07; its stage 07 pass is required before the cook loop's stop check. Finish the ad cards' headlines from the final copy.
 4. Run the cook loop under the guardrails in PROVENANCE.md: shots are the locked references at the review sizes in quality-bar.md, the time cap and budget are written in `{run}/06_build/cook/BRIEF.md` first, and critics are fresh agents that see only the side-by-side images and the rubric.
 5. Stop at cook's stop check or the time cap, whichever comes first. Cook's stop check includes the owner approving the stills: ask them, and record their words.
 6. Where cook's own slop ban list and quality-bar.md differ, quality-bar.md wins; it is the one home for bans in this workflow.
