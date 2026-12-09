@@ -9,6 +9,8 @@ Load order: this file only. Open a step's source only when you reach that step.
 1. Pick an engine by job and budget. Source: bring your own.
 2. Generate and record the prompt, engine, and cost. Source: bring your own.
 
+3. Optional: cut a long video into captioned vertical clips. Source: repo: skills/peakcut (a pointer note; read skills/peakcut/PROVENANCE.md first). Output stays a private preview until the owner says yes; nothing is posted.
+
 ## Gate
 
 Record cost before generating. Keep outputs out of the skills folder.
