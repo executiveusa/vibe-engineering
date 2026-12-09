@@ -33,6 +33,7 @@ This file only routes. Rules live in `_shared/`; each stage's job lives in its o
 - [\_shared/runs.md](_shared/runs.md): run paths, verdict format, status.
 - [\_shared/routes.md](_shared/routes.md): the Layers, World and Hybrid routes, and the rulings where the sources disagree.
 - [\_shared/gemini.md](_shared/gemini.md): the one home for Nano Banana model ids, the endpoint, the key, limits and cost. Nothing else in this skill names a model id.
+- [\_shared/prompts.md](_shared/prompts.md): prompt patterns for plates, consistent subjects, splits and single-layer variants.
 - [\_shared/truth.md](_shared/truth.md): what generated images may and may not show.
 
 ## Tools

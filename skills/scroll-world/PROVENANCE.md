@@ -11,6 +11,14 @@ Where each part of this skill came from, its licence, and what was changed. Chec
 
 The same ScrollCraft commit is the submodule pinned by pauli-scroll-world and the one `Synthia-2026-4.0/upstream/UPSTREAM.md` records, so all three repositories agree on the version.
 
+## ScrollCraft upstream as of 2026-12-09
+
+The owner pointed to https://github.com/nateherkai/scroll-craft again on 2026-12-09. Its `main` is still `75d81f7`, the commit vendored here, and its only tag is `nateherk-design--v0.2.0` (older). It holds no Nano Banana or Gemini code. Every reference, engine and script file in it is vendored above, and each reference is routed from a stage (a test checks this).
+
+Twenty open pull requests from other contributors (numbers 17 and 20 to 38, opened 2026-11-20 to 2026-11-24) are not merged upstream and are not adopted here. Two bear on this skill:
+- PR 20 fixes `workspace.mjs` printing nothing when run through a symlink. Not adopted, because vendored files stay unchanged; `_shared/runs.md` and `INSTALL.md` give the workaround (run it through its real path), confirmed on 2026-12-09.
+- PR 17 adds Antigravity, Gemini CLI, Windows and Squarespace support to ScrollCraft itself. Not adopted; this skill's own `INSTALL.md` covers Antigravity and Gemini CLI.
+
 ## Folded in, not vendored
 
 - **Scroll Studio** (`pauli-scroll-world/skills/scroll-studio/`, same commit): its Craft, World and Hybrid routing is rewritten in `_shared/routes.md`. Its social-media audience engine and the Scroll Media ICM stages are left out; they belong to the social-media system, not to building a site.

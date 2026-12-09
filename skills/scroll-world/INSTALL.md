@@ -43,6 +43,10 @@ Optional: `NANO_BANANA_MODEL` overrides the model id (see `_shared/gemini.md`). 
 
 Stage 05 makes clips with the Higgsfield CLI, as `vendor/scroll-world/UPSTREAM-SKILL.md` Step 0 describes: install the `higgsfield` CLI, then the owner signs in with `higgsfield auth login` (an interactive sign-in only they can do) and picks a workspace with credits. ScrollCraft's `kie.mjs` with `KIE_AI_API_KEY` is the other option. The Layers route needs neither.
 
+## A symlink caveat
+
+ScrollCraft 0.3.1's `workspace.mjs` prints nothing when run through a symlinked path. Run it through the real path: `node "$(realpath .agents/skills/scroll-world)/vendor/scroll-craft/scripts/workspace.mjs" --ensure`. The other scripts work through the link.
+
 ## Preflight
 
 ```bash

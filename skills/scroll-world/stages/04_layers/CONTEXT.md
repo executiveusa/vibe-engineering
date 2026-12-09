@@ -11,12 +11,14 @@ Paths and the verdict format: `skills/scroll-world/_shared/runs.md`.
 - Reference (every run): `skills/scroll-world/_shared/gemini.md` (section "What each command does, and its rules")
 - Reference (every run): `skills/scroll-world/vendor/scroll-craft/references/hero-depth.md` (section "Prepare real compositing assets")
 - Reference (every run): `skills/scroll-world/scripts/check_layers.py` (its header only)
+- Reference (every run): `skills/scroll-world/_shared/prompts.md` (sections "Splits" and "Variants")
+- Reference (every run): `skills/scroll-world/vendor/scroll-craft/references/approved-collection.md` (section "4. Generate assets for compositing, then inspect the result")
 
 Do NOT load: the engines, the page template, Scroll World's pipeline.
 
 ## Process
 
-1. For each plate, name its planes from the plane plan, back to front. Group what must move together (a person and the rock they stand on).
+1. For each plate, name its planes from the layer contract in `score.md`, back to front. Group what must move together (a person and the rock they stand on).
 2. Split it: `node skills/scroll-world/scripts/nano-banana.mjs decompose --in <plate> --layer "<plane 1>" --layer "<plane 2>" ... --out <dir> --name <scene>`. Pass `--size` to match the plate. Prefer `decompose`: it rebuilds the background behind the subjects. If you use `segment` for a cutout, also make a clean layer 0 with `edit --in <plate> "Remove <the subject> and rebuild what is behind it. Change nothing else."`, or the moving cutout leaves a duplicate behind it. When near and far are unclear, run `depth` first and order planes by it.
 3. Prove the stack: `python3 skills/scroll-world/scripts/check_layers.py <layer-0> <layer-1> ... --source <plate> --out {scroll}/04_layers/<scene>/`. A FAIL is fixed, not explained away.
 4. Look at what the checker cannot judge: each cutout over a contrasting colour (halos, jagged or clipped edges), the composite against the plate (a dropped or moved object), and every contact point (nothing floats).

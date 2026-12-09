@@ -11,7 +11,7 @@ Every stage of this skill reads this file for paths and for how a verdict is wri
 - Each stage writes into `{scroll}/<NN_stage>/`, for example `{scroll}/04_layers/`.
 - Paths that start with `skills/` are in this repository; `{scroll}` paths are in the target project.
 - Generated images and clips live in the target project, never in this repository.
-- The ScrollCraft fingerprint registry is wherever `node skills/scroll-world/vendor/scroll-craft/scripts/workspace.mjs --ensure` resolves it when run from the target project's root; stage 02 reads it and stage 07 appends to it.
+- The ScrollCraft fingerprint registry is wherever `workspace.mjs --ensure` resolves it when run from the target project's root; stage 02 reads it and stage 07 appends to it. When the skill is a symlink (as INSTALL.md suggests), run that script through its real path, `node "$(realpath <skill folder>)/vendor/scroll-craft/scripts/workspace.mjs" --ensure`: run through the link it exits 0 and prints nothing (upstream ScrollCraft 0.3.1; an unmerged upstream fix, nateherkai/scroll-craft PR 20, changes this).
 - Generated files go to `design/scroll-assets/<run-folder-name>/` in the target project (`plates/`, `layers/<scene>/`, `clips/`), so two runs never overwrite each other.
 - Inside a W5 run, this skill's stage 06 also writes or updates `{run}/06_build/pages.md` with the same pages, commit and builder, because W5 stages 06 and 07 read that file. Copy written in W5 stage 06 step 1 is reused, not written again.
 

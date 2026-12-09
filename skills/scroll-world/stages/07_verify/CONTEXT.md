@@ -12,6 +12,8 @@ Paths and the verdict format: `skills/scroll-world/_shared/runs.md`.
 - Reference (every run): `skills/scroll-world/vendor/scroll-craft/references/feel.md` (section 6, the feel check)
 - Reference (every run): `skills/scroll-world/vendor/scroll-craft/references/hero-depth.md` (section "Acceptance")
 - Reference (every run): `skills/scroll-world/_shared/truth.md`
+- Reference (every run): `skills/scroll-world/vendor/scroll-craft/references/approved-collection.md` (section "7. Require visual and functional evidence before delivery")
+- Reference (phone defects only): `skills/scroll-world/vendor/scroll-craft/references/device-diag.html`
 - Reference (World only): `skills/scroll-world/vendor/scroll-world/UPSTREAM-SKILL.md` (section "Step 8 — QA the seams")
 
 Do NOT load: the generator scripts, the Gemini notes, the builder's notes beyond `pages.md`.
@@ -23,8 +25,9 @@ Do NOT load: the generator scripts, the Gemini notes, the builder's notes beyond
 3. Check hero-depth.md's acceptance list: planes visibly move at different rates, no duplicate subject, hole, halo or floating contact, the headline readable at the start, a clean hand-off to the next section, phone and reduced motion complete.
 4. Scroll cold and write one word per act for what you felt, then compare it with the brief's curve. Where they disagree, the page is wrong.
 5. Check truth.md against what is on screen.
-6. Say plainly what was not checked. Headless Chrome is not a phone: name whether the page was opened on a real device, and if not, that it still needs to be.
-7. On a pass, append the build's row to the fingerprint registry.
+6. Check approved-collection.md section 7's evidence on the final package: controls, downloads and form outcomes work, not only the pictures.
+7. Say plainly what was not checked. Headless Chrome is not a phone: name whether the page was opened on a real device, and if not, that it still needs to be. To open it on a phone over Wi-Fi, `serve.mjs --lan` exposes everything under `--root` to that network, so stop it right after. When a phone shows a defect, put `device-diag.html` beside the page on the first round and let the phone report.
+8. On a pass, append the build's row to the fingerprint registry.
 
 ## Outputs
 

@@ -107,3 +107,9 @@ test('W5 stage 06 routes scroll-led pages to this skill', () => {
   const registry = JSON.parse(read('skills/workflows/registry.json'));
   assert.ok(registry.localSkills.some((s) => s.id === 'scroll-world' && s.path === `${skill}/SKILL.md`));
 });
+
+test('every vendored ScrollCraft reference is routed from at least one stage', () => {
+  const refs = readdirSync(join(root, skill, 'vendor/scroll-craft/references'));
+  const contracts = stages.map((stage) => read(`${skill}/stages/${stage}/CONTEXT.md`)).join('\n');
+  for (const ref of refs) assert.ok(contracts.includes(`vendor/scroll-craft/references/${ref}`), ref);
+});
