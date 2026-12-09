@@ -20,6 +20,7 @@ compare.ts — frame-by-frame comparison of clone vs reference.
   --pixel-threshold T pixelmatch colour sensitivity 0..1, default 0.1 (raise to ignore anti-aliasing/noise)
   --threshold T       pass if mean mismatch ≤ T (fraction of pixels), default 0.05; use 0.01-0.02 for pixel fidelity
   --motion-threshold T pass if activity-curve timing error ≤ T seconds, default 0.08
+  --min-coverage C    both checks fail if fewer than this fraction of reference frames could be compared, default 0.9
   --fps N             frames per second (default: frames.json beside --ref or next to it, else 25)
   --blur R            box-blur both sets by R px before comparing: particles, noise and grain that are placed
                       differently but have the same density, colour and motion stop counting as mismatch
@@ -138,7 +139,8 @@ if (a.offset === undefined && !(a["auto-align"] === "false")) {
   for (let k = -maxShift; k <= maxShift; k++) {
     let sum = 0, n = 0;
     for (let i = 0; i < probeN; i++) { const j = i + k; if (j < 0 || j >= cloneImgs.length) continue; sum += mismatch(refImgs[i], cloneImgs[j]); n++; }
-    if (n >= Math.min(5, probeN) && sum / n < best) { best = sum / n; offset = k; }
+    // on equal scores keep the offset closest to zero (a static start makes many offsets tie)
+    if (n >= Math.min(5, probeN)) { const sc = sum / n; if (sc < best - 1e-9 || (Math.abs(sc - best) <= 1e-9 && Math.abs(k) < Math.abs(offset))) { best = Math.min(best, sc); offset = k; } }
   }
 }
 
@@ -166,7 +168,10 @@ const timingError = {
   durationS: +(cloneWin.durationS - refWin.durationS).toFixed(3),
 };
 const maxTimingErr = Math.max(Math.abs(timingError.startS), Math.abs(timingError.endS), Math.abs(timingError.durationS));
-const pass = { pixels: mean <= threshold, timing: maxTimingErr <= motionThreshold };
+// a clone recording that ends early leaves frames unchecked: require enough of the reference interval to be compared
+const minCoverage = num(a["min-coverage"], 0.9);
+const coverage = frames.length ? compared.length / frames.length : 0;
+const pass = { pixels: mean <= threshold && coverage >= minCoverage, timing: maxTimingErr <= motionThreshold && coverage >= minCoverage };
 
 const report = {
   fps, size: [W, H], region, offset, threshold, motionThreshold, pixelThreshold, blur: blurR || undefined, sharpMeanMismatch: sharpMean === null ? undefined : +sharpMean.toFixed(4), setupWarnings,
@@ -183,7 +188,7 @@ const bar = (v: number) => "█".repeat(Math.min(40, Math.round(v * 400))) || "�
 const md = [
   `# compare: ${refDir} vs ${cloneDir}`,
   ``,
-  `- frames compared: ${compared.length}/${frames.length} at ${fps} fps, clone offset ${offset}`,
+  `- frames compared: ${compared.length}/${frames.length} at ${fps} fps, clone offset ${offset}, coverage ${(coverage * 100).toFixed(0)}% (needs ${(minCoverage * 100).toFixed(0)}%)`,
   ...setupWarnings.map((w) => `- **warning, captures differ in ${w}**: re-capture with the same settings before reading the numbers`),
   `- mean mismatch${blurR ? ` (blurred ${blurR} px)` : ""}: **${(mean * 100).toFixed(2)}%** (threshold ${(threshold * 100).toFixed(1)}%) → ${pass.pixels ? "PASS" : "FAIL"}${sharpMean !== null ? `; sharp: ${(sharpMean * 100).toFixed(2)}%` : ""}`,
   `- motion window — reference: frames ${refWin.first}–${refWin.last} (${refWin.durationS.toFixed(2)}s, peak #${refWin.peak}); clone: ${cloneWin.first}–${cloneWin.last} (${cloneWin.durationS.toFixed(2)}s, peak #${cloneWin.peak})`,

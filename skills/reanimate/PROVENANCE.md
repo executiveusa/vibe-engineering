@@ -1,6 +1,15 @@
 # Provenance and local guardrails
 
-Vendored from https://github.com/NiazMorshed2007/reanimate (path `skills/reanimate/`) at commit `3f7a55a2986a84ca2173e86ee9127eefe31d046d`, MIT license (copyright 2026 Niaz Morshed, see LICENSE in this folder). Added 2026-12-09 at the owner's request. Files are verbatim upstream except this note. Update by re-vendoring a newer upstream commit, not by hand edits.
+Vendored from https://github.com/NiazMorshed2007/reanimate (path `skills/reanimate/`) at commit `3f7a55a2986a84ca2173e86ee9127eefe31d046d`, MIT license (copyright 2026 Niaz Morshed, see LICENSE in this folder). Added 2026-12-09 at the owner's request. Files are verbatim upstream except this note and one local patch to `scripts/compare.ts` (below). Update by re-vendoring a newer upstream commit, not by hand edits.
+
+## Local patch (apply again when re-vendoring)
+
+`scripts/compare.ts`, from the independent Codex review of the adding PR (both P2):
+
+- Auto-align prefers the offset closest to zero when scores tie (a static start made the first offset, -5, win).
+- New `--min-coverage` (default 0.9): both pixel and timing checks fail when fewer reference frames than that could be compared (a short clone recording used to pass).
+
+Syntax-checked with `node --experimental-strip-types --check`. Worth sending upstream.
 
 ## Local guardrails (vibe-engineering house rules)
 
