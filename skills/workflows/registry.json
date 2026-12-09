@@ -255,7 +255,11 @@
         "wireframe",
         "launch",
         "redesign",
-        "landing page"
+        "landing page",
+        "scroll site",
+        "parallax",
+        "scrollytelling",
+        "layered hero"
       ],
       "entry": "skills/workflows/w5-web-design/WORKFLOW.md",
       "steps": [
@@ -318,7 +322,8 @@
         "godly",
         "rea",
         "replica-skill",
-        "leonxlnx-taste"
+        "leonxlnx-taste",
+        "scroll-world"
       ]
     },
     {
@@ -761,6 +766,33 @@
       "kind": "skill",
       "status": "reference",
       "warning": "Commit 952435f, MIT. High-level principles rewritten in w5-web-design/_shared/taste-principles.md for generating options only; never a judge; its scripts and style rules are not used."
+    },
+    {
+      "id": "scroll-craft",
+      "title": "ScrollCraft (Nate Herk)",
+      "url": "https://github.com/nateherkai/scroll-craft",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": "Commit 75d81f7 (0.3.1), MIT. Vendored unchanged at skills/scroll-world/vendor/scroll-craft/; its kie.ai generator needs KIE_AI_API_KEY and spends money."
+    },
+    {
+      "id": "pauli-scroll-world",
+      "title": "Pauli Scroll World",
+      "url": "https://github.com/executiveusa/pauli-scroll-world",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": "Commit 4c34e4a, MIT (fork of oso95/scroll-world by cyw). Its scroll-world skill is vendored at skills/scroll-world/vendor/scroll-world/; cosmos-studio and the social stages are not used."
+    },
+    {
+      "id": "nano-banana-3",
+      "title": "Gemini Nano Banana 3 image model",
+      "url": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "workflow": "w5-web-design",
+      "kind": "api",
+      "status": "optional",
+      "warning": "Paid Google API; key from $GEMINI_API_KEY only. Model facts checked 2026-12-09 in skills/scroll-world/_shared/gemini.md. Requests sent with store=false. Spend needs the owner's approved asset plan."
     }
   ],
   "review": {
@@ -1100,11 +1132,21 @@
       "kind": "in-repository",
       "status": "canonical",
       "activation": "at-step"
+    },
+    {
+      "id": "scroll-world",
+      "title": "Scroll world (layered and 3D scroll sites)",
+      "workflow": "w5-web-design",
+      "when": "Scroll-led, layered or 3D scroll pages; runs as W5 stage 06's build. Paid image calls need the owner's approved asset plan",
+      "path": "skills/scroll-world/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 33,
-    "externalReferences": 28,
+    "inRepositorySkills": 34,
+    "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
   }

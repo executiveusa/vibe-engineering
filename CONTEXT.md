@@ -33,6 +33,7 @@ This repository is the Client Zero implementation of Vibe Engineering: public st
 | Understand Heart & Soul design doctrine | `factory/icm/template/shared/HEART_AND_SOUL_STANDARD.md` |
 | Understand House architecture | `docs/architecture/VIBE-HOUSE-ARCHITECTURE.md`, `ARCHITECTURE.md` |
 | Design, build or launch a website, app or brand (any project) | `skills/workflows/INDEX.md`, then Vibe design (`skills/workflows/w5-web-design/WORKFLOW.md`) |
+| Build a scroll-led, layered or 3D scroll site (from W5 stage 06; alone only when the owner asks for it without a design run, or brand and copy are already approved) | `skills/scroll-world/SKILL.md` |
 | Understand this repository's own public voice and design | `DESIGN.md`, `docs/BRAND.md`, then `src/` |
 | Understand studio law | `docs/STUDIO-SYSTEM-PROMPT.md`, `docs/GOVERNANCE.md` |
 | Start another repository with current Vibe | `docs/PROJECT-START-PROMPT.md`, `docs/INSTALL.md` |
