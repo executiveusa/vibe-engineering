@@ -4,6 +4,7 @@ export const ICM_BACKEND_MAP = Object.freeze({
   purpose: 'Give humans and AI agents one deterministic path through the Vibe Engineering backend.',
   entry: {
     law: 'AGENTS.md',
+    houseLaw: 'docs/governance/HOUSE-LAW.md',
     router: 'icm/README.md',
     walk: 'icm/WALK.md',
     machineMap: 'icm/backend/map.mjs',

@@ -1,18 +1,40 @@
-# Web design
+# Vibe design
 
-Load when: any website, app, or brand surface is built or changed.
-Input: a brief and existing context. Output: a distinct, verified surface.
-Load order: this file only. Open a step's source only when you reach that step.
+Load when: any website, app, product surface or brand is designed, redesigned or launched.
+Input: an owner request and whatever already exists. Output: a built surface with its vector brand kit, reviewed by someone other than its builder, ready for the owner's launch decision.
 
-## Steps
+This file only routes. Rules live in `_shared/`; each stage's job lives in its own `CONTEXT.md`. Open one stage at a time and only what its Inputs list.
 
-1. Optional: if the brief names no stack or design system, consider one library from the registry and record the choice; otherwise skip. Source: design-libraries.md (this folder). Reference screens and videos come from design-references.md (this folder); strong references with a short prompt beat a long prompt. When the job specifically needs award-level visual DNA, evidence-based motion study, or an Awwwards comparator, select **Awwwards MCP** from design-references.md as one optional research tool (compact search → details → cited brief; browser capture/verification only when authorized). Do not preload Inspo, Awwwards and every visual library at once, and do not install or scrape by default.
-2. Optional: the surface must hold up next to reference screens or video (a redesign measured against examples, not a fresh look). Source: repo: skills/cook. Cook runs the build-compare-critique loop with a numeric bar and zero-context critics. Binding: read skills/cook/PROVENANCE.md before following the skill; its house guardrails override the skill's own defaults wherever they conflict. Upstream's unattended 8-40h runs, its ask-nothing-after-intake rule and its 8h demo floor do not apply here: a run needs an explicit time cap and usage budget in the brief, no paid calls or top-ups just to run it, the owner-approval gate before final render is mandatory, and publishing any output needs the owner's yes. For an ordinary build, skip this step.
-3. Optional: recreate a reference animation (a site section, widget, hero, recording or gif) as original, restyled motion, proven frame by frame. Source: repo: skills/reanimate (a pointer note; the upstream skill is fetched at a pinned commit). Binding: read skills/reanimate/PROVENANCE.md first; its guardrails apply: clone the movement and never the creative, restyle fully in the owner's own brand, no paid calls just to run it, output stays a private preview until the owner says yes. For an ordinary build, skip this step.
-4. Keep look distinct across projects, hold shared quality. Source: repo: skills/visual-independence-governor.
-5. Taste audit (audit-only by default). Source: repo: skills/icm-awwwards-taste-gauntlet-audit.
-6. Mobile, motion, accessibility, deploy gate. Source: repo: skills/mobile-first-site-proof.
+## Run files
 
-## Gate
+Paths, the verdict format, status and stale passes are in [\_shared/runs.md](_shared/runs.md).
 
-Audit first; repair only with a recorded decision.
+## Stages
+
+| #   | Stage                     | Contract                                                           | Runs                                                  |
+| --- | ------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------- |
+| 01  | Grill the brief           | [stages/01_grill/CONTEXT.md](stages/01_grill/CONTEXT.md)           | always                                                |
+| 02  | Validate a new concept    | [stages/02_validate/CONTEXT.md](stages/02_validate/CONTEXT.md)     | new product or concept; otherwise recorded as skipped |
+| 03  | References and type       | [stages/03_references/CONTEXT.md](stages/03_references/CONTEXT.md) | always                                                |
+| 04  | Journey and wireframe     | [stages/04_wireframe/CONTEXT.md](stages/04_wireframe/CONTEXT.md)   | always                                                |
+| 05  | Brand kit and launch pack | [stages/05_brand-kit/CONTEXT.md](stages/05_brand-kit/CONTEXT.md)   | always                                                |
+| 06  | Build and cook            | [stages/06_build/CONTEXT.md](stages/06_build/CONTEXT.md)           | always                                                |
+| 07  | Gauntlet                  | [stages/07_gauntlet/CONTEXT.md](stages/07_gauntlet/CONTEXT.md)     | always                                                |
+
+After 07 passes, launch continues in [W4 ship and operate](../w4-ship-and-operate/WORKFLOW.md).
+
+## Shared rules (read when a stage names them)
+
+- [\_shared/runs.md](_shared/runs.md): run paths, verdict format, status and stale passes.
+- [\_shared/quality-bar.md](_shared/quality-bar.md): authority (who approves what), bans, rulings and the ship checklist.
+- [\_shared/taste-principles.md](_shared/taste-principles.md): generating options without defaults; never a judge.
+- [\_shared/landing-page-strategy.md](_shared/landing-page-strategy.md): project lock, conversion contract, CTA rules, reviewers.
+- [\_shared/validation.md](_shared/validation.md): Proven-Better-New and the MVP cut.
+- [\_shared/brand-kit.md](_shared/brand-kit.md): the vector kit and launch-pack contract.
+- [design-references.md](design-references.md): where references come from, in the owner's order, and what may be studied.
+- [design-libraries.md](design-libraries.md): optional component libraries.
+- Conduct in every stage: [Digital Principles](../../../docs/governance/DIGITAL-PRINCIPLES.md), read once at the start of the run (stage 01 lists it), not loaded with each stage.
+
+Awwwards MCP is one optional research tool inside stage 03 (see design-references.md). Do not preload Inspo, Awwwards and every visual library at once.
+
+Optional, inside stage 06 or 03: to recreate a reference animation as original, restyled motion, use [skills/reanimate](../../reanimate/SKILL.md) (a pointer note; read its PROVENANCE.md first). Clone the movement, never the creative; output stays a private preview until the owner says yes. For an ordinary build, skip it.
