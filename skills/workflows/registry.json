@@ -834,6 +834,11 @@
       "activation": "at-step"
     },
     {
+      "id": "peakcut",
+      "title": "PeakCut / long video to vertical clips",
+      "workflow": "w8-media-gen",
+      "when": "Only when the owner asks to cut a long video into captioned vertical clips and a hosted PeakCut instance is available",
+      "path": "skills/video/peakcut/SKILL.md",
       "id": "craft-anything",
       "title": "Craft Anything / study a site, app or game and rebuild it as the owner's own",
       "workflow": "w5-web-design",
