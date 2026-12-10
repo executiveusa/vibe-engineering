@@ -6,6 +6,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { validateAuditRuns } from './security-audit-gate.mjs';
 import { inspectWorkspace, REQUIRED_STAGES } from './factory-doctor.mjs';
+import { validateHttpsReceipt } from '../factory/icm/template/shared/https-release-gate.mjs';
 
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
 const exists = async (file) =>
@@ -204,6 +205,10 @@ export async function shipGate(root, { candidate } = {}) {
     if (mission?.status !== 'NOT_APPLICABLE' || mission?.decision !== 'NOT APPLICABLE' || !mission?.reason)
       failures.push('MISSION v2 non-web exception is incomplete');
   } else if (mission?.applicability === 'WEB') {
+    const httpsOrigins = await readJson(path.join(root, 'docs', 'release-https-origins.json')).catch(() => null);
+    const httpsReceipt = await readJson(receiptPath(root, 'https-release.json')).catch(() => null);
+    if (!validateHttpsReceipt(httpsReceipt, httpsOrigins, resolvedCandidate))
+      failures.push('HTTPS release gate did not PASS for every approved public origin on this exact candidate');
     const workLogFields = ['mode', 'outcome', 'target', 'constraints', 'contentPolicy', 'proof', 'ownership', 'commercialValue'];
     for (const field of workLogFields) if (!mission?.workLog?.[field]) failures.push(`MISSION v2 work log missing ${field}`);
     if (!['LOCKED', 'REDUCE_WITH_APPROVAL', 'REWRITE_WITH_APPROVAL'].includes(mission?.workLog?.contentPolicy))

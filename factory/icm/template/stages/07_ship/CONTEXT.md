@@ -17,6 +17,8 @@ One job: release the approved work reversibly, with ownership and live proof.
 
 1. For a website or web app, run the full owner-supplied MISSION v2 contract as the final product gate. Require all operating work-log fields, an explicit content policy, the applicable proof matrix, classified `UNVERIFIED` items, independent score >=8.5 with no P0/P1, exact-candidate evidence, and rollback. Write `docs/evidence/mission-v2-release.json`. Non-web software must write an exact-candidate `NOT_APPLICABLE` receipt with a specific reason.
 2. Require exact-candidate machine receipts for no-slop, subtraction, and voice/call proof. Non-user-facing and non-voice candidates must declare bounded N/A reasons; silent skips are HOLD.
+**Public-web HTTPS gate.** inventory every launch origin (including apex/www redirect aliases) in `docs/release-https-origins.json` as an array of HTTPS origins. Verify public trust, hostname, certificate expiry, and HTTP → HTTPS before any traffic switch. Run `node shared/https-release-gate.mjs --candidate FULL_COMMIT_SHA https://example.com https://www.example.com > docs/evidence/https-release.json`. A missing or older-than-24-hours receipt, pending issuance, plaintext service, invalid certificate, or redirect outside the approved HTTPS origins is HOLD. Recheck after release. Accept the provider's valid managed certificate; use automated Let's Encrypt (ACME) by default on self-hosted sites. For new domains, issue and verify against a neutral HTTPS holding response or validated staging route before promoting the app. Never turn off certificate validation.
+
 3. Require an exact-candidate security audit receipt. An auditor who is not the builder runs the security-audit skill (vendored validator: `factory/vendor/security-audit-skill/`) at least twice on the candidate and records the result with `scripts/security-audit-gate.mjs`, which writes `docs/evidence/security-audit.json`. Zero confirmed critical/high findings; every confirmed medium-or-above finding needs a recorded FIXED or WAIVED disposition. Sandbox targets only; never attack a live production target.
 4. Run `factory:ship-gate` on the exact candidate. It must confirm pinned Open Code Review PASS on that candidate, cold ICM walk PASS, independent review PASS, security audit PASS, and Judge SHIP. Any missing or stale receipt is HOLD.
 5. Prepare a reversible release. Verify destination, branch, environment, domains, data ownership, credentials ownership, monitoring, backup, rollback command, and post-release checks.
@@ -34,6 +36,7 @@ One job: release the approved work reversibly, with ownership and live proof.
 - `ownership-receipt.md` -> `output/`
 - `rights-release-receipt.md` -> `output/` when third-party distributable material exists
 - `rollback-receipt.md` -> `output/`
+- `https-release.json` -> `../../docs/evidence/` — fresh exact-candidate HTTPS evidence for public web projects.
 - `production-verification.md` -> `output/` — starts `NOT VERIFIED`; may become `VERIFIED` only after authorized release and successful live target checks.
 - `plain-language-summary.md` -> `output/`
 
