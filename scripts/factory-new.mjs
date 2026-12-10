@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-import { copyFile, mkdir, readFile, readdir, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises';
+import { appendFile, copyFile, mkdir, readFile, readdir, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectWorkspace, REQUIRED_STAGES } from './factory-doctor.mjs';
 
 const TEXT_EXTENSIONS = new Set(['.md', '.json', '.yaml', '.yml', '.mjs', '.js', '.txt']);
-const SUPPORTED_OPTIONS = new Set(['name', 'mode', 'domain', 'audience', 'target']);
+const SUPPORTED_OPTIONS = new Set(['name', 'mode', 'domain', 'audience', 'target', 'preset']);
 
 function parseArgs(argv) {
   const options = {
@@ -103,6 +103,9 @@ async function replaceTokens(root, replacements) {
 }
 
 export async function createWorkspace(options, sourceRoot, hooks = {}) {
+  if (options.preset !== undefined && options.preset !== 'sales-funnel') {
+    throw new Error('--preset must be sales-funnel.');
+  }
   const slug = slugify(options.name);
   const target = path.resolve(options.target ?? path.join(process.cwd(), 'workspaces', slug));
   const existingEntries = await directoryEntries(target);
@@ -121,6 +124,17 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
   try {
     const templateRoot = path.join(sourceRoot, 'factory', 'icm', 'template');
     await copyDirectory(templateRoot, temporaryTarget);
+    if (options.preset === 'sales-funnel') {
+      await copyFile(
+        path.join(sourceRoot, 'skills', 'workflows', 'w5-web-design', '_shared', 'sales-funnel-blueprint.md'),
+        path.join(temporaryTarget, 'references', 'SALES_FUNNEL.md'),
+      );
+      await appendFile(
+        path.join(temporaryTarget, 'CONTEXT.md'),
+        '\n## Sales funnel preset\n\nRead [the sales funnel blueprint](references/SALES_FUNNEL.md) for the current stage. Start at Intake and record the offer and follow-up route before drafting the page.\n',
+        'utf8',
+      );
+    }
     await mkdir(path.join(temporaryTarget, 'scripts'), { recursive: true });
     await copyFile(
       path.join(sourceRoot, 'scripts', 'factory-doctor.mjs'),
@@ -174,6 +188,7 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
         mode: options.mode,
         domain: options.domain,
         audience: options.audience,
+        ...(options.preset ? { preset: options.preset } : {}),
       },
       status: 'created',
       currentStage: '00_intake',
@@ -215,6 +230,7 @@ async function main() {
   console.log(`Location: ${result.target}`);
   console.log('Factory Doctor: PASS');
   console.log('Next stage: stages/00_intake/CONTEXT.md');
+  if (options.preset) console.log('Sales funnel blueprint: references/SALES_FUNNEL.md');
   console.log('Status: STRUCTURE READY — product not yet built or production-verified.');
 }
 
