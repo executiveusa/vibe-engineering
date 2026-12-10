@@ -70,6 +70,7 @@ Separate verified facts from assumptions. Inspect before asking the owner to rep
 8. Ship only the exact proven revision.
 9. Verify the live environment after release.
 10. Material operational change opens a new `INTENT`.
+11. Never promote a public website or web app until its intended origins pass HTTPS trust, hostname, expiry, and HTTP-to-HTTPS checks. Accept valid managed certificates; default to automatic Let's Encrypt on self-hosted sites. Missing or pending certificate proof is HOLD.
 
 ## Truth rules
 
