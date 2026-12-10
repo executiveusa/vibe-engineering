@@ -305,63 +305,59 @@ export async function shipGate(root, { candidate } = {}) {
         const finalConfirmed = new Map(findings.filter(x => x?.verdict === 'confirmed').map(x => [x.fingerprint, x.severity?.overall_severity]));
         for (const finding of runCheck.findings) {
           if (finding?.verdict !== 'confirmed') continue;
-          const severity = finding?.severity?.overa…3165 tokens truncated…XED or WAIVED disposition, and the receipt binds the exact candidate SHA and findings hash. Sandbox targets only; existing apps get audit-only runs first, never live-target attacks.
+          const severity = finding?.severity?.overall_severity;
+          if (finalConfirmed.get(finding.fingerprint) !== severity) failures.push('security audit run finding disappeared or changed in final findings');
+          if (['critical','high'].includes(severity)) failures.push('security audit run contains confirmed critical or high');
+        }
+        for (const [severity, count] of Object.entries(actualCounts)) if (security.counts?.confirmed?.[severity] !== count) failures.push('security audit counts do not match findings');
+      } catch { failures.push('security audit findings could not be checked'); }
+    }
+  }
+  if (receipts['judge-verdict.json']?.verdict !== 'SHIP')
+    failures.push('Judge did not return SHIP');
+  if (receipts['judge-verdict.json']?.candidate !== resolvedCandidate)
+    failures.push('Judge receipt is stale for candidate');
+  const personalityRequired = receipts['judge-verdict.json']?.requiredGates?.includes('personality-drift');
+  if (personalityRequired) {
+    const personalityFile = receiptPath(root, 'personality-drift.json');
+    if (!(await exists(personalityFile))) failures.push('missing personality-drift.json');
+    else {
+      try {
+        const personality = await readJson(personalityFile);
+        if (personality.status !== 'PASS') failures.push('personality drift gauntlet did not PASS');
+        if (personality.candidate !== resolvedCandidate) failures.push('personality drift receipt is stale for candidate');
+      } catch { failures.push('invalid personality-drift.json'); }
+    }
+  }
+  return { status: failures.length ? 'HOLD' : 'SHIP', candidate: resolvedCandidate, failures };
+}
 
-Ship only the exact proven revision. Production release requires authorized human approval where the project contract requires it. After release, verify the live target before claiming production success.
-
-## OPERATE
-
-Compare the promise with actual use. Measure user/customer outcomes, cost, incidents, accessibility, revenue/savings/validated learning, ownership health, and why people stay or leave.
-
-Production signals may open a new `INTENT`, but consequential remediation follows the same gates. Autonomous maintenance does not bypass Council, Judge, ownership, or rollback.
-
-## No-slop rule
-
-AI slop is any important output that exists because the model defaulted to it instead of because the project chose it.
-
-Check strategy, copy, UI, architecture, code, business logic, and production output. Ask:
-
-**What part of this exists because we chose it, and what part exists because the model defaulted to it?**
-
-A detector or banned-pattern list is evidence to inspect, not a substitute for judgment.
-
-## Reference and rights rule
-
-When taste or comparative quality matters, the bar must be named, fetchable, and comparable.
-
-Record material external methods, code, text, design references, datasets, images, audio, and other third-party inputs with source, owner, license/terms, what was used, what changed, and distribution impact.
-
-Possessing a media file is not by itself permission to publish it.
-
-## Ownership rule
-
-Before release, the owner should be able to find and control the code, data, repository, deployment, domain, billing, critical accounts, export path, documentation, and rollback. Another competent builder or agent should be able to continue without reconstructing the system from chat history.
-
-## Invocation contract
-
-Equivalent entry instructions:
-
-- `Use Vibe Engineering.`
-- `HOUSE this project.`
-- `LOCK this into the Vibe House architecture.`
-- `Continue from current ICM state on the pinned House version.`
-
-The skill decides the current stage from repository state. It does not restart completed work or ask the user to repeat context already present in the filesystem.
-
-## Finish format
-
-For major work, report:
-
-- `DECISION`
-- `CHANGES`
-- `PROOF`
-- `STATUS`
-- `COMMERCIAL IMPACT`
-- `RISKS`
-- `ROLLBACK`
-- `NEXT`
-- `HUMAN APPROVAL` when required
-
-Do not claim SHIP or production success without the evidence required by the current stage.
-
-Security audit evidence rule: use sandboxed source/local checks only, no production credentials or live-target attacks. Require two distinct completed audit-run evidence files for the exact candidate SHA, each binding its findings file SHA-256, auditor identity, and completion time. The final gate re-runs the pinned validator and derives severity counts and fingerprint disposition coverage from findings bytes; a claimed runCount or receipt assertion alone never passes.
+function option(args, name) {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+}
+async function main() {
+  const [command, workspace = '.', ...args] = process.argv.slice(2);
+  const root = path.resolve(workspace);
+  let result;
+  if (command === 'status') result = await inspectWorkspace(root);
+  else if (command === 'walk') result = await recordWalk(root);
+  else if (command === 'review')
+    result = await review(root, {
+      base: option(args, '--base'),
+      candidate: option(args, '--candidate'),
+    });
+  else if (command === 'ship-gate')
+    result = await shipGate(root, { candidate: option(args, '--candidate') });
+  else
+    throw new Error(
+      'Usage: factory-control <status|walk|review|ship-gate> <workspace> [--base SHA --candidate SHA]',
+    );
+  console.log(JSON.stringify(result, null, 2));
+  if (['HOLD', 'FAIL'].includes(result.status)) process.exitCode = 1;
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname)
+  main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
