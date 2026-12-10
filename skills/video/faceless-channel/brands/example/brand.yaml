@@ -1,0 +1,18 @@
+# Example brand. Copy this folder to start a channel for any business or nonprofit:
+#   cp -r brands/example /path/to/private/brands/<slug>
+# Keep real brands (rights ledger, scripts, deal terms) OUT of this public repo.
+name: Example Co
+slug: example
+entity: "Rights owner entity (the LLC, SPC or nonprofit that owns the channel and masters)."
+audience: general            # general | made_for_kids
+languages: [en, es]          # add pt, fr, ja ... translation fills them
+primary_language: en
+default_privacy: private     # every upload starts private until a human flips it
+channel_id: ""
+ai_disclosure: "Made with AI-assisted visuals and voices. (c) Example Co."
+tags: [example, explainer, learn spanish, english spanish subtitles]
+voices:                      # speaker -> ElevenLabs voice_id (leave empty to skip voice)
+  Host: ""
+style:
+  look: "Clean explainer: one accent color on dark background"
+  subtitle_accent_ass: "&H0000D7FF"
