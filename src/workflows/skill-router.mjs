@@ -51,6 +51,16 @@ export function listSkillSources(workflowId = null) {
   return [...local, ...registry.sources].filter((item) => !workflowId || item.workflow === workflowId);
 }
 
+export function getSkillSource(id) {
+  const source = listSkillSources().find((item) => item.id === id || item.aliases?.includes(id));
+  if (!source) return null;
+  const blocked = ['quarantined', 'unavailable'].includes(source.status);
+  return {
+    ...source,
+    nextRead: blocked ? null : source.path ?? source.url,
+  };
+}
+
 export function routeWorkflow({ request = '', icmStage = null, workflowId = null, builderModel = null, reviewerModel = null, base = null, candidate = null, changedFiles = [] } = {}) {
   if (typeof request !== 'string' || request.length > 4000) throw new TypeError('request must be text of at most 4000 characters');
   if (workflowId && !getWorkflow(workflowId)) throw new TypeError('unknown workflowId');
@@ -64,7 +74,9 @@ export function routeWorkflow({ request = '', icmStage = null, workflowId = null
       (stage && item.stages.includes(stage) ? 2 : 0),
   })).sort((a, b) => b.score - a.score);
   const fallback = registry.stages[stage] || 'w1-intake-to-spec';
-  const selected = workflowId ? getWorkflow(workflowId) : ranked[0].score > (stage ? 2 : 0) ? ranked[0].item : getWorkflow(fallback);
+  const taskMatched = ranked[0].score > (stage ? 2 : 0);
+  const selected = workflowId ? getWorkflow(workflowId) : taskMatched ? ranked[0].item : getWorkflow(fallback);
+  const selection = workflowId ? 'explicit' : taskMatched ? 'task-match' : stage ? 'stage-default' : 'unmatched';
   const eligible = new Set(selected.specialists);
   const specialists = registry.sources
     .filter((source) => eligible.has(source.id) || (source.workflow === selected.id && source.status === 'canonical'))
@@ -84,7 +96,7 @@ export function routeWorkflow({ request = '', icmStage = null, workflowId = null
   const command = 'ocr review --from ' + safeRef(base, '<base>') + ' --to ' + safeRef(candidate, '<candidate>');
 
   return {
-    registryVersion: registry.version, workflow: brief(selected), icmStage: stage,
+    registryVersion: registry.version, workflow: brief(selected), icmStage: stage, selection,
     readOrder: [...registry.icm, registry.authority, selected.entry],
     lazyLoadRule: 'Read only the selected workflow and its current step source; do not preload the full skills directory or untrusted external repositories.',
     steps: selected.steps.map((step, index) => ({

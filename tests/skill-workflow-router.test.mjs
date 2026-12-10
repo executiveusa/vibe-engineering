@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { getWorkflow, listWorkflows, listSkillSources, routeWorkflow, dispatchIndependentReview, runCompletionReview } from '../src/workflows/skill-router.mjs';
+import { join, sep } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { getSkillSource, getWorkflow, listWorkflows, listSkillSources, routeWorkflow, dispatchIndependentReview, runCompletionReview } from '../src/workflows/skill-router.mjs';
 import handler from '../api/v1/workflow-router.mjs';
 
 test('nine existing workflows are indexed without loading procedure text', () => {
@@ -20,10 +21,22 @@ test('nine existing workflows are indexed without loading procedure text', () =>
 
 test('source registry retains optional and quarantined upstream references', () => {
   const sources = listSkillSources();
-  assert.equal(sources.length, 67);
   const local = sources.filter((source) => source.kind === 'in-repository');
-  assert.equal(local.length, 36);
-  for (const item of local) assert.ok(existsSync(item.path), item.path);
+  const skillFiles = readdirSync('skills', { recursive: true })
+    .map((file) => String(file).split(sep).join('/'))
+    .filter((file) => file.endsWith('/SKILL.md'))
+    .map((file) => 'skills/' + file);
+  assert.deepEqual(local.map((source) => source.path).sort(), skillFiles.sort());
+  const registry = JSON.parse(readFileSync('skills/workflows/registry.json', 'utf8'));
+  assert.equal(registry.sourceCoverage.inRepositorySkills, local.length);
+  for (const item of local) {
+    assert.ok(item.title.trim() && item.when.trim(), item.id);
+    assert.ok(getWorkflow(item.workflow), item.id);
+    const body = readFileSync(item.path, 'utf8');
+    const name = body.match(/^name: (\S+)/m)?.[1];
+    assert.ok(name === item.id || item.aliases?.includes(name), item.id);
+    assert.match(body, /^---\r?\n(?:(?!^---$)[\s\S])*?^description:\s*[^\s]/m, item.id);
+  }
   assert.equal(new Set(sources.map((source) => source.id)).size, sources.length);
   assert.equal(sources.find((source) => source.id === 'impeccable').status, 'quarantined');
   assert.equal(sources.find((source) => source.id === 'design-ui-ux').status, 'unavailable');
@@ -32,6 +45,33 @@ test('source registry retains optional and quarantined upstream references', () 
   for (const skill of ['master-mode', 'contagious-campaign-director', 'preserve-standards-forget-style']) {
     assert.ok(local.some((source) => source.id === skill), skill);
   }
+});
+
+test('cold CLI route and exact lookup find one source without returning its body', () => {
+  const run = (...args) => JSON.parse(execFileSync(process.execPath, ['scripts/vibe.mjs', ...args], { encoding: 'utf8' }));
+  const cases = [
+    ['Fix a layout shift', 'BUILD', 'w5-web-design', 'fix-layout-shift'],
+    ['Review animations', 'PROOF', 'w3-proof-and-review', 'review-animations'],
+    ['Plan a Vox explainer', 'SPEC', 'w8-media-gen', 'vox-explainer'],
+  ];
+  for (const [request, stage, workflow, skill] of cases) {
+    const route = run('route', request, stage);
+    assert.equal(route.workflow.id, workflow);
+    assert.equal(route.selection, 'task-match');
+    assert.ok(route.availableLocalSkills.some((item) => item.id === skill && item.load === 'on-demand'));
+    assert.equal(route.readOrder.filter((file) => file.endsWith('WORKFLOW.md')).length, 1);
+    const selected = run('skill-source', skill);
+    assert.equal(selected.nextRead, selected.path);
+    assert.ok(selected.when && existsSync(selected.nextRead));
+    assert.ok(!('steps' in selected) && !('body' in selected));
+  }
+  assert.equal(run('route', 'obscure unrelated topic').workflow, null);
+  assert.equal(getSkillSource('impeccable').nextRead, null);
+  assert.equal(getSkillSource('rea').status, 'optional');
+  assert.equal(getSkillSource('refero-design').id, 'third-party/refero-design');
+  assert.equal(getSkillSource('missing-skill'), null);
+  const callable = run('skill', 'grill');
+  assert.equal(callable.id, 'grill');
 });
 
 test('stage selection defaults to canonical ICM mapping, including physical folder names', () => {
@@ -103,6 +143,20 @@ test('public API returns metadata, rejects invalid mutations and never executes 
   const resGet = mockResponse();
   await handler({ method: 'GET' }, resGet);
   assert.equal(resGet.data.workflows.length, 9);
+  const exact = mockResponse();
+  await handler({ method: 'GET', query: { skill: 'cook' } }, exact);
+  assert.equal(exact.statusCode, 200);
+  assert.deepEqual(Object.keys(exact.data), ['source']);
+  assert.equal(exact.data.source.nextRead, 'skills/cook/SKILL.md');
+  const nested = mockResponse();
+  await handler({ method: 'GET', query: { skill: 'third-party/refero-design' } }, nested);
+  assert.equal(nested.data.source.id, 'third-party/refero-design');
+  const missing = mockResponse();
+  await handler({ method: 'GET', query: { skill: 'unknown' } }, missing);
+  assert.equal(missing.statusCode, 404);
+  const invalid = mockResponse();
+  await handler({ method: 'GET', query: { skill: '../AGENTS.md' } }, invalid);
+  assert.equal(invalid.statusCode, 400);
   const resPost = mockResponse();
   await handler({ method: 'POST', body: { request: 'UX audit', icmStage: 'PROOF' } }, resPost);
   assert.equal(resPost.statusCode, 200);
