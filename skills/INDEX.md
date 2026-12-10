@@ -18,6 +18,7 @@
 | Registry Cut (373 -> ~60 active + Archive) | 373 | Collapse 73 decks -> 1 `html-ppt`; 8 reviews -> 1 `Adversarial Review Pass`; 37 vendor siblings (`gsap/figma/fal/venice/orbit`) -> 5; 6 `design-taste` -> 1 trimmed core; archive ~200 one-offs with index |
 | PARÃ‰ Spine | 12 | **#11 `PARE-ONLY`** (keep all 12 intact as the model frontmatter standard!) |
 | Matt Pocock (`v1.2.3` pin) | 35 | Read-only reference mapped across **#1â€“#7** (preserves `resolving-merge-conflicts`) |
+| Emil Kowalski (`emilkowalski/skills`, MIT, 2026-12-10) | 9 skills + cheatsheet | **`skills/animation/`** (animate, performance, vocabulary, choreograph, review, improve, find-opportunities, fix-layout-shift, gestures; LICENSE + PROVENANCE.md kept) |
 
 ## Your Quick Sign-Off (Reply by Letter or "Approve All A-H")
 - **A.** Approve the 9 workflows + 2 on-demand packs (`10. DOMAIN-PACKS`, `11. PARE-ONLY`)? *(Recommended: **Yes**)*
