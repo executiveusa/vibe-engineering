@@ -19,6 +19,7 @@
 | PARÃ‰ Spine | 12 | **#11 `PARE-ONLY`** (keep all 12 intact as the model frontmatter standard!) |
 | Matt Pocock (`v1.2.3` pin) | 35 | Read-only reference mapped across **#1â€“#7** (preserves `resolving-merge-conflicts`) |
 | Emil Kowalski (`emilkowalski/skills`, MIT, 2026-12-10) | 9 skills + cheatsheet | **`skills/animation/`** (animate, performance, vocabulary, choreograph, review, improve, find-opportunities, fix-layout-shift, gestures; LICENSE + PROVENANCE.md kept) |
+| HumanLayer (`humanlayer/skills`, MIT, 2026-12-10) | 7 skills | **`skills/workflows/humanlayer/`** (rpi + agents, show-me, visual-pr, design-control-loop, build-iterated-agentic-loop, improve-claude-md, narrow-react-prop-types; LICENSE + PROVENANCE.md kept; standalone, not in the w-router) |
 
 ## Your Quick Sign-Off (Reply by Letter or "Approve All A-H")
 - **A.** Approve the 9 workflows + 2 on-demand packs (`10. DOMAIN-PACKS`, `11. PARE-ONLY`)? *(Recommended: **Yes**)*
