@@ -33,10 +33,8 @@ cmd = [
     "-vf", f"fade=t=in:st=0:d=0.45,fade=t=out:st={max(0.0, dur-0.45)}:d=0.45",
     "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
     "-crf", "18", "-preset", "fast", "-pix_fmt", "yuv420p",
-    "-c:a", "aac", "-b:a", "192k", "-movflags +faststart", out_path, "-loglevel", "error"
+    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out_path, "-loglevel", "error"
 ]
-# fix movflags argument split
-cmd[-3:-1] = ["-movflags", "+faststart", out_path]
 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
 cx, cy = rw / 2.0, rh / 2.0
