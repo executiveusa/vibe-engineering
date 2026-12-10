@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Sub-pixel, zero-shake cinema Ken Burns generator (OpenCV INTER_CUBIC affine -> FFmpeg H.264 High@4.1)
-# Usage: bash ken-burns.sh <input_image> <output.mp4> [duration_sec=5] [mode=push-in|pull-out|pan-right]
+# Sub-pixel, zero-shake documentary Ken Burns generator (OpenCV INTER_CUBIC affine -> FFmpeg H.264 High@4.1)
+# Usage: bash ken-burns.sh <input_image> <output.mp4> [duration_sec=6] [mode=push-in|pull-out|pan-right|pan-left|diagonal]
 
 IN="${1:?Usage: ken-burns.sh <input_image> <output.mp4> [duration_sec] [mode]}"
 OUT="${2:?Usage: ken-burns.sh <input_image> <output.mp4> [duration_sec] [mode]}"
-DUR="${3:-5}"
+DUR="${3:-6}"
 MODE="${4:-push-in}"
 
 python3 - "$IN" "$OUT" "$DUR" "$MODE" << 'EOF'
@@ -20,9 +20,8 @@ img = cv2.imread(in_path)
 if img is None:
     raise SystemExit(f"Could not read image: {in_path}")
 
-# Fit image to cover 1920x1080 with 1.12x headroom for sub-pixel zoom/pan
 ih, iw = img.shape[:2]
-scale = max(W / iw, H / ih) * 1.12
+scale = max(W / iw, H / ih) * 1.14
 rw, rh = int(round(iw * scale)), int(round(ih * scale))
 base = cv2.resize(img, (rw, rh), interpolation=cv2.INTER_LANCZOS4)
 
@@ -34,25 +33,32 @@ cmd = [
     "-vf", f"fade=t=in:st=0:d=0.45,fade=t=out:st={max(0.0, dur-0.45)}:d=0.45",
     "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
     "-crf", "18", "-preset", "fast", "-pix_fmt", "yuv420p",
-    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out_path, "-loglevel", "error"
+    "-c:a", "aac", "-b:a", "192k", "-movflags +faststart", out_path, "-loglevel", "error"
 ]
+# fix movflags argument split
+cmd[-3:-1] = ["-movflags", "+faststart", out_path]
 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
 cx, cy = rw / 2.0, rh / 2.0
 for i in range(frames):
-    # Smooth ease-in-out cosine curve (0 -> 1)
     t = 0.5 - 0.5 * np.cos(np.pi * (i / max(1, frames - 1)))
     if mode == "push-in":
-        z = 1.00 + 0.08 * t
-        tx, ty = 0.0, 0.0
+        z, tx, ty = 1.00 + 0.08 * t, 0.0, 0.0
     elif mode == "pull-out":
-        z = 1.08 - 0.08 * t
-        tx, ty = 0.0, 0.0
+        z, tx, ty = 1.08 - 0.08 * t, 0.0, 0.0
     elif mode == "pan-right":
         z = 1.04
-        max_shift = (rw - W / z) * 0.42
-        tx = -max_shift + 2.0 * max_shift * t
-        ty = 0.0
+        ms = (rw - W / z) * 0.42
+        tx, ty = -ms + 2.0 * ms * t, 0.0
+    elif mode == "pan-left":
+        z = 1.04
+        ms = (rw - W / z) * 0.42
+        tx, ty = ms - 2.0 * ms * t, 0.0
+    elif mode == "diagonal":
+        z = 1.00 + 0.07 * t
+        msx = (rw - W / 1.07) * 0.30
+        msy = (rh - H / 1.07) * 0.25
+        tx, ty = -msx + 2.0 * msx * t, msy - 2.0 * msy * t
     else:
         raise SystemExit(f"Unknown mode: {mode}")
 

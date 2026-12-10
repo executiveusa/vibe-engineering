@@ -60,3 +60,14 @@ bash skills/cinematic-video-studio/scripts/walk-test.sh
   git clone https://github.com/HKUDS/ViMax.git ~/.tools/ViMax && cd ~/.tools/ViMax && uv sync
   ```
 - **Rule:** Use ViMax for **animation, storyboards, and clearly labeled creative visuals** — never to fabricate real documentary footage (real documentary work stays in FFmpeg / MLT `melt` / OpenTimelineIO).
+
+---
+
+## Sub-Pixel Ken Burns Documentary Motion (`scripts/ken-burns.sh`)
+
+Never use raw FFmpeg `zoompan` directly on 1080p stills (integer-pixel rounding causes visible shake). Always use `scripts/ken-burns.sh`, which renders **floating-point sub-pixel OpenCV `INTER_CUBIC` affine motion** with a smooth cosine ease-in-out curve and `0.45s` fades:
+
+```bash
+# Modes: push-in | pull-out | pan-right | pan-left | diagonal
+bash skills/cinematic-video-studio/scripts/ken-burns.sh archival_photo.webp clip.mp4 6 push-in
+```
