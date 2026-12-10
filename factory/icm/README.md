@@ -39,6 +39,14 @@ npm run factory:new -- \
   --target ./workspaces/neighborhood-health-guide
 ```
 
+### Sales funnel preset
+
+```bash
+npm run factory:new -- --name "Speed to Lead" --preset sales-funnel --audience "Local home-service operators"
+```
+
+Start at the generated `CONTEXT.md` and `stages/00_intake/CONTEXT.md`. The preset copies the [sales funnel blueprint](../../skills/workflows/w5-web-design/_shared/sales-funnel-blueprint.md) into the workspace, including the offer brief, page structure, routing and ICM handoff. It creates the control workspace for a new offer or an existing product. Point the build stage at the owner's product repo and approved deploy path.
+
 ### Modes
 
 - `greenfield` creates the control workspace for a new product.

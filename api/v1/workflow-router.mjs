@@ -1,4 +1,4 @@
-import { listWorkflows, listSkillSources, routeWorkflow } from '../../src/workflows/skill-router.mjs';
+import { getSkillSource, listWorkflows, listSkillSources, routeWorkflow } from '../../src/workflows/skill-router.mjs';
 
 const FIELDS = new Set(['request', 'icmStage', 'workflowId', 'builderModel', 'reviewerModel', 'candidate', 'base', 'changedFiles']);
 
@@ -17,6 +17,15 @@ function valid(body) {
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     res.setHeader('cache-control', 'public, max-age=60');
+    const skill = req.query?.skill;
+    if (skill !== undefined) {
+      if (typeof skill !== 'string' || skill.length > 80 || !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(skill)) {
+        return res.status(400).json({ error: 'INVALID_SKILL_ID' });
+      }
+      const source = getSkillSource(skill);
+      return source ? res.status(200).json({ source }) : res.status(404).json({ error: 'SKILL_NOT_FOUND' });
+    }
+
     return res.status(200).json({ workflows: listWorkflows(), sourceCount: listSkillSources().length,
       routing: 'POST a task and ICM stage to receive a lazy-load packet. No code execution or subagents are triggered by this endpoint.' });
   }

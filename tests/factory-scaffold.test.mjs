@@ -243,3 +243,41 @@ test('concurrent writes to an initially empty target are preserved', async () =>
     await rm(tempRoot, { recursive: true, force: true });
   }
 });
+
+test('sales funnel preset routes a normal ICM workspace to the canonical blueprint', async () => {
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'vibe-sales-funnel-'));
+  const target = path.join(tempRoot, 'sales-funnel');
+  try {
+    const generated = run(createScript, [
+      '--name', 'Speed to Lead',
+      '--mode', 'brownfield',
+      '--preset', 'sales-funnel',
+      '--target', target,
+    ]);
+    assert.equal(generated.status, 0, generated.stderr);
+    assert.match(generated.stdout, /Sales funnel blueprint: references\/SALES_FUNNEL\.md/);
+    const context = await readFile(path.join(target, 'CONTEXT.md'), 'utf8');
+    assert.match(context, /\]\(references\/SALES_FUNNEL\.md\)/);
+    const copied = await readFile(path.join(target, 'references', 'SALES_FUNNEL.md'), 'utf8');
+    const source = await readFile(path.join(repoRoot, 'skills/workflows/w5-web-design/_shared/sales-funnel-blueprint.md'), 'utf8');
+    assert.equal(copied, source);
+    const state = JSON.parse(await readFile(path.join(target, '.factory', 'state.json'), 'utf8'));
+    assert.equal(state.currentStage, '00_intake');
+    assert.deepEqual(state.completedStages, []);
+    assert.equal(state.project.preset, 'sales-funnel');
+    const doctor = run(doctorScript, [target]);
+    assert.equal(doctor.status, 0, doctor.stderr);
+
+    const rejectedTarget = path.join(tempRoot, 'rejected');
+    const rejected = run(createScript, [
+      '--name', 'Invalid preset',
+      '--preset', 'unknown',
+      '--target', rejectedTarget,
+    ]);
+    assert.notEqual(rejected.status, 0);
+    assert.match(rejected.stderr, /--preset must be sales-funnel/);
+    await assert.rejects(access(rejectedTarget), { code: 'ENOENT' });
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
+  }
+});

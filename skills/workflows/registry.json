@@ -138,7 +138,8 @@
         "user journey",
         "accessibility",
         "usability",
-        "regression"
+        "regression",
+        "review animations"
       ],
       "entry": "skills/workflows/w3-proof-and-review/WORKFLOW.md",
       "steps": [
@@ -259,7 +260,13 @@
         "scroll site",
         "parallax",
         "scrollytelling",
-        "layered hero"
+        "layered hero",
+        "web animation",
+        "layout shift",
+        "drag gesture",
+        "choreograph",
+        "sales funnel",
+        "speed to lead"
       ],
       "entry": "skills/workflows/w5-web-design/WORKFLOW.md",
       "steps": [
@@ -440,7 +447,10 @@
         "render",
         "creative",
         "generate media",
-        "music"
+        "music",
+        "vox explainer",
+        "storyboard",
+        "cinematic video"
       ],
       "entry": "skills/workflows/w8-media-gen/WORKFLOW.md",
       "steps": [
@@ -539,8 +549,8 @@
       "url": "https://refero.design/",
       "workflow": "w5-web-design",
       "kind": "inspiration",
-      "status": "Respect paid reference service licensing",
-      "warning": null
+      "status": "optional",
+      "warning": "Respect paid reference service licensing."
     },
     {
       "id": "details",
@@ -807,7 +817,7 @@
       "id": "contagious-campaign-director",
       "title": "Contagious Campaign Director",
       "workflow": "w1-intake-to-spec",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When designing a growth campaign that needs a reason for people to share and a bounded test.",
       "path": "skills/contagious-campaign-director/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -839,6 +849,11 @@
       "workflow": "w8-media-gen",
       "when": "Only when the owner asks to cut a long video into captioned vertical clips and a hosted PeakCut instance is available",
       "path": "skills/video/peakcut/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
       "id": "craft-anything",
       "title": "Craft Anything / study a site, app or game and rebuild it as the owner's own",
       "workflow": "w5-web-design",
@@ -862,7 +877,7 @@
       "id": "emotion-design",
       "title": "Emotion Design",
       "workflow": "w6-copy-and-voice",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When specific audience emotions should shape a message or experience.",
       "path": "skills/emotion-design/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -896,13 +911,16 @@
       "path": "skills/grill-me-meeting-adapter/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
-      "activation": "at-step"
+      "activation": "at-step",
+      "aliases": [
+        "meeting-os-grill-followup"
+      ]
     },
     {
       "id": "guerrilla-field-activations",
       "title": "Guerrilla Field Activations",
       "workflow": "w7-research-and-skill-making",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When planning a small, permissioned in-person activation and its evidence collection.",
       "path": "skills/guerrilla-field-activations/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -982,7 +1000,7 @@
       "id": "practical-value-engine",
       "title": "Practical Value Engine",
       "workflow": "w6-copy-and-voice",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When turning useful expertise into a handout, tool, or other shareable resource.",
       "path": "skills/practical-value-engine/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -1022,7 +1040,7 @@
       "id": "public-proof",
       "title": "Public Proof",
       "workflow": "w6-copy-and-voice",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When deciding which permissioned evidence to show and how to verify its claims.",
       "path": "skills/public-proof/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -1052,7 +1070,7 @@
       "id": "social-currency-lab",
       "title": "Social Currency Lab",
       "workflow": "w6-copy-and-voice",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When the audience needs a real reason to share an offer with peers.",
       "path": "skills/social-currency-lab/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -1072,7 +1090,7 @@
       "id": "story-carrier",
       "title": "Story Carrier",
       "workflow": "w6-copy-and-voice",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When a message needs a retellable story that carries the central claim.",
       "path": "skills/story-carrier/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -1086,7 +1104,10 @@
       "path": "skills/third-party/refero-design/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
-      "activation": "at-step"
+      "activation": "at-step",
+      "aliases": [
+        "refero-design"
+      ]
     },
     {
       "id": "third-party/starnet-refero-research",
@@ -1096,13 +1117,16 @@
       "path": "skills/third-party/starnet-refero-research/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
-      "activation": "at-step"
+      "activation": "at-step",
+      "aliases": [
+        "starnet-refero-research"
+      ]
     },
     {
       "id": "trigger-design",
       "title": "Trigger Design",
       "workflow": "w6-copy-and-voice",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When connecting a useful action to a recurring context or cue.",
       "path": "skills/trigger-design/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -1142,7 +1166,7 @@
       "id": "word-of-mouth-experiment-loop",
       "title": "Word Of Mouth Experiment Loop",
       "workflow": "w7-research-and-skill-making",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When planning or reviewing a bounded referral or sharing experiment.",
       "path": "skills/word-of-mouth-experiment-loop/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -1152,7 +1176,7 @@
       "id": "word-of-mouth-site-audit",
       "title": "Word Of Mouth Site Audit",
       "workflow": "w7-research-and-skill-making",
-      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "when": "When assessing an existing site for reasons and friction to share it.",
       "path": "skills/word-of-mouth-site-audit/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
@@ -1167,12 +1191,204 @@
       "kind": "in-repository",
       "status": "canonical",
       "activation": "at-step"
+    },
+    {
+      "id": "animate",
+      "title": "Build web motion",
+      "workflow": "w5-web-design",
+      "when": "When a justified interaction or transition needs to be built from scratch.",
+      "path": "skills/animation/animate/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "animation-performance",
+      "title": "Debug animation performance",
+      "workflow": "w5-web-design",
+      "when": "When web motion drops frames, churns layout or competes with main-thread work.",
+      "path": "skills/animation/animation-performance/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "animation-vocabulary",
+      "title": "Name a motion effect",
+      "workflow": "w5-web-design",
+      "when": "When the requested motion is described by feel and needs an established term.",
+      "path": "skills/animation/animation-vocabulary/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "choreograph",
+      "title": "Choreograph coordinated motion",
+      "workflow": "w5-web-design",
+      "when": "When multiple elements need intentional sequencing, timing and overlap.",
+      "path": "skills/animation/choreograph/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "find-animation-opportunities",
+      "title": "Find useful motion opportunities",
+      "workflow": "w5-web-design",
+      "when": "When auditing where motion would clarify feedback or orientation. Read-only planning.",
+      "path": "skills/animation/find-animation-opportunities/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "fix-layout-shift",
+      "title": "Fix unexpected layout shifts",
+      "workflow": "w5-web-design",
+      "when": "When font, image, data or interaction changes make controls or content jump.",
+      "path": "skills/animation/fix-layout-shift/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "gestures",
+      "title": "Design drag and swipe interactions",
+      "workflow": "w5-web-design",
+      "when": "When implementing interruptible drag, swipe, fling, or dismiss interactions.",
+      "path": "skills/animation/gestures/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "improve-animations",
+      "title": "Plan improvements to existing motion",
+      "workflow": "w5-web-design",
+      "when": "When auditing code for motion improvements and handing off prioritized implementation plans.",
+      "path": "skills/animation/improve-animations/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "review-animations",
+      "title": "Review implemented motion",
+      "workflow": "w3-proof-and-review",
+      "when": "When independently assessing animation craft, behavior, performance and accessibility.",
+      "path": "skills/animation/review-animations/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "cosmos-master-governor",
+      "title": "COSMOS Master Governor",
+      "workflow": "w1-intake-to-spec",
+      "when": "Only when the request explicitly uses the COSMOS ecosystem and needs its governance route or blind-review handoff.",
+      "path": "skills/cosmos-master-governor/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "at-step"
+    },
+    {
+      "id": "cinematic-video-studio",
+      "title": "Cinematic Video Studio",
+      "workflow": "w8-media-gen",
+      "when": "When a video project needs the studio toolchain or its local production and finishing pipeline.",
+      "path": "skills/video/cinematic-video-studio/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "vox-explainer",
+      "title": "Vox-style explainer recipe",
+      "workflow": "w8-media-gen",
+      "when": "When an authorized video brief specifically calls for this explainer pipeline and its provider budget is approved.",
+      "path": "skills/video/cinematic-video-studio/recipes/vox-explainer/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "at-step"
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 34,
+    "inRepositorySkills": 56,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
-  }
+  },
+  "standaloneSkills": [
+    {
+      "id": "rpi",
+      "title": "Research, plan, implement",
+      "when": "Use only when explicitly named for the upstream research-to-implementation sequence.",
+      "path": "skills/workflows/humanlayer/rpi/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/workflows/humanlayer/PROVENANCE.md"
+    },
+    {
+      "id": "show-me",
+      "title": "Show Me visual explanation",
+      "when": "Use for a visual explanation of an existing topic or idea.",
+      "path": "skills/workflows/humanlayer/show-me/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/workflows/humanlayer/PROVENANCE.md"
+    },
+    {
+      "id": "visual-pr",
+      "title": "Visual PR walkthrough",
+      "when": "Use only when explicitly named to prepare a visual pull-request walkthrough. Publishing follows House approval.",
+      "path": "skills/workflows/humanlayer/visual-pr/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/workflows/humanlayer/PROVENANCE.md"
+    },
+    {
+      "id": "design-control-loop",
+      "title": "Design an agent control loop",
+      "when": "Use when explicitly requested to design a repo-specific control loop.",
+      "path": "skills/workflows/humanlayer/design-control-loop/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/workflows/humanlayer/PROVENANCE.md"
+    },
+    {
+      "id": "build-iterated-agentic-loop",
+      "title": "Build an iterated agent loop",
+      "when": "Use when explicitly requested to build an approved repo-local loop. Scheduled execution needs its own approved scope.",
+      "path": "skills/workflows/humanlayer/build-iterated-agentic-loop/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/workflows/humanlayer/PROVENANCE.md"
+    },
+    {
+      "id": "improve-claude-md",
+      "title": "Improve CLAUDE.md instructions",
+      "when": "Use for a targeted Claude instruction-file improvement.",
+      "path": "skills/workflows/humanlayer/improve-claude-md/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/workflows/humanlayer/PROVENANCE.md"
+    },
+    {
+      "id": "narrow-react-prop-types",
+      "title": "Narrow React prop types",
+      "when": "Use when React prop types need to match the live code path.",
+      "path": "skills/workflows/humanlayer/narrow-react-prop-types/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/workflows/humanlayer/PROVENANCE.md"
+    }
+  ]
 }
