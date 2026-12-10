@@ -834,6 +834,16 @@
       "activation": "at-step"
     },
     {
+      "id": "craft-anything",
+      "title": "Craft Anything / study a site, app or game and rebuild it as the owner's own",
+      "workflow": "w5-web-design",
+      "when": "Only when the owner asks to study how an existing website, app or game works, or to rebuild one as the owner's own version, and a recorded capture checked against the original is needed",
+      "path": "skills/craft-anything/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
       "id": "deep-work",
       "title": "Deep Work",
       "workflow": "w2-build",

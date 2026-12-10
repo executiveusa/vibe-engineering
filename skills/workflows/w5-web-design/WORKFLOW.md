@@ -38,3 +38,5 @@ After 07 passes, launch continues in [W4 ship and operate](../w4-ship-and-operat
 Awwwards MCP is one optional research tool inside stage 03 (see design-references.md). Do not preload Inspo, Awwwards and every visual library at once.
 
 Optional, inside stage 06 or 03: to recreate a reference animation as original, restyled motion, use [skills/reanimate](../../reanimate/SKILL.md) (a pointer note; read its PROVENANCE.md first). Clone the movement, never the creative; output stays a private preview until the owner says yes. For an ordinary build, skip it.
+
+Optional, stage 03 or 06: to study how an existing site, app or game works, or to rebuild one as the owner's own version, use [skills/craft-anything](../../craft-anything/SKILL.md) (a pointer note; read its PROVENANCE.md first). Study mode is free; rebuild mode needs the owner's yes. Output stays a private preview. For an ordinary build, skip it.
