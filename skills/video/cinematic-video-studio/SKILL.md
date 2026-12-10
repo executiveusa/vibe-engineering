@@ -11,10 +11,10 @@ A portable, ICM-structured, CLI-native studio that **any agent** can drop into o
 
 ```bash
 # 1. Bootstrap the full open-source studio (Linux apt-get or macOS brew + Python pip)
-bash skills/cinematic-video-studio/scripts/install-studio.sh
+bash skills/video/cinematic-video-studio/scripts/install-studio.sh
 
 # 2. Run the Walk Test (verifies every pillar + renders a 1s test clip & .otio timeline)
-bash skills/cinematic-video-studio/scripts/walk-test.sh
+bash skills/video/cinematic-video-studio/scripts/walk-test.sh
 ```
 
 ## Directory Map (ICM Walkable)
