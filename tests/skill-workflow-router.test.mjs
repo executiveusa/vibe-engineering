@@ -42,6 +42,7 @@ test('stage selection defaults to canonical ICM mapping, including physical fold
 
 test('job evidence overrides generic stage match when a specialist task is named', () => {
   assert.equal(routeWorkflow({ request: 'Design a mobile homepage', icmStage: 'BUILD' }).workflow.id, 'w5-web-design');
+  assert.equal(routeWorkflow({ request: 'Build a sales funnel', icmStage: 'BUILD' }).workflow.id, 'w5-web-design');
   assert.equal(routeWorkflow({ request: 'Audit checkout usability and user journey', icmStage: 'PROOF' }).workflow.id, 'w3-proof-and-review');
   assert.equal(routeWorkflow({ request: 'Rewrite marketing copy' }).workflow.id, 'w6-copy-and-voice');
   assert.equal(routeWorkflow({ request: 'Create PDF report' }).workflow.id, 'w9-decks-docs');
