@@ -1,38 +1,71 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Smooth, cinema-grade Ken Burns motion generator (push-in, pull-out, or pan)
-# Usage: bash ken-burns.sh <input_image> <output.mp4> [duration_sec=6] [mode=push-in|pull-out|pan-right]
+# Sub-pixel, zero-shake cinema Ken Burns generator (OpenCV INTER_CUBIC affine -> FFmpeg H.264 High@4.1)
+# Usage: bash ken-burns.sh <input_image> <output.mp4> [duration_sec=5] [mode=push-in|pull-out|pan-right]
 
 IN="${1:?Usage: ken-burns.sh <input_image> <output.mp4> [duration_sec] [mode]}"
 OUT="${2:?Usage: ken-burns.sh <input_image> <output.mp4> [duration_sec] [mode]}"
-DUR="${3:-6}"
+DUR="${3:-5}"
 MODE="${4:-push-in}"
-FPS=30
-FRAMES=$(( DUR * FPS ))
 
-# Scale to 1920x1080 first, then apply gentle sub-pixel Ken Burns via zoompan
-case "$MODE" in
-  push-in)
-    ZP="zoompan=z='1+0.08*on/${FRAMES}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${FRAMES}:s=1920x1080:fps=${FPS}"
-    ;;
-  pull-out)
-    ZP="zoompan=z='1.08-0.08*on/${FRAMES}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${FRAMES}:s=1920x1080:fps=${FPS}"
-    ;;
-  pan-right)
-    ZP="zoompan=z='1.08':x='(iw-iw/zoom)*on/${FRAMES}':y='ih/2-(ih/zoom/2)':d=${FRAMES}:s=1920x1080:fps=${FPS}"
-    ;;
-  *)
-    echo "Unknown mode: $MODE (use push-in, pull-out, or pan-right)" >&2
-    exit 1
-    ;;
-esac
+python3 - "$IN" "$OUT" "$DUR" "$MODE" << 'EOF'
+import sys, subprocess, cv2, numpy as np
 
-FADE_OUT_START=$(python3 -c "print(max(0.0, ${DUR} - 0.5))")
+in_path, out_path, dur, mode = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]
+W, H, FPS = 1920, 1080, 30
+frames = int(dur * FPS)
 
-ffmpeg -y -loop 1 -t "$DUR" -i "$IN" -f lavfi -i anullsrc=r=48000:cl=stereo -t "$DUR" \
-  -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,${ZP},format=yuv420p,fade=t=in:st=0:d=0.5,fade=t=out:st=${FADE_OUT_START}:d=0.5" \
-  -c:v libx264 -profile:v high -level 4.1 -crf 19 -preset fast -pix_fmt yuv420p \
-  -c:a aac -b:a 192k -movflags +faststart "$OUT" -loglevel error
+img = cv2.imread(in_path)
+if img is None:
+    raise SystemExit(f"Could not read image: {in_path}")
 
-echo "Ken Burns ($MODE, ${DUR}s) rendered -> $OUT"
+# Fit image to cover 1920x1080 with 1.12x headroom for sub-pixel zoom/pan
+ih, iw = img.shape[:2]
+scale = max(W / iw, H / ih) * 1.12
+rw, rh = int(round(iw * scale)), int(round(ih * scale))
+base = cv2.resize(img, (rw, rh), interpolation=cv2.INTER_LANCZOS4)
+
+cmd = [
+    "ffmpeg", "-y",
+    "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "bgr24",
+    "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+    "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", str(dur),
+    "-vf", f"fade=t=in:st=0:d=0.45,fade=t=out:st={max(0.0, dur-0.45)}:d=0.45",
+    "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
+    "-crf", "18", "-preset", "fast", "-pix_fmt", "yuv420p",
+    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out_path, "-loglevel", "error"
+]
+proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+
+cx, cy = rw / 2.0, rh / 2.0
+for i in range(frames):
+    # Smooth ease-in-out cosine curve (0 -> 1)
+    t = 0.5 - 0.5 * np.cos(np.pi * (i / max(1, frames - 1)))
+    if mode == "push-in":
+        z = 1.00 + 0.08 * t
+        tx, ty = 0.0, 0.0
+    elif mode == "pull-out":
+        z = 1.08 - 0.08 * t
+        tx, ty = 0.0, 0.0
+    elif mode == "pan-right":
+        z = 1.04
+        max_shift = (rw - W / z) * 0.42
+        tx = -max_shift + 2.0 * max_shift * t
+        ty = 0.0
+    else:
+        raise SystemExit(f"Unknown mode: {mode}")
+
+    M = np.array([
+        [z, 0.0, W / 2.0 - z * (cx + tx)],
+        [0.0, z, H / 2.0 - z * (cy + ty)],
+    ], dtype=np.float32)
+    frame = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
+    proc.stdin.write(frame.tobytes())
+
+proc.stdin.close()
+proc.wait()
+if proc.returncode != 0:
+    raise SystemExit(proc.returncode)
+print(f"Sub-pixel Ken Burns ({mode}, {dur}s) -> {out_path}")
+EOF
