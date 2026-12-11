@@ -7,6 +7,10 @@ description: Generate and edit images with Google's Nano Banana 3 (gemini-nano-b
 
 Nano Banana 3 is Google's image generation and editing model, API id `gemini-nano-banana-3`. It makes images from prompts and edits existing images with design-tool precision: exact brand colors, live text, layers, masks. This skill is the agent-facing usage note plus scripts. Read PROVENANCE.md first; its guardrails override anything below.
 
+## Contract
+
+`CONTEXT.md` is this folder's ICM contract (inputs, process, outputs, human check). New jobs start by copying `_templates/image-brief.md`.
+
 ## The one rule that gates everything
 
 This model has NO free tier. Every generation or edit costs money. An agent using this skill must:
