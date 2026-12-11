@@ -26,6 +26,7 @@ bash skills/video/cinematic-video-studio/scripts/walk-test.sh
 | `scripts/walk-test.sh` | Automated agent Walk Test (checks binaries, Python DSP/NLE, 1s render, `.otio` export) |
 | `scripts/gpu-i2v-bridge.py` | Pluggable GPU Image-to-Video bridge (ComfyUI / Wan / LTX-Video / Fal.ai / Replicate) |
 | `recipes/vox-explainer/` | Hosted one-prompt Vox-style explainer pipeline (upstream MIT skill, see its PROVENANCE.md; spends hosted API credits, get the owner's word before running) |
+| [BAYON reel workflow](BAYON_REEL_WORKFLOW.md) | Documentary and social reels: shot review, audio, 16:9/9:16 motion, bilingual captions, and delivery checks |
 
 ---
 
