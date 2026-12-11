@@ -28,6 +28,7 @@ This file only routes. It holds no rules of its own.
 | Software implementation procedure | `docs/governance/ENGINEERING-WORKFLOW.md` |
 | Architecture, design, operations, security boundaries | `ARCHITECTURE.md`, `DESIGN.md`, `RUNBOOK.md`, `SECURITY.md` |
 | Project and commercial status | `PROJECT.yaml` |
+| Standing rule: every repo follows ICM architecture | `docs/governance/ICM-EVERY-REPO.md` (audit: `docs/governance/ICM-AUDIT-20261210.md`) |
 
 ## Before material work
 
