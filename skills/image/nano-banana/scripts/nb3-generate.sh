@@ -29,10 +29,11 @@ case "$SIZE" in 1K|2K|4K|8K) ;; *) echo "size must be 1K|2K|4K|8K" >&2; exit 2;;
 EST=$(case "$SIZE" in 1K) echo 0.0336;; 2K) echo 0.0504;; 4K) echo 0.113;; 8K) echo 0.3402;; esac)
 echo "estimated image-output cost: \$$EST ($SIZE, Standard) plus input tokens"
 
-python3 - "$KEY" "$PROMPT_FILE" "$SIZE" "$ASPECT" "$OUT" "$BASE" "$MASK" "$TASK" <<'PY'
+python3 - "$KEY" "$PROMPT_FILE" "$SIZE" "$ASPECT" "$OUT" "$BASE" "$MASK" "$TASK" "$EST" <<'PY'
 import sys, json, base64, urllib.request, datetime, os
-key, prompt_file, size, aspect, out, base, mask, task = sys.argv[1:9]
-parts = [{"text": open(prompt_file).read()}]
+key, prompt_file, size, aspect, out, base, mask, task, est = sys.argv[1:10]
+prompt_text = open(prompt_file).read()
+parts = [{"text": prompt_text}]
 def img_part(path, ref=None):
     data = base64.b64encode(open(path, "rb").read()).decode()
     p = {"inline_data": {"mime_type": "image/png", "data": data}}
@@ -50,18 +51,33 @@ req = urllib.request.Request(
     data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
 with urllib.request.urlopen(req, timeout=300) as r:
     resp = json.load(r)
-saved = None
+def target_path(mime, index, total):
+    # Multiple payloads (e.g. svg_layering returns SVG plus PNG preview) each get
+    # their own file so nothing overwrites a sibling layer.
+    ext = {"image/svg+xml": ".svg", "image/jpeg": ".jpg"}.get(mime, ".png")
+    if total == 1 and not out.endswith(ext):
+        return out
+    root = out.rsplit(".", 1)[0] if "." in os.path.basename(out) else out
+    return root + (".%d" % index if index else "") + ext
+
+blobs = []
 for cand in resp.get("candidates", []):
     for part in cand.get("content", {}).get("parts", []):
         blob = part.get("inlineData") or part.get("inline_data")
         if blob and blob.get("data"):
-            open(out, "wb").write(base64.b64decode(blob["data"])); saved = out
-if not saved:
+            blobs.append(blob)
+if not blobs:
     print(json.dumps(resp)[:800]); sys.exit("no image in response")
+saved = []
+for i, blob in enumerate(blobs):
+    dest = target_path(blob.get("mimeType") or blob.get("mime_type") or "image/png", i, len(blobs))
+    open(dest, "wb").write(base64.b64decode(blob["data"]))
+    saved.append(os.path.abspath(dest))
 receipt = {"model": "gemini-nano-banana-3", "size": size, "aspect": aspect or None,
-           "task": task or None, "prompt_file": os.path.abspath(prompt_file),
-           "output": os.path.abspath(out), "when": datetime.datetime.now().isoformat(timespec="seconds"),
-           "note": "owner approved via NB3_OWNER_APPROVED; estimate printed at run time"}
+           "task": task or None, "prompt": prompt_text, "prompt_file": os.path.abspath(prompt_file),
+           "estimated_cost_usd": float(est), "outputs": saved,
+           "when": datetime.datetime.now().isoformat(timespec="seconds"),
+           "note": "owner approved via NB3_OWNER_APPROVED"}
 open(out + ".receipt.json", "w").write(json.dumps(receipt, indent=2))
-print("saved", saved, "+ receipt")
+print("saved", ", ".join(saved), "+ receipt")
 PY
