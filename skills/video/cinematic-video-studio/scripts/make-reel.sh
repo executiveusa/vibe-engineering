@@ -11,7 +11,10 @@ MODE="${4:-push-in}"
 ASPECT="${5:-9:16}"
 SUBJECT_BOX="${6:-}"
 
-python3 - "$IN" "$OUT" "$DUR" "$MODE" "$ASPECT" "$SUBJECT_BOX" << 'EOF'
+PY="${STUDIO_PYTHON:-${STUDIO_VENV_DIR:-$HOME/.venvs/cinematic-video-studio}/bin/python}"
+[ -x "$PY" ] || PY="python3"
+
+"$PY" - "$IN" "$OUT" "$DUR" "$MODE" "$ASPECT" "$SUBJECT_BOX" << 'EOF'
 import sys, subprocess, cv2, numpy as np
 
 in_path, out_path, dur_arg, mode, aspect, box_arg = sys.argv[1:]

@@ -9,7 +9,10 @@ OUT="${2:?Usage: ken-burns.sh <input_image> <output.mp4> [duration_sec] [mode]}"
 DUR="${3:-6}"
 MODE="${4:-push-in}"
 
-python3 - "$IN" "$OUT" "$DUR" "$MODE" << 'EOF'
+PY="${STUDIO_PYTHON:-${STUDIO_VENV_DIR:-$HOME/.venvs/cinematic-video-studio}/bin/python}"
+[ -x "$PY" ] || PY="python3"
+
+"$PY" - "$IN" "$OUT" "$DUR" "$MODE" << 'EOF'
 import sys, subprocess, cv2, numpy as np
 
 in_path, out_path, dur, mode = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]
