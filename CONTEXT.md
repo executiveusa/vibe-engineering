@@ -29,6 +29,7 @@ This repository is the Client Zero implementation of Vibe Engineering: public st
 | Request | Primary path |
 |---|---|
 | Understand the current House method | `skills/vibe-engineering/SKILL.md` |
+| Bambu-facing communication or `ARCHITECT — INITIALIZE` | `skills/architect-operating-protocol/SKILL.md` |
 | Understand global generated-project law | `factory/icm/template/shared/VIBE_HOUSE_STANDARD.md` |
 | Understand Heart & Soul design doctrine | `factory/icm/template/shared/HEART_AND_SOUL_STANDARD.md` |
 | Understand House architecture | `docs/architecture/VIBE-HOUSE-ARCHITECTURE.md`, `ARCHITECTURE.md` |
