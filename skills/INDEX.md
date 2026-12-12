@@ -4,6 +4,10 @@
 > **Canonical Home (COSMOS-only):** `executiveusa/vibe-engineering` (`skills/workflows/` + `INDEX.md`).
 > **Partner Isolation:** MACS (`macs`) and Kupuri (`kupuri`) keep separate, lightweight tenant skill folders â€” never mixed with COSMOS's `vibe-engineering`.
 
+## Owner communication adapter
+
+For every Bambu-facing interaction and `ARCHITECT — INITIALIZE`, explicitly load [Architect operating protocol](architect-operating-protocol/SKILL.md). It reuses the installed HumanLayer Show Me skill and references pinned ELI5; it does not replace the House or workflow router.
+
 ## Reconciled Inventory (Including `LATEST_SKILLS.zip` â€” All 15 Files Accounted For)
 
 | Source | Count | Destination Workflow / Pack |
