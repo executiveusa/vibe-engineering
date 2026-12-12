@@ -37,3 +37,9 @@ Purpose: keep the method open, traceable, and legally clean. This ledger records
 ## Client Zero media record
 
 The 2026-08-29 Client Zero soundtrack was supplied by the project owner. On 2026-08-29 the owner explicitly confirmed that the song is theirs and authorized its use in this Vibe Engineering project. Status: `OWNER_AUTHORIZED`. The release may bundle and publicly serve the project copy while preserving the site's user-controlled sound behavior. This project-specific authorization does not weaken the provenance or rights requirements for any other media or third-party material.
+
+## Architect communication adapter
+
+- HumanLayer Show Me: reuse the existing vendored skill at `skills/workflows/humanlayer/show-me/` under its retained MIT license and provenance; no additional copy.
+- [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5) (MIT): inspected skill and license at tree `a766623b062331fdde53467001379b4ddf3acc2f`. Referenced for audience-calibrated explanations only; no upstream code or text redistributed. Review source changes before adoption.
+- Owner-authored communication and coordination requirements are implemented in `skills/architect-operating-protocol/SKILL.md`; House authority and release gates remain unchanged.
