@@ -33,3 +33,19 @@ Use the existing gauntlet.md and check.md, not a parallel score. For the reviewe
 - ICM: https://github.com/RinDig/icm-architect — selective context, artifacts and walk test.
 - IndyDevDan: https://github.com/disler/super-simple-software-factory and https://github.com/disler/claude-code-hooks-multi-agent-observability — deterministic gates and bounded execution/event evidence; no additional orchestrator.
 - Lauren Tan: https://github.com/poteto/verification-skill-example — project-local verification and feature map. No upstream code imported.
+
+## Owner-approved design posture (2026-12-12)
+
+Quiet Signal is one house style, not a default palette for every client. Choose a named, documented house style only if it fits the brief; otherwise establish the client's own original direction. BAYON remains a cross-style creative/attention standard in `factory/icm/template/shared/BAYON_CREATIVE_STANDARD.md`. A proposed BAYON visual territory and other proposed style names are not approved design kits. No new workflow or style engine.
+
+For material visual work, the W5 stages must use the existing taste-principles procedure and Cook with its local PROVENANCE guardrails. Record the chosen direction, rejected alternatives, time/usage cap, actual side-by-side renders and independent critique in the existing run paths. Missing or stale evidence is a HOLD; the builder cannot self-approve. Anti-SaaS by default on public editorial and brand surfaces: no template-like card walls, generic hero composition, decorative badges, glows or motion without purpose. Functional application conventions remain valid where the brief and usability evidence justify them. Do not infer authorship from aesthetic defects.
+
+## Media truth and creator credits
+
+Inherit `docs/governance/DIGITAL-PRINCIPLES.md`, `factory/icm/template/shared/REAL_PHOTOGRAPHY_AD_STANDARD.md`, and `docs/governance/SOURCE-PROVENANCE-LEDGER.md`. Do not invent customers, reviews, testimonials, beneficiaries, results or photographs of real people. Default to actual photography, original artwork and licensed media. Synthetic fictional characters or explicitly approved dramatizations must not be represented as real customers or evidence.
+
+For each materially AI-generated or synthetic media asset, retain a private rights/provenance record (source/tool, generation or edit type, asset hash, license/consent reference, reviewer, allowed use, disclosure). Display a clear readable AI-generated or AI-altered label near the asset; a future studio symbol supplements but never replaces the words. Preserve signed Content Credentials where supported; missing metadata is not proof of human origin. For material AI assistance that is not synthetic imagery, disclose where relevant or required. Unknown origin or unresolved rights means hold publication. Do not publish private prompts, identifiers or consent documents. No medical or nonprofit synthetic proof. Any legal terms or jurisdiction-specific claims require authorized review.
+
+Credit upstream authors in the existing provenance ledger with original URL, version, license, and whether code was reused, adapted or only studied. Keep required copyright and license notices; branding our workflow does not rename or erase upstream work. Public acknowledgments complement, not replace, license obligations.
+
+Acceptance evidence: route into the existing W5 run, show design/asset provenance and disclosure in the actual preview, demonstrate a hold on missing approval or rights, and verify permitted exports. This contract specifies required evidence; it is not a claim that automated release gates have already been implemented.
