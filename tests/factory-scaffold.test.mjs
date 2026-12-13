@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createWorkspace } from '../scripts/factory-new.mjs';
 
 const testDir = path.dirname(fileURLToPath(import.meta.url));
@@ -36,6 +36,37 @@ test('one-click factory creates and validates an ICM workspace safely', async ()
     assert.match(created.stdout, /Next stage: stages\/00_intake\/CONTEXT.md/);
 
     await access(path.join(target, 'stages', '04_verify', 'output', '.gitkeep'));
+    const activationFiles = [
+      'vibe-engineering/SKILL.md',
+      'vibe-engineering/references/activation-spine.md',
+      'vibe-engineering/scripts/preflight.mjs',
+      'INDEX.md', 'workflows/INDEX.md', 'workflows/registry.json',
+      'workflows/humanlayer/show-me/SKILL.md',
+      'workflows/humanlayer/PROVENANCE.md', 'workflows/humanlayer/LICENSE',
+    ];
+    for (const relative of activationFiles) {
+      assert.deepEqual(await readFile(path.join(target, '.vibe', 'skills', relative)),
+        await readFile(path.join(repoRoot, 'skills', relative)), relative);
+    }
+    const manifest = JSON.parse(await readFile(path.join(target, '.vibe/manifest.json'), 'utf8'));
+    assert.equal(manifest.houseSkill, '.vibe/skills/vibe-engineering/SKILL.md');
+    assert.equal(manifest.mode, 'greenfield');
+    assert.ok(manifest.sourceCommit === null || /^[0-9a-f]{40}$/.test(manifest.sourceCommit));
+    const { assess } = await import(pathToFileURL(path.join(target, '.vibe/skills/vibe-engineering/scripts/preflight.mjs')).href);
+    const result = assess(target, { run: () => ({ status: 127, stdout: '' }) });
+    assert.equal(result.checks.activation, true);
+    assert.equal(result.checks.showMe, true);
+    assert.equal(result.checks.catalog, true);
+    assert.equal(result.status, 'HOLD', 'Absent runtime or ledger must not pass');
+    await assert.rejects(access(path.join(target, '.beads')), { code: 'ENOENT' });
+    const activationPath = path.join(target, '.vibe/skills/vibe-engineering/references/activation-spine.md');
+    const activationSource = await readFile(activationPath);
+    await unlink(activationPath);
+    const brokenActivation = run(doctorScript, [target]);
+    assert.notEqual(brokenActivation.status, 0);
+    assert.match(brokenActivation.stderr, /Missing required file: .*activation-spine\.md/);
+    await writeFile(activationPath, activationSource);
+
     const projectYaml = await readFile(path.join(target, 'PROJECT.yaml'), 'utf8');
     assert.match(projectYaml, /name: "Neighborhood \\"Health\\" \$& Guide"/);
     const generatedReadme = await readFile(path.join(target, 'README.md'), 'utf8');

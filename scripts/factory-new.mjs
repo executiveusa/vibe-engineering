@@ -2,6 +2,7 @@
 import { appendFile, copyFile, mkdir, readFile, readdir, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { inspectWorkspace, REQUIRED_STAGES } from './factory-doctor.mjs';
 
 const TEXT_EXTENSIONS = new Set(['.md', '.json', '.yaml', '.yml', '.mjs', '.js', '.txt']);
@@ -102,6 +103,18 @@ async function replaceTokens(root, replacements) {
   }
 }
 
+// Record only a clean Git checkout as an exact source revision. A packaged or
+// modified source is usable for discovery, but does not establish an approved pin.
+function cleanSourceCommit(sourceRoot) {
+  const git = (...args) => spawnSync('git', ['-C', sourceRoot, ...args], { encoding: 'utf8', windowsHide: true });
+  const top = git('rev-parse', '--show-toplevel');
+  if (top.status !== 0 || path.resolve(top.stdout.trim()) !== path.resolve(sourceRoot)) return null;
+  const status = git('status', '--porcelain', '--untracked-files=normal');
+  if (status.status !== 0 || status.stdout.trim()) return null;
+  const head = git('rev-parse', 'HEAD');
+  return head.status === 0 && /^[0-9a-f]{40}$/.test(head.stdout.trim()) ? head.stdout.trim() : null;
+}
+
 export async function createWorkspace(options, sourceRoot, hooks = {}) {
   if (options.preset !== undefined && options.preset !== 'sales-funnel') {
     throw new Error('--preset must be sales-funnel.');
@@ -169,6 +182,25 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
     };
     replacements.CREATED_AT_YAML = JSON.stringify(replacements.CREATED_AT);
     await replaceTokens(temporaryTarget, replacements);
+
+    // Match the portable installer's local skill location. Copy after token
+    // substitution so vendored instructions and license bytes stay unchanged.
+    await copyDirectory(path.join(sourceRoot, 'skills'), path.join(temporaryTarget, '.vibe', 'skills'));
+    const packageJson = JSON.parse(await readFile(path.join(sourceRoot, 'package.json'), 'utf8'));
+    const sourceCommit = cleanSourceCommit(sourceRoot);
+    await writeFile(path.join(temporaryTarget, '.vibe', 'manifest.json'), JSON.stringify({
+      schemaVersion: 2,
+      name: 'vibe-engineering',
+      version: packageJson.version,
+      source: 'https://github.com/executiveusa/vibe-engineering',
+      sourceCommit,
+      pinStatus: sourceCommit ? 'SOURCE_OBSERVED_APPROVAL_REQUIRED' : 'UNVERIFIED_SOURCE',
+      houseStandard: 'shared/VIBE_HOUSE_STANDARD.md',
+      houseSkill: '.vibe/skills/vibe-engineering/SKILL.md',
+      installedAt: replacements.CREATED_AT,
+      mode: options.mode,
+      canonicalEntry: ['AGENTS.md', 'ICMR.yaml', 'CONTEXT.md', 'shared/VIBE_HOUSE_STANDARD.md'],
+    }, null, 2) + '\n', 'utf8');
 
     for (const stage of REQUIRED_STAGES) {
       const outputDirectory = path.join(temporaryTarget, 'stages', stage, 'output');

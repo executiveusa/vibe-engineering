@@ -7,8 +7,9 @@ export function assess(root, { exists = existsSync, run = spawnSync } = {}) {
   const checks = {};
   for (const name of ['AGENTS.md', 'ICMR.yaml', 'CONTEXT.md']) checks[name] = exists(join(root,name));
   const locations = [join(root,'skills'),join(root,'.vibe','skills')];
-  checks.showMe = locations.some(p => exists(join(p,'workflows','humanlayer','show-me','SKILL.md')));
-  checks.catalog = locations.some(p => exists(join(p,'workflows','INDEX.md')));
+  checks.activation = locations.some(p => ['SKILL.md','references/activation-spine.md','scripts/preflight.mjs'].every(f => exists(join(p,'vibe-engineering',f))));
+  checks.showMe = locations.some(p => ['show-me/SKILL.md','PROVENANCE.md','LICENSE'].every(f => exists(join(p,'workflows','humanlayer',f))));
+  checks.catalog = locations.some(p => ['INDEX.md','workflows/INDEX.md','workflows/registry.json'].every(f => exists(join(p,f))));
   const command = (cmd,args) => run(cmd,args,{ cwd:root,encoding:'utf8',timeout:15000,windowsHide:true });
   const upstream = command('git',['ls-remote','https://github.com/RinDig/icm-architect.git','HEAD']);
   const observed = upstream.status === 0 && /^([a-f0-9]{40,64})\s+HEAD\s*$/i.exec(upstream.stdout || '');
