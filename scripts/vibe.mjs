@@ -7,8 +7,12 @@ import { getIcmBackendMap, getSkill, listSkills, runIcmWalk, runSkill } from '..
 import { getJourneyStatus, verifyJourneyStage, verifyJourneyStageAutomatically } from '../src/journey/engine.mjs';
 import { ZERO_TO_PRODUCT_WORKFLOW } from '../src/workflows/zero-to-product.mjs';
 import { installVibe } from './install-vibe.mjs';
+import { announceTokenEfficiency } from './token-efficiency.mjs';
 
 const [command, ...args] = process.argv.slice(2);
+if (['journey', 'zero-to-product', 'loop', 'long-run', 'loop-engineering'].includes(command)) {
+  announceTokenEfficiency();
+}
 const client = new VibeTruthClient({ baseUrl: process.env.VIBE_TRUTH_API_URL ?? 'http://localhost:4317' });
 
 function print(value) {

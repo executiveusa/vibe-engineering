@@ -98,9 +98,25 @@ const MASTER_MODE = Object.freeze({
   attribution: 'Owner-provided MASTER MODE control tower adapter; canonical instructions under skills/master-mode/SKILL.md, governed by the Vibe Engineering House.',
 });
 
+const TOKEN_EFFICIENCY = Object.freeze({
+  id: 'token-efficiency',
+  title: 'Token Efficiency',
+  summary: 'Apply the existing token-saving stack once on Vibe activation, without weakening proof or governance.',
+  invocation: 'both',
+  category: 'engineering',
+  aliases: ['tokeneconomizer'],
+  outputs: ['availability status', 'measured token evidence when available'],
+  steps: [
+    'Read skills/token-efficiency/SKILL.md and check existing te status in the target repository once.',
+    'Use ICM-scoped context, JCodeMunch, RTK and concise communication when available; preserve full evidence.',
+    'Do not install, upgrade, auto-trust, prune tools, or incur paid calls automatically; report degraded mode and continue.',
+  ],
+  attribution: 'Microsoft TokenEconomizer (MIT); Vibe-native orchestration of existing tools.',
+});
+
 const ORDERED_CORE_SKILLS = CORE_SKILLS.map((item) => item.id === 'review' ? DOMINANT_REVIEW : item);
 
-export const SKILLS = Object.freeze([SETUP_VIBE, PROJECT_REVIEW, LOOP_ENGINEERING, MASTER_MODE, ...ORDERED_CORE_SKILLS, ...CONTAGIOUS_SKILLS]);
+export const SKILLS = Object.freeze([SETUP_VIBE, PROJECT_REVIEW, LOOP_ENGINEERING, MASTER_MODE, TOKEN_EFFICIENCY, ...ORDERED_CORE_SKILLS, ...CONTAGIOUS_SKILLS]);
 
 const BY_ID = new Map(SKILLS.map((item) => [item.id, item]));
 for (const item of SKILLS) for (const alias of item.aliases ?? []) BY_ID.set(alias, item);
