@@ -29,3 +29,7 @@ Apply the canonical Vibe Engineering House Skill and project-local rules. Start 
 Original procedure informed by Jonah Berger's STEPPS (Social Currency, Triggers, Emotion, Public, Practical Value, Stories); not a reproduction of the book.
 
 [Pack guide](../../docs/skills/CONTAGIOUS-GROWTH.md)
+
+## Social Drops visual and distribution recipe
+
+For a recurring social campaign, an interactive lead experience, or a monthly client approval package, load [Social Drops reference](references/social-drops/README.md). It reuses the historical Webflow-derived template and the canonical `executiveusa/social-media-template` engine; use the existing video studio and Postiz adapter. Keep client assets isolated and all execution disabled until the applicable exact-artifact gates are satisfied. This is a specialist reference, not another House methodology.
