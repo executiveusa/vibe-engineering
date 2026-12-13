@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const selector = path.join(repoRoot, 'scripts', 'select-nightly-vercel-batch.mjs');
@@ -14,7 +14,7 @@ function runSelector(env) {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'selector-test-'));
   const output = path.join(dir, 'github_output');
   const summary = path.join(dir, 'github_summary');
-  const result = spawnSync('node', ['--import', stub, selector], {
+  const result = spawnSync(process.execPath, ['--import', pathToFileURL(stub).href, selector], {
     cwd: repoRoot,
     env: {
       ...process.env,
