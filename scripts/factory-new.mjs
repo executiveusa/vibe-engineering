@@ -127,6 +127,8 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
     throw new Error(`Refusing to overwrite non-empty target: ${target}`);
   }
 
+  // Capture provenance before creating any generated files inside the source tree.
+  const sourceCommit = cleanSourceCommit(sourceRoot);
   const targetParent = path.dirname(target);
   const temporaryTarget = path.join(
     targetParent,
@@ -187,7 +189,6 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
     // substitution so vendored instructions and license bytes stay unchanged.
     await copyDirectory(path.join(sourceRoot, 'skills'), path.join(temporaryTarget, '.vibe', 'skills'));
     const packageJson = JSON.parse(await readFile(path.join(sourceRoot, 'package.json'), 'utf8'));
-    const sourceCommit = cleanSourceCommit(sourceRoot);
     await writeFile(path.join(temporaryTarget, '.vibe', 'manifest.json'), JSON.stringify({
       schemaVersion: 2,
       name: 'vibe-engineering',

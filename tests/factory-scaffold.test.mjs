@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { access, mkdir, mkdtemp, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, mkdtemp, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -311,4 +311,39 @@ test('sales funnel preset routes a normal ICM workspace to the canonical bluepri
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }
+});
+
+test('source provenance is captured before generating an unignored in-tree workspace', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'vibe-source-pin-'));
+  const source = path.join(root, 'source');
+  try {
+    await mkdir(source);
+    for (const rel of ['factory/icm/template', 'factory/vendor/security-audit-skill', 'skills',
+      'scripts/factory-doctor.mjs', 'scripts/factory-control.mjs', 'scripts/security-audit-gate.mjs', 'package.json']) {
+      await mkdir(path.dirname(path.join(source, rel)), { recursive: true });
+      await cp(path.join(repoRoot, rel), path.join(source, rel), { recursive: true });
+    }
+    const git = (...args) => {
+      const r = spawnSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', ...args], { cwd: source, encoding: 'utf8' });
+      assert.equal(r.status, 0, r.stderr);
+      return r.stdout.trim();
+    };
+    git('init', '-q');
+    git('add', '.');
+    git('commit', '-qm', 'fixture');
+    const head = git('rev-parse', 'HEAD');
+    assert.equal(git('status', '--porcelain'), '');
+    const opts = { name: 'Pin test', mode: 'greenfield', domain: 'test', audience: 'test' };
+    const first = path.join(source, 'generated');
+    await createWorkspace({ ...opts, target: first }, source);
+    const pin = JSON.parse(await readFile(path.join(first, '.vibe/manifest.json'), 'utf8'));
+    assert.equal(pin.sourceCommit, head);
+    assert.equal(pin.pinStatus, 'SOURCE_OBSERVED_APPROVAL_REQUIRED');
+    assert.notEqual(git('status', '--porcelain'), '');
+    const second = path.join(root, 'dirty-source-output');
+    await createWorkspace({ ...opts, target: second }, source);
+    const dirty = JSON.parse(await readFile(path.join(second, '.vibe/manifest.json'), 'utf8'));
+    assert.equal(dirty.sourceCommit, null);
+    assert.equal(dirty.pinStatus, 'UNVERIFIED_SOURCE');
+  } finally { await rm(root, { recursive: true, force: true }); }
 });
