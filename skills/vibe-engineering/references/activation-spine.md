@@ -28,6 +28,10 @@ Existing repo https://github.com/executiveusa/pauli-starnet; consult docs/COMMAN
 ## Decision card
 Only escalate real decisions: legal/financial commitment, external contact, publication, destructive action, rights/permission expansion, unapproved spend, unresolved material ambiguity or failed gate. Include recommendation, evidence, alternatives, impact, exact approval scope and what safe independent work continues. No repeated routine questions.
 
+## Mechanical preflight
+
+Run `node skills/vibe-engineering/scripts/preflight.mjs .` (or `.vibe/skills/vibe-engineering/scripts/preflight.mjs` in an installed project). This read-only probe reports upstream observation, context and catalog presence, real Beads runtime and ready ledger items. It does not claim a bead, validate the ICM schema or grant authority. Missing checks return HOLD. Confirm approved pin and claim before governed writes.
+
 ## Acceptance
 A cold agent reads entry, discovers Show Me and the upstream ICM source, verifies real bd availability and a ready bead, selects a skill by metadata, completes a bounded slice, leaves an independently checkable receipt and resumes a second eligible bead. Missing Beads or authority holds governed writes. A simulated runtime is never production proof.
 
