@@ -41,14 +41,13 @@ def write_state(enabled: bool, voice: str):
     STATE_FILE.write_text(f"{'on' if enabled else 'off'}\n{voice}\n", encoding="utf-8")
 
 
-def find_edge_tts():
-    candidates = [
-        shutil.which("edge-tts"),
-        str(HOME / "AppData/Local/hermes/hermes-agent/venv/Scripts/edge-tts.exe"),
-    ]
-    for c in candidates:
+def find_edge_tts_cmd():
+    uvx = shutil.which("uvx") or str(HOME / "AppData/Local/hermes/bin/uvx.exe")
+    if uvx and pathlib.Path(uvx).exists():
+        return [uvx, "--from", "edge-tts", "edge-tts"]
+    for c in [shutil.which("edge-tts"), str(HOME / "AppData/Local/hermes/hermes-agent/venv/Scripts/edge-tts.exe")]:
         if c and pathlib.Path(c).exists():
-            return c
+            return [c]
     return None
 
 
@@ -118,15 +117,15 @@ def speak_openai(text: str, out_mp3: pathlib.Path) -> bool:
 
 
 def speak_edge_tts(text: str, voice: str, out_mp3: pathlib.Path) -> bool:
-    exe = find_edge_tts()
-    if not exe:
+    cmd = find_edge_tts_cmd()
+    if not cmd:
         return False
     try:
         res = subprocess.run(
-            [exe, "--voice", voice, "--text", text, "--write-media", str(out_mp3)],
+            [*cmd, "--voice", voice, "--text", text, "--write-media", str(out_mp3)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            timeout=15,
+            timeout=25,
             check=False,
         )
         if res.returncode == 0 and out_mp3.exists() and out_mp3.stat().st_size > 100:
@@ -242,14 +241,14 @@ def main():
         engine = (
             "elevenlabs" if os.environ.get("ELEVENLABS_API_KEY")
             else "openai" if os.environ.get("OPENAI_API_KEY")
-            else f"edge-tts ({state['voice']})" if find_edge_tts()
+            else f"edge-tts ({state['voice']})" if find_edge_tts_cmd()
             else "windows-sapi"
         )
         print(json.dumps({
             "voice_mode": "on" if state["enabled"] else "off",
             "voice": state["voice"],
             "active_engine": engine,
-            "edge_tts_ready": bool(find_edge_tts()),
+            "edge_tts_ready": bool(find_edge_tts_cmd()),
             "ffplay_ready": bool(find_ffplay()),
         }, indent=2))
         return 0
