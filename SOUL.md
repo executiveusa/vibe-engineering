@@ -38,4 +38,8 @@ Vibe Engineering supports real-voice spoken reporting (`skills/desktop/voice-hoo
 
 - **One walkable filesystem:** `AGENTS.md → SOUL.md → ICMR.yaml → CONTEXT.md` → only the active stage/skill file.
 - **Any agent works:** Claude Code, Gemini, Antigravity, Codex, OpenCode, or future agents inherit the exact same Heart, Soul, Voice Mode, and House Law just by pointing at this repo.
+- **Locked Cascadia Octopus Routing (Phase 1):**
+  - **Top Layer (Order Givers):** Architect ("Dots") + Instinct + Surface Cockpit (OpenSky + Voice Hooks) + VisionClaw → all route through **Rainier Gateway (`.209:8645`)**.
+  - **Core Brain:** **Hermes (`graph.sqlite` + `/opt/cascadia/`)** + **Jarvis (`pauli-jarvis-demo`)** as Second Brain (`pi :5433` stays 100% air-gapped; `terabithia` is retired).
+  - **Execution Arms:** **CodeDen / Cedar (`:8443`)** for web/software code; **TARS / BARS (`skills/desktop/tars-media/`)** for Trail Mixx voice playlists (`:8080/bars`), AI music, YouTube faceless channels, video editing (CapCut/FFmpeg/PeakCut/HyperFrames), Yappyverse, GPU/Blender, Drive & optional GenFeed (`DRAFT_ONLY`).
 - **Human stays sovereign:** Proactive means *noticing, advising, and preparing* — never silently bypassing human approval on destructive, financial, security, or production-release gates.
