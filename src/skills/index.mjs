@@ -98,9 +98,34 @@ const MASTER_MODE = Object.freeze({
   attribution: 'Owner-provided MASTER MODE control tower adapter; canonical instructions under skills/master-mode/SKILL.md, governed by the Vibe Engineering House.',
 });
 
-const ORDERED_CORE_SKILLS = CORE_SKILLS.map((item) => item.id === 'review' ? DOMINANT_REVIEW : item);
+const PAULI_CLAUDE_SEO = Object.freeze({
+  id: 'pauli-claude-seo',
+  title: 'Pauli Claude SEO — AEO, GEO & Local Engine',
+  summary: 'Run 25 specialist SEO, Google AI Mode (AEO/GEO), Local/GBP, Hreflang, Schema, and weekly drift audits backed by executiveusa/pauli-claude-seo.',
+  invocation: 'both',
+  category: 'growth',
+  aliases: ['seo', 'aeo', 'geo', 'seo-audit', 'seo-local', 'google-aeo'],
+  outputs: ['prioritized SEO/AEO audit', 'schema & hreflang verification', 'Google Business Profile checklist', 'weekly drift receipt'],
+  steps: [
+    'Read skills/pauli-claude-seo/SKILL.md; use scripts/install-seo-mac.sh from a reviewed checkout for a pinned installation that leaves existing skills alone.',
+    'Run deterministic fetch_page.py, parse_html.py, and sitemap_discovery.py against the exact live or candidate revision before recommending fixes.',
+    'Audit AI search extractability, bilingual hreflang and canonical URLs, JSON-LD, and local visibility against current documented guidance.',
+    'Record falsifiable before/after proof and update weekly drift baselines; never ship noindex or unverified SEO claims to production.',
+  ],
+  attribution: 'Primary engine: executiveusa/pauli-claude-seo (MIT, derived from AgriciDaniel/claude-seo); governed by the Vibe Engineering House.',
+});
 
-export const SKILLS = Object.freeze([SETUP_VIBE, PROJECT_REVIEW, LOOP_ENGINEERING, MASTER_MODE, ...ORDERED_CORE_SKILLS, ...CONTAGIOUS_SKILLS]);
+const ORDERED_CORE_SKILLS = CORE_SKILLS.map((item) => (item.id === 'review' ? DOMINANT_REVIEW : item));
+
+export const SKILLS = Object.freeze([
+  SETUP_VIBE,
+  PROJECT_REVIEW,
+  LOOP_ENGINEERING,
+  MASTER_MODE,
+  PAULI_CLAUDE_SEO,
+  ...ORDERED_CORE_SKILLS,
+  ...CONTAGIOUS_SKILLS,
+]);
 
 const BY_ID = new Map(SKILLS.map((item) => [item.id, item]));
 for (const item of SKILLS) for (const alias of item.aliases ?? []) BY_ID.set(alias, item);
