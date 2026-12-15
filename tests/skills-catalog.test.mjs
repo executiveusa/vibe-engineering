@@ -52,3 +52,14 @@ test('MASTER MODE routes CLI and MCP invocations to the canonical House adapter'
   assert.match(result.execution.instructions.join(' '), /independent exact-revision review/);
   assert.equal(result.execution.next, null);
 });
+
+test('Pauli Claude SEO routes CLI and MCP invocations to the canonical SEO/AEO adapter', () => {
+  for (const command of ['pauli-claude-seo', 'seo', 'aeo', 'geo', 'seo-audit', 'seo-local', 'google-aeo']) {
+    assert.equal(getSkill(command)?.id, 'pauli-claude-seo', command);
+  }
+  const result = runSkill('seo', { target: 'https://kupurimediacreativo-j9wg.vercel.app' });
+  assert.equal(result.input.target, 'https://kupurimediacreativo-j9wg.vercel.app');
+  assert.match(result.execution.instructions.join(' '), /skills\/pauli-claude-seo\/SKILL\.md/);
+  assert.match(result.execution.instructions.join(' '), /scripts\/install-seo-mac\.sh/);
+  assert.equal(result.execution.next, null);
+});
