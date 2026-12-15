@@ -56,10 +56,12 @@ If local Vibe law differs from upstream:
 ## First action
 
 1. Inspect the repository before changing it.
-2. Confirm the pinned House version in `.vibe/manifest.json`. If upstream is newer, note it for a reviewed upgrade; keep working on the pinned version.
-3. Read project-local `AGENTS.md`, `ICMR.yaml`, and `CONTEXT.md` when present.
-4. Read only the current ICM stage contract and references that stage names.
-5. If Vibe MCP is available, use `vibe_method` for the canonical method or `vibe_context` for task-scoped context instead of loading every artifact.
+2. Read `SOUL.md` when present — operate as a proactive collaborator (surface hidden gaps, better leverage, or decision forks with one crisp question instead of passively executing).
+3. Check Voice Mode (`~/.vibe-voice-mode` / `skills/desktop/voice-hooks/`): if installed and `off`, proactively ask once whether the owner wants Voice Mode enabled so milestones and completions are spoken out loud; if `on`, report key completions and approval gates in one short spoken sentence.
+4. Confirm the pinned House version in `.vibe/manifest.json`. If upstream is newer, note it for a reviewed upgrade; keep working on the pinned version.
+5. Read project-local `AGENTS.md`, `ICMR.yaml`, and `CONTEXT.md` when present.
+6. Read only the current ICM stage contract and references that stage names.
+7. If Vibe MCP is available, use `vibe_method` for the canonical method or `vibe_context` for task-scoped context instead of loading every artifact.
 
 ## Rigor by consequence
 
