@@ -1,4 +1,4 @@
-﻿# COSMOS Skills Consolidation â€” Master Index & Decision Ledger
+# COSMOS Skills Consolidation â€” Master Index & Decision Ledger
 
 > **Status:** Drafted & Installed Locally (`cosmos-master-governor`). Published to executiveusa/vibe-engineering (archive-first, zero deletions).
 > **Canonical Home (COSMOS-only):** `executiveusa/vibe-engineering` (`skills/workflows/` + `INDEX.md`).
@@ -20,6 +20,8 @@
 | Matt Pocock (`v1.2.3` pin) | 35 | Read-only reference mapped across **#1â€“#7** (preserves `resolving-merge-conflicts`) |
 | Emil Kowalski (`emilkowalski/skills`, MIT, 2026-12-10) | 9 skills + cheatsheet | **`skills/animation/`** (animate, performance, vocabulary, choreograph, review, improve, find-opportunities, fix-layout-shift, gestures; LICENSE + PROVENANCE.md kept) |
 | HumanLayer (`humanlayer/skills`, MIT, 2026-12-10) | 7 skills | **`skills/workflows/humanlayer/`** (rpi + agents, show-me, visual-pr, design-control-loop, build-iterated-agentic-loop, improve-claude-md, narrow-react-prop-types; LICENSE + PROVENANCE.md kept; standalone, not in the w-router) |
+| Riverside Skills (`guerrilla2799/riverside-skills`, MIT, 2026-12-16) | 17 skills + scripts | **`skills/video/riverside/`** → wired into **#8 `MEDIA-GEN`** (podcast pipeline, clip chopping, show notes, social asset packs, transcript-to-written, clearance & canonical-cut scripts; LICENSE + PROVENANCE.md kept) |
+| Founder Ghostwriter (`founder-ghostwriter-setup`, owner upload, 2026-12-16) | 1 system + onboarding checklist | **`skills/founder-ghostwriter/`** → wired into **#6 `COPY-AND-VOICE`** (client voice corpus, anchor bank, isolated drafting, cold adversarial review, feedback ledger; pairs with Riverside insight calls) |
 
 ## Your Quick Sign-Off (Reply by Letter or "Approve All A-H")
 - **A.** Approve the 9 workflows + 2 on-demand packs (`10. DOMAIN-PACKS`, `11. PARE-ONLY`)? *(Recommended: **Yes**)*
