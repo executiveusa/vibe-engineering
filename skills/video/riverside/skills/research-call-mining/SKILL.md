@@ -15,14 +15,11 @@ messaging decisions. Nothing in it leaves the company without a clearance step.
 - Before a positioning, messaging or homepage rewrite
 - Someone asks what prospects say on calls, or why deals were won or lost
 - A headline test needs a candidate that came from buyers rather than from the team
-- A new team's first skill: it is internal, so there is nothing to clear before starting
+- A new team's first skill: start with calls already documented as cleared for internal use
 
 ## Inputs
 - **Calls in Riverside.** Found in step 1. Calls stored in Gong, Zoom, Chorus or a dialer are not
-  visible to the MCP. Either upload the recordings in the Riverside app, which makes them
-  searchable recordings, or export the transcripts as text files into `workspace/transcripts/`
-  and this skill reads them from there. Do not use `media_create_media_upload` for this: it puts
-  files in the editor's Your Media library, which is not searched or transcribed as a recording
+  visible to the MCP. Prefer transcript text already available locally in `workspace/transcripts/`. Do not upload recordings to Riverside unless the owner separately authorizes that transfer for the specific recording and the documented clearance and retention rules permit it. Do not use `media_create_media_upload` for this workflow.
 - **From the user:**
   - How many calls, or a date range. Default: the last 20
   - The homepage claims, as text. If the request still holds a placeholder such as
@@ -36,18 +33,13 @@ messaging decisions. Nothing in it leaves the company without a clearance step.
 ## Workflow
 
 1. **Find the calls.** Start with `platform_list_recordings` (newest first, `limit` up to 200,
-   page with `offset`) and note title, date and id for each. Narrow with `search_riverside` using
-   a TAKE filter, `[{"entity": "TAKE", "field": null, "value": null}]`, and
-   `nextSearchAfter: null` on the first page. Use `search_recording_transcripts_exact` for known
-   phrases, up to 20 per call, OR-combined. It covers only the last 120 days unless you pass
-   `createdAfterDate`, so pass it whenever the range reaches further back. Search results carry
-   short fragments and no timestamps. They locate calls. They are never quoted.
+    page with `offset`) and note title, date and id only. Do not search transcript content to discover candidates before internal clearance.
 2. **Confirm the call set. STOP until the user confirms.** Label each candidate discovery,
    win/loss or unclear from its title and project. If any label is unclear, or the set is short
    of the number asked for, show the list (title, date, recording id, your label) and ask which
    calls are in. Do not continue on a guessed set. If a hit belongs to a multi-take recording,
    confirm the take: a `sessionId` can resolve to a sibling take.
-3. **Pull and save each transcript.** `platform_get_transcript` with the recording's `sessionId`.
+3. **Verify internal clearance before reading.** For each confirmed recording, map its exact ID to its episode clearance file and run `../riverside-skills/scripts/clearance-check SLUG internal`. A missing, ambiguous or non-cleared recording is excluded before any transcript retrieval, search, or local file read. Confirmation of the call set is not clearance. Only then **pull and save its transcript.** `platform_get_transcript` with the recording's `sessionId`.
    Save each one to `workspace/research/call-mining-YYYY-MM-DD/transcripts/` as it arrives, one
    file per call. Exported transcripts in `workspace/transcripts/` are read in place.
 4. **Sort the speakers. STOP on any unknown.** Mark each speaker label team side (on the user's
@@ -99,8 +91,6 @@ messaging decisions. Nothing in it leaves the company without a clearance step.
 |---|---|---|
 | 1 Find | `platform_list_recordings` | Newest first. Page with `limit` and `offset` |
 | 1 Find | `platform_get_project` | Recordings and edits in one call, when calls are grouped by project |
-| 1 Find | `search_riverside` | TAKE filter for spoken moments. 10 results a page. Explicit `null` for unused parameters |
-| 1 Find | `search_recording_transcripts_exact` | Last 120 days by default. Pass `createdAfterDate` to reach further back |
 | 3 Pull | `platform_get_transcript` | Prose, one `Speaker (m:s.mmm)` stamp per sentence, measured from the start of the recording |
 | Never | `platform_get_recording` with `includePreviewUrl` | Studio-wide, non-revocable share token. Not needed here |
 

@@ -62,9 +62,7 @@ Ask one thing: **what recording do you have, and what should it become?** Route 
 | A draft of anything | A check before it goes out | `content-quality-gates` |
 | A task done three times | A skill | `skill-capture-loop` |
 
-If the user has no recordings in Riverside yet, the first step is getting some in: record, or
-upload existing calls in the Riverside app. Then `research-call-mining`, because it pays off
-fastest once those recordings are documented as cleared for internal use.
+If the user has no recordings in Riverside yet, use a locally available, internally cleared transcript where supported. Do not upload recordings without separate owner authorization and documented permission for the transfer.
 
 ### Starting order for a new team
 
