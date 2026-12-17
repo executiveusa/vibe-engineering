@@ -64,3 +64,7 @@
 2. Run combined native and behavior tests, address exact-head findings; retain original PRs pending acceptance.
 3. Obtain separate-family Judge receipt bound to final SHA, resolve material findings and required independent human approval. Merge only with protected main unchanged or explicitly rebased and re-reviewed, with authorized production consequences.
 4. Close only originals whose unique deltas are actually represented by accepted main; tackle HOLD lanes as measured follow-ups. Never delete unresolved work.
+
+## First combined CI and repair
+
+The first integrated head `503de1612099728d25e5c0b884312025a48fb79a` ran 177 native tests: 175 passed, two failed because the older Riverside branch overwrote the foundation's standalone registry and coverage test. Restore the complete foundation registry and exhaustive path/frontmatter/CLI/API coverage; add all new source records (78 local source files, 31 external references), preserve existing terms and quarantine statuses, route Riverside and Ghostwriter only as bounded metadata, mark 16 Riverside child skills direct-only, and explicitly state the pre-retrieval check in W8. Re-run full CI on the repaired candidate; HOLD remains until independently reviewed. The original `#123` receipt is not a release receipt for this branch.
