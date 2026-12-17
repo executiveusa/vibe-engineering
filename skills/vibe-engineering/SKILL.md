@@ -55,6 +55,10 @@ If local Vibe law differs from upstream:
 
 ## First action
 
+Before material work, load the [mandatory activation spine](references/activation-spine.md): Show Me, approved ICM upstream, actual Beads readiness, and metadata-only skill discovery. A missing task ledger or required authority is a HOLD, not an invitation to invent a receipt.
+
+At every Vibe activation, apply the [token-efficiency skill](../token-efficiency/SKILL.md) once in the target repository before broad reads. Use existing tooling; report degraded mode when unavailable. This does not override any House gate.
+
 1. Inspect the repository before changing it.
 2. Confirm the pinned House version in `.vibe/manifest.json`. If upstream is newer, note it for a reviewed upgrade; keep working on the pinned version.
 3. Read project-local `AGENTS.md`, `ICMR.yaml`, and `CONTEXT.md` when present.

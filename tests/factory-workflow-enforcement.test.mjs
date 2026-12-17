@@ -21,7 +21,10 @@ function run(script, args) {
 async function mutateAndExpectBlocked(target, relativePath, mutate, expected) {
   const absolutePath = path.join(target, relativePath);
   const original = await readFile(absolutePath, 'utf8');
-  await writeFile(absolutePath, mutate(original), 'utf8');
+  const normalized = original.replace(/\r\n/g, '\n');
+  const mutated = mutate(normalized);
+  assert.notEqual(mutated, normalized, 'Mutation fixture must actually change the contract');
+  await writeFile(absolutePath, mutated, 'utf8');
   const result = run(doctorScript, [target]);
   assert.notEqual(result.status, 0, `${relativePath} weakening should block Doctor`);
   assert.match(result.stderr, expected);

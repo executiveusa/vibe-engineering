@@ -28,9 +28,9 @@ export const ZERO_TO_PRODUCT_WORKFLOW = Object.freeze({
     note: 'OpenCodeReview owns deterministic code-review execution. Vibe adds product intent, system impact, taste, proof, sovereignty, and human release authority around it.',
   }),
   phases: Object.freeze([
-    phase('00-start', 'Start', 'Get the project walkable and understand what Vibe is doing.', ['setup-vibe', 'ask-vibe'], ['explain', 'teach', 'loop-engineering', 'master-mode']),
+    phase('00-start', 'Start', 'Get the project walkable and understand what Vibe is doing.', ['setup-vibe', 'ask-vibe'], ['token-efficiency', 'explain', 'teach', 'loop-engineering', 'master-mode']),
     phase('01-discover', 'Discover the idea', 'Turn feelings, goals, and assumptions into explicit decisions.', ['grill-idea', 'grill'], ['interview', 'ask-human', 'research', 'language', 'word-of-mouth-site-audit']),
-    phase('02-define', 'Define the target', 'Name the outcome, standard, boundaries, and proof before building.', ['map', 'spec'], ['prototype', 'contagious-campaign-director']),
+    phase('02-define', 'Define the target', 'Name the outcome, standard, boundaries, and proof before building.', ['map', 'spec'], ['prototype', 'contagious-campaign-director', 'prompt-architect']),
     phase('03-plan', 'Plan the build', 'Turn the approved target into small, ordered, verifiable work.', ['tickets'], ['architecture-check', 'module-design', 'triage', 'social-currency-lab', 'trigger-design', 'emotion-design', 'public-proof', 'practical-value-engine', 'story-carrier', 'guerrilla-field-activations']),
     phase('04-build', 'Build one slice at a time', 'Create the product without losing the agreed intent.', ['build'], ['test-first', 'debug', 'deep-work']),
     phase('05-review', 'Review what was built', 'Use deterministic code review first, then judge product quality and system impact.', ['review', 'project-review'], ['stop-slop', 'taste', 'human-voice', 'agent-docs']),

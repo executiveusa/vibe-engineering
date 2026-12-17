@@ -98,9 +98,43 @@ const MASTER_MODE = Object.freeze({
   attribution: 'Owner-provided MASTER MODE control tower adapter; canonical instructions under skills/master-mode/SKILL.md, governed by the Vibe Engineering House.',
 });
 
+const TOKEN_EFFICIENCY = Object.freeze({
+  id: 'token-efficiency',
+  title: 'Token Efficiency',
+  summary: 'Apply the existing token-saving stack once on Vibe activation, without weakening proof or governance.',
+  invocation: 'both',
+  category: 'engineering',
+  aliases: ['tokeneconomizer'],
+  outputs: ['availability status', 'measured token evidence when available'],
+  steps: [
+    'Read skills/token-efficiency/SKILL.md and check existing te status in the target repository once.',
+    'Use ICM-scoped context, JCodeMunch, RTK and concise communication when available; preserve full evidence.',
+    'Do not install, upgrade, auto-trust, prune tools, or incur paid calls automatically; report degraded mode and continue.',
+  ],
+  attribution: 'Microsoft TokenEconomizer (MIT); Vibe-native orchestration of existing tools.',
+});
+
+const PROMPT_ARCHITECT = Object.freeze({
+  id: 'prompt-architect',
+  title: 'VIBE INTENT — Outcome-Driven Prompt Architect',
+  summary: 'Interview with Grill first, research the exact model and host using Context7 and primary docs, and generate a concise outcome contract under invariant Vibe boundaries.',
+  invocation: 'user',
+  category: 'productivity',
+  aliases: ['vibe-intent', 'vibe-prompt'],
+  outputs: ['confirmed brief', 'model and host research receipt', 'outcome-driven prompt', 'prompt self-check evidence'],
+  steps: [
+    'Read skills/prompt-architect/SKILL.md at the approved House revision; reuse Grill first and ask one decision-changing question at a time until material context and authority are settled.',
+    'Research the exact model and host using Context7 and current primary documentation; distinguish documented capabilities from actual available authorized tools and record unknowns.',
+    'Create a short outcome-driven prompt with the exact invariant House floor, approved pin, observable acceptance, constraints, authority, proof and rollback; leave implementation decisions to the receiving model.',
+    'Check the intake, research and final packet with the skill checker when available; verify evidence independently of structural checks, and return HOLD on missing required facts or capabilities.',
+    'Return the copy-ready prompt and compact research/self-check receipt; a prompt never executes the mission, approves a release or changes House authority.',
+  ],
+  attribution: 'Original Vibe skill; research references Context7, official model/host documentation, existing Grill and open-gsd/gsd-core (MIT), no upstream code copied.',
+});
+
 const ORDERED_CORE_SKILLS = CORE_SKILLS.map((item) => item.id === 'review' ? DOMINANT_REVIEW : item);
 
-export const SKILLS = Object.freeze([SETUP_VIBE, PROJECT_REVIEW, LOOP_ENGINEERING, MASTER_MODE, ...ORDERED_CORE_SKILLS, ...CONTAGIOUS_SKILLS]);
+export const SKILLS = Object.freeze([SETUP_VIBE, PROJECT_REVIEW, LOOP_ENGINEERING, MASTER_MODE, TOKEN_EFFICIENCY, PROMPT_ARCHITECT, ...ORDERED_CORE_SKILLS, ...CONTAGIOUS_SKILLS]);
 
 const BY_ID = new Map(SKILLS.map((item) => [item.id, item]));
 for (const item of SKILLS) for (const alias of item.aliases ?? []) BY_ID.set(alias, item);
