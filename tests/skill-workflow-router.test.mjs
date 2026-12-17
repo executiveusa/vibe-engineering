@@ -20,9 +20,9 @@ test('nine existing workflows are indexed without loading procedure text', () =>
 
 test('source registry retains optional and quarantined upstream references', () => {
   const sources = listSkillSources();
-  assert.equal(sources.length, 67);
+  assert.equal(sources.length, 69);
   const local = sources.filter((source) => source.kind === 'in-repository');
-  assert.equal(local.length, 36);
+  assert.equal(local.length, 38);
   for (const item of local) assert.ok(existsSync(item.path), item.path);
   assert.equal(new Set(sources.map((source) => source.id)).size, sources.length);
   assert.equal(sources.find((source) => source.id === 'impeccable').status, 'quarantined');
@@ -98,6 +98,23 @@ function mockResponse() {
   return { statusCode: 200, headers: {}, setHeader(k, v) { this.headers[k] = v; return this; },
     status(code) { this.statusCode = code; return this; }, json(data) { this.data = data; return this; } };
 }
+
+test('public router discovers Riverside and Founder Ghostwriter without executing them', async () => {
+  for (const [request, workflowId, skillId] of [
+    ['Produce a podcast', 'w8-media-gen', 'riverside-skills'],
+    ['Use our founder ghostwriter', 'w6-copy-and-voice', 'founder-ghostwriter'],
+  ]) {
+    const response = mockResponse();
+    await handler({ method: 'POST', body: { request } }, response);
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.data.workflow.id, workflowId);
+    const local = response.data.availableLocalSkills.find(({ id }) => id === skillId);
+    assert.equal(local?.load, 'on-demand');
+    assert.ok(existsSync(local.source));
+    assert.ok(response.data.steps.some(({ skill, source }) => skill === skillId && source === local.source));
+    assert.equal(response.data.review.codeReview.status, 'NOT_EXECUTED');
+  }
+});
 
 test('public API returns metadata, rejects invalid mutations and never executes work', async () => {
   const resGet = mockResponse();

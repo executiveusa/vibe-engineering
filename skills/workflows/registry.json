@@ -335,6 +335,7 @@
         "PROOF"
       ],
       "terms": [
+        "ghostwriter",
         "write",
         "copy",
         "rewrite",
@@ -364,6 +365,12 @@
           "skill": "stop-slop",
           "source": "skills/stop-slop/SKILL.md",
           "tool": "Editorial review"
+        },
+        {
+          "name": "Founder Ghostwriter (optional)",
+          "skill": "founder-ghostwriter",
+          "source": "skills/founder-ghostwriter/SKILL.md",
+          "tool": "Approved private draft workflow"
         },
         {
           "name": "Confirm result with owner",
@@ -434,6 +441,7 @@
         "PROOF"
       ],
       "terms": [
+        "podcast",
         "image",
         "video",
         "audio",
@@ -461,6 +469,12 @@
           "skill": "build",
           "source": "src/skills/index.mjs",
           "tool": "Media pipeline"
+        },
+        {
+          "name": "Riverside podcast production (optional)",
+          "skill": "riverside-skills",
+          "source": "skills/video/riverside/skills/riverside-skills/SKILL.md",
+          "tool": "Approved private draft workflow"
         },
         {
           "name": "Inspect output and distribution rights",
@@ -803,6 +817,26 @@
     "judge": "SHIP or HOLD only after evidence and owner authority"
   },
   "localSkills": [
+    {
+      "id": "riverside-skills",
+      "title": "Riverside podcast production",
+      "workflow": "w8-media-gen",
+      "when": "Only for cleared podcast production or private clip drafts with an authorized Riverside workspace; human approval required before publishing",
+      "path": "skills/video/riverside/skills/riverside-skills/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "founder-ghostwriter",
+      "title": "Founder Ghostwriter",
+      "workflow": "w6-copy-and-voice",
+      "when": "Only for authorized founder-voice drafting using approved source material; fact-check and secure human approval before publishing",
+      "path": "skills/founder-ghostwriter/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
     {
       "id": "contagious-campaign-director",
       "title": "Contagious Campaign Director",
