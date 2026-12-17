@@ -13,3 +13,7 @@ Load order: this file only. Open a step's source only when you reach that step.
 ## Gate
 
 Record cost before generating. Keep outputs out of the skills folder.
+
+## Final review gate
+
+Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).

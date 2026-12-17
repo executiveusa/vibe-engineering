@@ -166,3 +166,29 @@ test('relevant in-repo skill paths are exposed as metadata without loading their
   assert.ok(proof.availableLocalSkills.some((skill) => skill.id === 'multiverse-proof'));
   assert.ok(proof.availableLocalSkills.some((skill) => skill.id === 'project-review'));
 });
+
+test('all nine workflows end in the same OpenCodeReview gate exposed by the router', () => {
+  const closeout = 'skills/workflows/REVIEW-CLOSEOUT.md';
+  assert.ok(existsSync(closeout));
+  for (const { id, entry } of listWorkflows()) {
+    assert.match(readFileSync(entry, 'utf8').trim(), /## Final review gate\s+Complete the shared \[OpenCodeReview closeout\]\(\.\.\/REVIEW-CLOSEOUT\.md\)\.$/, id);
+    const packet = routeWorkflow({ workflowId: id, changedFiles: ['.github/workflows/release.yml'] });
+    assert.deepEqual(packet.review.closeout, { order: 'final', source: closeout, state: 'REVIEW_REQUIRED' });
+    assert.equal(packet.review.codeReview.required, true);
+    assert.equal(packet.review.codeReview.status, 'NOT_EXECUTED');
+  }
+});
+
+test('closeout distinguishes unverified scope from artifact-only work and executable instructions', () => {
+  const check = (changedFiles) => routeWorkflow({ workflowId: 'w8-media-gen', changedFiles }).review.closeout.state;
+  assert.equal(check(), 'CHANGE_SCOPE_UNVERIFIED');
+  for (const changedFiles of [[], ['deck.pdf', 'notes/brief.md'], ['poster.png']]) {
+    assert.equal(check(changedFiles), 'VERIFY_ARTIFACT_ONLY_SCOPE');
+  }
+  for (const file of ['package-lock.json', 'Dockerfile', 'AGENTS.md', 'skills/x/SKILL.md', 'assets/view.svg', 'src/player.ts']) {
+    assert.equal(check([file]), 'REVIEW_REQUIRED', file);
+  }
+  const ship = routeWorkflow({ workflowId: 'w4-ship-and-operate', changedFiles: [] });
+  assert.equal(ship.review.closeout.state, 'REVIEW_REQUIRED');
+  assert.equal(ship.review.codeReview.status, 'NOT_EXECUTED');
+});
