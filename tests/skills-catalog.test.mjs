@@ -53,13 +53,13 @@ test('MASTER MODE routes CLI and MCP invocations to the canonical House adapter'
   assert.equal(result.execution.next, null);
 });
 
-test('Pauli Claude SEO routes CLI and MCP invocations to the canonical SEO/AEO adapter', () => {
-  for (const command of ['pauli-claude-seo', 'seo', 'aeo', 'geo', 'seo-audit', 'seo-local', 'google-aeo']) {
-    assert.equal(getSkill(command)?.id, 'pauli-claude-seo', command);
+test('Vibe SEO routes CLI and MCP invocations to the portable offline skill', () => {
+  for (const command of ['vibe-seo', 'seo', 'seo-audit', 'pauli-claude-seo']) {
+    assert.equal(getSkill(command)?.id, 'vibe-seo', command);
   }
-  const result = runSkill('seo', { target: 'https://kupurimediacreativo-j9wg.vercel.app' });
-  assert.equal(result.input.target, 'https://kupurimediacreativo-j9wg.vercel.app');
-  assert.match(result.execution.instructions.join(' '), /skills\/pauli-claude-seo\/SKILL\.md/);
-  assert.match(result.execution.instructions.join(' '), /scripts\/install-seo-mac\.sh/);
+  const result = runSkill('seo', { target: 'https://example.com' });
+  assert.equal(result.input.target, 'https://example.com');
+  assert.match(result.execution.instructions.join(' '), /skills\/vibe-seo\/SKILL\.md/);
+  assert.match(result.execution.instructions.join(' '), /skills\/vibe-seo\/assets\/vibe-seo\.html/);
   assert.equal(result.execution.next, null);
 });
