@@ -36,10 +36,11 @@ Run all four. Report each as OK or MISSING, with the fix.
 2. **Approval gate present.** Read `.claude/settings.json` in the current folder and
    `~/.claude/settings.json`. The gate is present when `permissions.ask` lists
    `social_upload_create` under the prefix this session uses (`mcp__riverside__` or
-   `mcp__claude_ai_Riverside__`). If it is missing, show the user the `ask` block from this repo's
-   `.claude/settings.json` and offer to merge it into `~/.claude/settings.json`. Merge only on an
-   explicit yes, preserve every existing key, and re-read the file afterwards to confirm it parses.
-   If the user declines, say plainly that publish calls will then rely on the skills alone.
+   `mcp__claude_ai_Riverside__`). If it is missing, show the user the `ask` block from
+   `skills/video/riverside/templates/claude-settings.json` and offer to merge it into
+   `~/.claude/settings.json`. Merge only on an explicit yes, preserve every existing key, and
+   re-read the file afterwards to confirm it parses. If the user declines, say plainly that publish
+   calls will then rely on the skills alone.
 3. **Workspace.** Confirm `./workspace/episodes/` exists (or `RIVERSIDE_WORKSPACE` is set). If
    not, offer to create it.
 4. **ffmpeg** (podcast users only). Run `command -v ffmpeg`. Missing is fine unless they plan to
