@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
@@ -10,24 +10,47 @@ export function tokenEfficiencyStatus({
   platform = process.platform,
   home = os.homedir(),
   exists = existsSync,
+  realpath = realpathSync,
   spawn = spawnSync,
 } = {}) {
   if (env.VIBE_TOKEN_EFFICIENCY === 'off') return { state: 'disabled' };
-  const find = (name) =>
-    (env.PATH ?? env.Path ?? '')
-      .split(path.delimiter)
-      .filter((dir) => path.isAbsolute(dir) && path.resolve(dir) !== path.resolve(cwd))
-      .map((dir) => path.join(dir, name))
-      .find((file) => exists(file));
+  // Never spawn a workspace-controlled launcher during automatic activation.
+  // Check both lexical containment and the canonical target (including symlinks).
+  let root;
+  try { root = realpath(cwd); } catch { return { state: 'degraded' }; }
+  const inside = (base, target) => {
+    const relative = path.relative(base, target);
+    return relative === '' || (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep));
+  };
+  const external = (file) => {
+    if (!path.isAbsolute(file) || inside(path.resolve(cwd), path.resolve(file)) || inside(root, path.resolve(file))) return null;
+    try {
+      const resolved = realpath(file);
+      return inside(root, resolved) || inside(path.resolve(cwd), resolved) ? null : resolved;
+    } catch { return null; }
+  };
+  const safeDirs = (env.PATH ?? env.Path ?? '').split(path.delimiter)
+    .map(external).filter(Boolean);
+  const find = (name) => {
+    for (const dir of safeDirs) {
+      const file = path.join(dir, name);
+      if (exists(file)) {
+        const resolved = external(file);
+        if (resolved) return resolved;
+      }
+    }
+    return null;
+  };
   let executable;
   let args = ['status'];
   if (platform === 'win32') {
     const core = env.TE_CORE_PATH || path.join(home, '.tokeneconomizer', 'src');
     const bootstrap = path.join(core, 'plugin', 'scripts', 'te_bootstrap.py');
-    if (!path.isAbsolute(core) || !exists(bootstrap)) return { state: 'degraded' };
+    const safeBootstrap = path.isAbsolute(core) && exists(bootstrap) && external(bootstrap);
+    if (!safeBootstrap) return { state: 'degraded' };
     executable = find('python.exe');
     if (!executable) return { state: 'degraded' };
-    args = [bootstrap, 'cli', 'status'];
+    args = [safeBootstrap, 'cli', 'status'];
   } else {
     executable = find('te');
     if (!executable) return { state: 'degraded' };
@@ -35,7 +58,7 @@ export function tokenEfficiencyStatus({
   try {
     const result = spawn(executable, args, {
       cwd,
-      env,
+      env: { ...env, PATH: safeDirs.join(path.delimiter), ...(env.Path !== undefined ? { Path: safeDirs.join(path.delimiter) } : {}) },
       shell: false,
       timeout: 5000,
       stdio: 'ignore',
