@@ -707,7 +707,7 @@
     {
       "id": "open-code-review",
       "title": "OpenCodeReview",
-      "url": "https://github.com/executiveusa/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
       "workflow": "w3-proof-and-review",
       "kind": "review-engine",
       "status": "canonical",
@@ -797,6 +797,7 @@
   ],
   "review": {
     "codeEngine": "open-code-review",
+    "closeout": "skills/workflows/REVIEW-CLOSEOUT.md",
     "automaticGate": "src/journey/automatic-gates.mjs",
     "candidateCommand": "ocr review --from <base> --to <candidate>",
     "independence": "Different agent, different model family; no self approval.",
