@@ -23,43 +23,11 @@ in the folder where you ran the command.
 To publish or schedule posts, connect your social accounts (YouTube, TikTok, Instagram,
 Facebook, LinkedIn, and X) in the Riverside dashboard first.
 
-## 2. Install the skills
+## 2. Use the reviewed Vibe Engineering bundle
 
-### Option A: work from the cloned folder (recommended)
+Use the version under `skills/video/riverside/` in this Vibe Engineering checkout. Its upstream revision and license are recorded in [PROVENANCE.md](PROVENANCE.md); do not replace it with a moving upstream checkout. Start with [the router](skills/riverside-skills/SKILL.md). In a standalone Claude Code workspace, load that same vendored router and keep the bundle's relative paths intact.
 
-```bash
-git clone https://github.com/guerrilla2799/riverside-skills.git
-cd riverside-skills
-claude
-```
-
-Claude Code picks the skills up through `.claude/skills`, which links to `skills/`. The approval
-gate in `.claude/settings.json` applies automatically, and everything you generate stays next to
-the skills in `workspace/`.
-
-On Windows, or anywhere symlinks don't survive the clone, run `cp -R skills .claude/skills` once
-from inside the folder.
-
-### Option B: copy the skills into your personal folder
-
-```bash
-git clone https://github.com/guerrilla2799/riverside-skills.git
-cp -R riverside-skills/skills/* ~/.claude/skills/
-```
-
-Restart Claude Code. The skills are now available in every folder, and each project gets its own
-`workspace/` wherever you run them.
-
-This option needs one extra step, because the approval gate lives in the repo's
-`.claude/settings.json`, which doesn't apply outside the cloned folder. Ask Claude:
-
-```
-Check my Riverside setup.
-```
-
-The `riverside-skills` router spots the missing gate and offers to add it to `~/.claude/settings.json`. It changes
-nothing without a yes. To do it by hand, copy the `ask` list from this repo's
-`.claude/settings.json` into the `permissions` block of `~/.claude/settings.json`.
+Review [the permission template](templates/claude-settings.json) and, only with the user's explicit approval, merge its applicable `permissions.ask` entries into the intended Claude Code settings without overwriting existing rules. Verify all six prompts for the actual server prefix and rule out any bypass. The template is not enabled by default. If the gate cannot be verified, stay read-only and draft locally. Keep recordings, transcripts and clearance evidence in an ignored workspace or outside Git.
 
 ## 3. Verify
 
@@ -81,14 +49,8 @@ The approval gate matches tools by name, and the name includes the server:
 `mcp__riverside__social_upload_create` if you ran the command above,
 `mcp__claude_ai_Riverside__social_upload_create` if you connected through the Riverside
 connector on claude.ai. Both are already in the list. If you chose a different server name, edit
-the entries in `.claude/settings.json` to match, or the gate won't fire.
+all six entries for the active prefix in the intended settings, then rerun the gate check.
 
-## Update
+## Update or remove
 
-Option A: `git pull`. Option B: pull, then copy the skills again. Neither one touches your
-`workspace/`.
-
-## Remove
-
-Delete the cloned folder, or the skill folders you copied into `~/.claude/skills/`. To disconnect
-Riverside, run `claude mcp remove riverside`. Nothing in your Riverside account changes.
+Use a reviewed Vibe Engineering release to update the bundle. To stop using it, disable the skill in your client or disconnect Riverside with `claude mcp remove riverside`. Keep the project workspace and originals unless the owner separately authorizes removal.

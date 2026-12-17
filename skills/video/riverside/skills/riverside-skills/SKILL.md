@@ -33,14 +33,7 @@ Run all four. Report each as OK or MISSING, with the fix.
    `claude mcp add --transport http --scope user riverside https://mcp.riverside.com/mcp`, then
    `/mcp`, choose riverside, and complete the browser sign-in. Build nothing on an unverified
    connection.
-2. **Approval gate present.** Read `.claude/settings.json` in the current folder and
-   `~/.claude/settings.json`. The gate is present when `permissions.ask` lists
-   `social_upload_create` under the prefix this session uses (`mcp__riverside__` or
-   `mcp__claude_ai_Riverside__`). If it is missing, show the user the `ask` block from
-   `skills/video/riverside/templates/claude-settings.json` and offer to merge it into
-   `~/.claude/settings.json`. Merge only on an explicit yes, preserve every existing key, and
-   re-read the file afterwards to confirm it parses. If the user declines, say plainly that publish
-   calls will then rely on the skills alone.
+2. **Approval gate present.** Verify effective Claude Code permissions for the exact Riverside MCP prefix in this session. Take the complete tool list from the vendored [permission template](../../templates/claude-settings.json); all six tools must resolve to `ask`. Inspect applicable project, user, local and managed settings for overrides. Do not mark the gate OK if permissions are unclear, prompts are bypassed, or even one tool is missing. If missing, show the template and ask before merging its entries into the intended settings file. Preserve existing keys, re-read after writing, and verify the effective rules. If verification fails or the user declines, allow authorized read-only work and private drafts only: no Riverside mutations, exports, scheduling or publishing. Check this prerequisite even when a downstream skill was invoked directly.
 3. **Workspace.** Confirm `./workspace/episodes/` exists (or `RIVERSIDE_WORKSPACE` is set). If
    not, offer to create it.
 4. **ffmpeg** (podcast users only). Run `command -v ffmpeg`. Missing is fine unless they plan to
@@ -71,12 +64,12 @@ Ask one thing: **what recording do you have, and what should it become?** Route 
 
 If the user has no recordings in Riverside yet, the first step is getting some in: record, or
 upload existing calls in the Riverside app. Then `research-call-mining`, because it pays off
-fastest and needs no customer permission.
+fastest once those recordings are documented as cleared for internal use.
 
 ### Starting order for a new team
 
 1. Setup check, above
-2. `research-call-mining` on ten recent discovery calls. Internal only, so nothing to clear
+2. `research-call-mining` on ten recent discovery calls. Run `clearance-check SLUG internal` for each recording; skip any recording that does not pass
 3. `customer-interview-engine` on one customer who has already agreed in writing
 4. `clip-selection` on that interview, then `social-asset-pack`, then `content-quality-gates`
 5. `distribution-and-scheduling` for the first post
