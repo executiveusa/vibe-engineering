@@ -4,6 +4,8 @@ description: Start or resume Loop Engineering as the long-running, end-to-end Vi
 
 Use the canonical `loop-engineering` skill as a separate execution mode from the normal guided Vibe Journey.
 
+Apply the House token-efficiency activation default once in the target repository before starting the loop. The `vibe loop` CLI performs the bounded status probe automatically.
+
 When the user selects Loop Engineering:
 
 1. Read `skills/loop-engineering/SKILL.md` exactly as the router contract.

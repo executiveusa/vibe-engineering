@@ -73,6 +73,10 @@ All governed material work follows the activation spine in `skills/vibe-engineer
 9. Verify the live environment after release.
 10. Material operational change opens a new `INTENT`.
 
+## Activation default ? token efficiency
+
+At every Vibe activation, apply the token-efficiency skill (`.vibe/skills/token-efficiency/SKILL.md` in portable installs; `skills/token-efficiency/SKILL.md` upstream). If the skill is not installed, check existing `te status` (Windows `te.cmd status`) once in the target repository, then use ICM-scoped reads, targeted code retrieval, safe terminal-output compression and concise communication. Preserve exact evidence and all gates. Missing tools are degraded mode, not a blocker. Never install or change settings automatically. Respect `VIBE_TOKEN_EFFICIENCY=off`.
+
 ## Truth rules
 
 ```text
