@@ -8,3 +8,9 @@ build
 skills/cook
 # Owner doctrine kept verbatim as the canonical copy
 docs/governance/DIGITAL-PRINCIPLES.md
+# Studio engine copied verbatim from YAPPYVERSE-FACTORY (see its PROVENANCE.md)
+skills/video/animation-studio/jobs
+skills/video/animation-studio/reference
+skills/video/animation-studio/templates
+skills/video/animation-studio/PIPELINE.md
+skills/video/animation-studio/WORKSPACE-CONTRACT.md
