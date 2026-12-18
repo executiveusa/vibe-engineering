@@ -1,0 +1,21 @@
+[project]
+name = "faceless-channel-engine"
+version = "0.1.0"
+description = "Agent-run faceless YouTube channel pipeline: bilingual subtitles, voice, render, rights gate, upload."
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6",
+  "anthropic>=0.70",
+  "google-api-python-client>=2.100",
+  "google-auth-oauthlib>=1.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+fce = "fce.cli:main"
+
+[tool.setuptools]
+packages = ["fce"]

@@ -1,0 +1,25 @@
+id: ep001
+series: Example Series
+title:
+  en: How a dry run works | Example Ep. 1
+  es: Cómo funciona una prueba | Ejemplo Ep. 1
+description:
+  en: A short sample episode with English and Spanish subtitles on every line.
+  es: Un episodio de muestra con subtítulos en inglés y español en cada línea.
+track_id: test-tone-owned
+track_file: assets/test-tone-owned.m4a
+duration: 36
+contains_synthetic_media: true
+scenes:
+- {image: assets/scene01.png, start: 0, end: 12}
+- {image: assets/scene02.png, start: 12, end: 24}
+- {image: assets/scene03.png, start: 24, end: 36}
+lines:
+- {start: 1.0, end: 5.0, speaker: Host, text: {en: "Every episode starts as a plain text file.", es: "Cada episodio empieza como un archivo de texto."}}
+- {start: 5.5, end: 10.0, speaker: Host, text: {en: "The engine adds subtitles in two languages.", es: "El motor agrega subtítulos en dos idiomas."}}
+- {start: 13.0, end: 17.5, speaker: Host, text: {en: "Then it checks that every song is licensed.", es: "Luego verifica que cada canción tenga licencia."}}
+- {start: 18.0, end: 22.5, speaker: Host, text: {en: "Nothing goes public until a person says so.", es: "Nada se publica hasta que una persona lo decida."}}
+- {start: 25.0, end: 29.5, speaker: Host, text: {en: "Uploads always start private.", es: "Las subidas siempre empiezan en privado."}}
+- {start: 30.0, end: 34.5, speaker: Host, text: {en: "That is the whole loop.", es: "Ese es todo el ciclo."}}
+shorts:
+- {id: s1, start: 12, end: 36}
