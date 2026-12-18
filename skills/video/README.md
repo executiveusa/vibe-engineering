@@ -6,6 +6,7 @@ Every video skill lives under `skills/video/`. Owner order, Dec 10, 2026: "make 
 
 | Path | What it is |
 | --- | --- |
+| `animation-studio/` | The production studio: 13 job folders (showrunner to tracker), owner gates G1-G4, model routing per shot, templates. Guard hooks at the plugin root block paid renders until G3 (cost + look) is signed, keep Pauli out of every visual prompt and keep the Ink Noir look. Private story content and the 8 vendored prompt skills install as `yappy-studio-private`. Folded in from YAPPYVERSE-FACTORY on Dec 18, 2026. |
 | `cinematic-video-studio/` | The studio: open-source film/animation/finishing suite (Blender, Manim, MLT, FFmpeg, -16 LUFS audio, bilingual subs, GPU i2v bridge). Install: `cinematic-video-studio/scripts/install-studio.sh`, prove: `scripts/walk-test.sh`. |
 | `peakcut/` | Rapid-content cutter under the flywheel: long video (talk, podcast, stream, launch) into captioned 9:16 clips. Pointer note to the owner's private PeakCut instance (MIT upstream, see its PROVENANCE.md); nothing posts without his yes. |
 | `cinematic-video-studio/recipes/vox-explainer/` | One-prompt Vox-style explainer pipeline (folded MIT upstream, see its PROVENANCE.md; running it spends hosted API credits — owner's word first). |
@@ -19,6 +20,15 @@ Every video skill lives under `skills/video/`. Owner order, Dec 10, 2026: "make 
 | motion graphics in code | Remotion | adopted, flag: paid company license at scale |
 | animation styles | lemo-opuscar | reference only (MIT code; CC BY-NC docs, adapt allowed; never republish docs) |
 | OpenMontage | AGPL-3.0 | excluded (competing studio, would force this repo open) |
+
+## Linked plugins (same marketplace, private repos)
+
+| Plugin | Repo | What it adds |
+| --- | --- | --- |
+| `montage` | `executiveusa/montage-remastered` | local $0 lane (transcribe, subtitles, 9:16 clips, loudnorm), cloud lane with quote and approved spend, Motion Master explainers |
+| `yappy-studio-private` | `executiveusa/YAPPYVERSE-FACTORY` (`studio/`) | the 8 vendored video prompt skills, direction and story only |
+
+Install: `/plugin marketplace add executiveusa/vibe-engineering`, then `/plugin install vibe-engineering@vibe-engineering`, `montage@vibe-engineering`, `yappy-studio-private@vibe-engineering`.
 
 ## Related, not in this area
 
