@@ -804,6 +804,16 @@
   },
   "localSkills": [
     {
+      "id": "bob-local-3d",
+      "title": "Bob local 3D",
+      "workflow": "w8-media-gen",
+      "when": "Optional Linux x86-64 CPU modeling, GLB export and proof rendering; provenance and sandbox first. Never auto-install or auto-run.",
+      "path": "skills/video/bob/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand"
+    },
+    {
       "id": "contagious-campaign-director",
       "title": "Contagious Campaign Director",
       "workflow": "w1-intake-to-spec",
