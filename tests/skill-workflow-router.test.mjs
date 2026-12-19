@@ -20,9 +20,9 @@ test('nine existing workflows are indexed without loading procedure text', () =>
 
 test('source registry retains optional and quarantined upstream references', () => {
   const sources = listSkillSources();
-  assert.equal(sources.length, 67);
+  assert.equal(sources.length, 68);
   const local = sources.filter((source) => source.kind === 'in-repository');
-  assert.equal(local.length, 36);
+  assert.equal(local.length, 37);
   for (const item of local) assert.ok(existsSync(item.path), item.path);
   assert.equal(new Set(sources.map((source) => source.id)).size, sources.length);
   assert.equal(sources.find((source) => source.id === 'impeccable').status, 'quarantined');
@@ -165,4 +165,17 @@ test('relevant in-repo skill paths are exposed as metadata without loading their
   const proof = routeWorkflow({ workflowId: 'w3-proof-and-review' });
   assert.ok(proof.availableLocalSkills.some((skill) => skill.id === 'multiverse-proof'));
   assert.ok(proof.availableLocalSkills.some((skill) => skill.id === 'project-review'));
+});
+
+test('Bob is optional metadata for media only and does not add an execution step', () => {
+  const id = 'bob-local-3d';
+  const media = routeWorkflow({ request: 'Render a 3D wordmark' });
+  assert.equal(media.workflow.id, 'w8-media-gen');
+  const bob = media.availableLocalSkills.find((skill) => skill.id === id);
+  assert.equal(bob?.load, 'on-demand');
+  assert.equal(bob?.source, 'skills/video/bob/SKILL.md');
+  assert.equal(listSkillSources().find((source) => source.id === id)?.status, 'optional');
+  assert.ok(!media.steps.some((step) => JSON.stringify(step).includes(id)));
+  assert.ok(!media.specialists.some((source) => source.id === id));
+  assert.ok(!routeWorkflow({ workflowId: 'w5-web-design' }).availableLocalSkills.some((skill) => skill.id === id));
 });
