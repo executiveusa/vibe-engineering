@@ -20,9 +20,9 @@ test('nine existing workflows are indexed without loading procedure text', () =>
 
 test('source registry retains optional and quarantined upstream references', () => {
   const sources = listSkillSources();
-  assert.equal(sources.length, 67);
+  assert.equal(sources.length, 68);
   const local = sources.filter((source) => source.kind === 'in-repository');
-  assert.equal(local.length, 36);
+  assert.equal(local.length, 37);
   for (const item of local) assert.ok(existsSync(item.path), item.path);
   assert.equal(new Set(sources.map((source) => source.id)).size, sources.length);
   assert.equal(sources.find((source) => source.id === 'impeccable').status, 'quarantined');
@@ -165,4 +165,14 @@ test('relevant in-repo skill paths are exposed as metadata without loading their
   const proof = routeWorkflow({ workflowId: 'w3-proof-and-review' });
   assert.ok(proof.availableLocalSkills.some((skill) => skill.id === 'multiverse-proof'));
   assert.ok(proof.availableLocalSkills.some((skill) => skill.id === 'project-review'));
+});
+
+
+test('commercial media clearance is available from the existing media workflow', () => {
+  const media = routeWorkflow({ workflowId: 'w8-media-gen' });
+  const skill = media.availableLocalSkills.find((item) => item.id === 'commercial-media-rights');
+  assert.ok(skill);
+  assert.equal(skill.load, 'on-demand');
+  assert.ok(existsSync('skills/video/commercial-media-rights/SKILL.md'));
+  assert.match(readFileSync('skills/workflows/w8-media-gen/WORKFLOW.md', 'utf8'), /commercial-media-rights\/SKILL\.md/);
 });

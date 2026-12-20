@@ -804,6 +804,16 @@
   },
   "localSkills": [
     {
+      "id": "commercial-media-rights",
+      "title": "Commercial Media Rights & Monetization",
+      "workflow": "w8-media-gen",
+      "when": "Before intake or generation and again before external distribution of commercial media, podcasts, licensed clips, AI music or voice; rights and platform readiness",
+      "path": "skills/video/commercial-media-rights/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
       "id": "contagious-campaign-director",
       "title": "Contagious Campaign Director",
       "workflow": "w1-intake-to-spec",
@@ -1170,7 +1180,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 34,
+    "inRepositorySkills": 37,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."

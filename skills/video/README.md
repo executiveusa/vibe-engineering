@@ -9,6 +9,7 @@ Every video skill lives under `skills/video/`. Owner order, Dec 10, 2026: "make 
 | `cinematic-video-studio/` | The studio: open-source film/animation/finishing suite (Blender, Manim, MLT, FFmpeg, -16 LUFS audio, bilingual subs, GPU i2v bridge). Install: `cinematic-video-studio/scripts/install-studio.sh`, prove: `scripts/walk-test.sh`. |
 | `peakcut/` | Rapid-content cutter under the flywheel: long video (talk, podcast, stream, launch) into captioned 9:16 clips. Pointer note to the owner's private PeakCut instance (MIT upstream, see its PROVENANCE.md); nothing posts without his yes. |
 | `cinematic-video-studio/recipes/vox-explainer/` | One-prompt Vox-style explainer pipeline (folded MIT upstream, see its PROVENANCE.md; running it spends hosted API credits — owner's word first). |
+| `commercial-media-rights/` | Mandatory commercial clearance for podcasts, clips, music, AI voices, faceless channels and monetization; complements Riverside recording clearance. |
 
 ## Named external recipes (adopted Dec 9, screened live on GitHub)
 
