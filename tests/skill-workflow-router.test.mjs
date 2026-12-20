@@ -233,3 +233,16 @@ test('relevant in-repo skill paths are exposed as metadata without loading their
   assert.ok(proof.availableLocalSkills.some((skill) => skill.id === 'multiverse-proof'));
   assert.ok(proof.availableLocalSkills.some((skill) => skill.id === 'project-review'));
 });
+
+test('Bob is optional metadata for media only and does not add an execution step', () => {
+  const id = 'bob-local-3d';
+  const media = routeWorkflow({ request: 'Render a 3D wordmark' });
+  assert.equal(media.workflow.id, 'w8-media-gen');
+  const bob = media.availableLocalSkills.find((skill) => skill.id === id);
+  assert.equal(bob?.load, 'on-demand');
+  assert.equal(bob?.source, 'skills/video/bob/SKILL.md');
+  assert.equal(listSkillSources().find((source) => source.id === id)?.status, 'optional');
+  assert.ok(!media.steps.some((step) => JSON.stringify(step).includes(id)));
+  assert.ok(!media.specialists.some((source) => source.id === id));
+  assert.ok(!routeWorkflow({ workflowId: 'w5-web-design' }).availableLocalSkills.some((skill) => skill.id === id));
+});
