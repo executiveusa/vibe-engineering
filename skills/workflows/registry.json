@@ -1369,12 +1369,22 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 63,
+    "inRepositorySkills": 64,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
   },
   "standaloneSkills": [
+    {
+      "id": "cartapress-menu-design",
+      "title": "CartaPress menu design",
+      "when": "Use only for a requested menu audit or private design proof. Verify prices and require independent client approval before final export.",
+      "path": "skills/cartapress-menu-design/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/cartapress-menu-design/PROVENANCE.md"
+    },
     {
       "id": "prompt-architect",
       "title": "VIBE INTENT prompt architect",
