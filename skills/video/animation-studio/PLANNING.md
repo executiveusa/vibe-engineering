@@ -1,8 +1,3 @@
----
-name: animation-studio-planning
-description: Plan an animated scene and a private animatic from an approved brief. Use for shot lists, editorial timing, and local handoffs before production.
----
-
 # Animation studio planning
 
 The output is a shot plan that an editor can time and review. This guide does not register a plugin, install hooks, acquire media, launch a renderer, or share an output. Consult the [local studio guide](../cinematic-video-studio/SKILL.md) only if the owner separately requests production.
