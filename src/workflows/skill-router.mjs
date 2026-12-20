@@ -44,27 +44,45 @@ export function getWorkflow(id) {
 }
 
 export function listSkillSources(workflowId = null) {
-  const local = registry.localSkills.map((item) => ({
+  const local = [...registry.localSkills, ...registry.standaloneSkills].map((item) => ({
     ...item, url: 'https://github.com/executiveusa/vibe-engineering/blob/main/' + item.path,
     notes: item.when,
   }));
   return [...local, ...registry.sources].filter((item) => !workflowId || item.workflow === workflowId);
 }
 
-export function routeWorkflow({ request = '', icmStage = null, workflowId = null, builderModel = null, reviewerModel = null, base = null, candidate = null, changedFiles = [] } = {}) {
+export function getSkillSource(id) {
+  const source = listSkillSources().find((item) => item.id === id || item.aliases?.includes(id));
+  if (!source) return null;
+  const blocked = ['quarantined', 'unavailable'].includes(source.status);
+  return {
+    ...source,
+    nextRead: blocked ? null : source.path ?? source.url,
+  };
+}
+
+export function routeWorkflow({ request = '', icmStage = null, workflowId = null, builderModel = null, reviewerModel = null, base = null, candidate = null, changedFiles = null } = {}) {
   if (typeof request !== 'string' || request.length > 4000) throw new TypeError('request must be text of at most 4000 characters');
   if (workflowId && !getWorkflow(workflowId)) throw new TypeError('unknown workflowId');
-  if (!Array.isArray(changedFiles) || changedFiles.length > 200 ||
-    changedFiles.some((file) => typeof file !== 'string' || file.length > 260)) throw new TypeError('invalid changedFiles');
+  if (changedFiles != null && (!Array.isArray(changedFiles) || changedFiles.length > 200 ||
+    changedFiles.some((file) => typeof file !== 'string' || !file.trim() || file.length > 260))) throw new TypeError('invalid changedFiles');
   const stage = normalizeStage(icmStage);
   const query = request.trim().toLowerCase();
+  const namedWorkflows = new Set(registry.localSkills
+    .filter((skill) => {
+      const name = skill.id.replaceAll('-', ' ');
+      return name.includes(' ') && matchScore(query, name);
+    })
+    .map((skill) => skill.workflow));
   const ranked = registry.workflows.map((item) => ({
     item,
     score: item.terms.reduce((score, term) => score + matchScore(query, term), 0) +
-      (stage && item.stages.includes(stage) ? 2 : 0),
+      (namedWorkflows.has(item.id) ? 10 : 0) + (stage && item.stages.includes(stage) ? 2 : 0),
   })).sort((a, b) => b.score - a.score);
   const fallback = registry.stages[stage] || 'w1-intake-to-spec';
-  const selected = workflowId ? getWorkflow(workflowId) : ranked[0].score > (stage ? 2 : 0) ? ranked[0].item : getWorkflow(fallback);
+  const taskMatched = ranked[0].score > (stage ? 2 : 0);
+  const selected = workflowId ? getWorkflow(workflowId) : taskMatched ? ranked[0].item : getWorkflow(fallback);
+  const selection = workflowId ? 'explicit' : taskMatched ? 'task-match' : stage ? 'stage-default' : 'unmatched';
   const eligible = new Set(selected.specialists);
   const specialists = registry.sources
     .filter((source) => eligible.has(source.id) || (source.workflow === selected.id && source.status === 'canonical'))
@@ -72,9 +90,13 @@ export function routeWorkflow({ request = '', icmStage = null, workflowId = null
     .slice(0, 3).map((source) => ({
       ...source, activation: ['quarantined', 'unavailable'].includes(source.status) ? 'blocked' : 'reference-only',
     }));
-  const codeChanged = changedFiles.some((name) =>
-    /\.(?:[cm]?js|jsx|tsx?|py|go|rs|java|cs|rb|php|css|html|vue|svelte|sh|sql)$/i.test(name));
-  const codeReviewRequired = codeChanged || ['w2-build', 'w3-proof-and-review', 'w5-web-design', 'w4-ship-and-operate'].includes(selected.id);
+  const artifactOnly = (file) =>
+    /\.(?:md|txt|pdf|png|jpe?g|webp|gif|mp[34]|wav|mov|docx|pptx)$/i.test(file) &&
+    !/(?:^|[\\/])(?:\.github|\.agents|\.vibe|skills|workflows|prompts)(?:[\\/]|$)|(?:^|[\\/])(?:AGENTS|CLAUDE|CONTEXT|ICMR|SKILL|WORKFLOW)\.md$/i.test(file);
+  const codeChanged = changedFiles?.some((file) => !artifactOnly(file));
+  const codeReviewRequired = codeChanged === true || ['w2-build', 'w3-proof-and-review', 'w5-web-design', 'w4-ship-and-operate'].includes(selected.id);
+  const closeoutState = codeReviewRequired ? 'REVIEW_REQUIRED' :
+    changedFiles == null ? 'CHANGE_SCOPE_UNVERIFIED' : 'VERIFY_ARTIFACT_ONLY_SCOPE';
   const builderFamily = modelFamily(builderModel);
   const reviewerFamily = modelFamily(reviewerModel);
   const reviewerStatus = !reviewerModel ? 'PICK_REVIEW_MODEL' :
@@ -84,7 +106,7 @@ export function routeWorkflow({ request = '', icmStage = null, workflowId = null
   const command = 'ocr review --from ' + safeRef(base, '<base>') + ' --to ' + safeRef(candidate, '<candidate>');
 
   return {
-    registryVersion: registry.version, workflow: brief(selected), icmStage: stage,
+    registryVersion: registry.version, workflow: brief(selected), icmStage: stage, selection,
     readOrder: [...registry.icm, registry.authority, selected.entry],
     lazyLoadRule: 'Read only the selected workflow and its current step source; do not preload the full skills directory or untrusted external repositories.',
     steps: selected.steps.map((step, index) => ({
@@ -97,7 +119,8 @@ export function routeWorkflow({ request = '', icmStage = null, workflowId = null
     })),
     review: {
       required: true,
-      codeReview: { engine: registry.review.codeEngine, required: codeReviewRequired,
+      closeout: { order: 'final', source: registry.review.closeout, state: closeoutState },
+      codeReview: { engine: registry.review.codeEngine, required: codeReviewRequired || changedFiles == null,
         automaticGate: registry.review.automaticGate, candidateSha, command, status: 'NOT_EXECUTED' },
       independent: {
         builderModel: builderModel || null, reviewerModel: reviewerModel || null,
@@ -106,7 +129,9 @@ export function routeWorkflow({ request = '', icmStage = null, workflowId = null
       },
       judge: registry.review.judge,
     },
-    next: 'Run the current step, retain source attribution and evidence, then follow the ICM gate. No execution has occurred from this routing response.',
+    next: selection === 'unmatched'
+      ? 'No workflow matched the task. Supply a more specific task, a stage, or an exact skill ID before loading a workflow.'
+      : 'Run the current step, keep the evidence, and use the shared review closeout in the approved workspace. This response has not executed any review.',
   };
 }
 

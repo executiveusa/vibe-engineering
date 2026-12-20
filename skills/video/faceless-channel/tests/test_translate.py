@@ -1,41 +1,19 @@
-import json
-from types import SimpleNamespace
-
 import pytest
 
-from fce import translate
-from fce.config import load_brand, load_episode
+from fce.cli import main
+from fce.upload import upload
 
 
-class FakeClient:
-    def __init__(self, stop="end_turn"):
-        self.stop = stop
-        self.calls = []
-        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self._create))
-
-    def _create(self, **kw):
-        self.calls.append(kw)
-        n = json.loads(kw["messages"][0]["content"].split("\n", 2)[2])["lines"]
-        body = {"title": "TITRE", "description": "DESC", "lines": [f"FR {i}" for i in range(len(n))]}
-        return SimpleNamespace(stop_reason=self.stop,
-                               content=[SimpleNamespace(type="text", text=json.dumps(body))])
+def test_live_upload_has_no_supported_path(tmp_path):
+    output = tmp_path / "request.json"
+    with pytest.raises(PermissionError):
+        upload(tmp_path / "sample.mp4", {}, {}, False, output)
+    assert not output.exists()
 
 
-def test_fills_only_missing(brand_dir):
-    b = load_brand(brand_dir)
-    b.languages.append("fr")
-    ep = load_episode(brand_dir / "episodes/ep001.yaml", b)
-    fake = FakeClient()
-    assert translate.translate_episode(ep, b, fake) == ["fr"]
-    assert ep.lines[0].text["fr"] == "FR 0"
-    assert ep.lines[0].text["es"].startswith("Cada episodio")  # human text untouched
-    call = fake.calls[0]
-    assert call["model"] == "claude-opus-5-5" and call["fallbacks"] == "default"
-
-
-def test_refusal_raises(brand_dir):
-    b = load_brand(brand_dir)
-    b.languages.append("fr")
-    ep = load_episode(brand_dir / "episodes/ep001.yaml", b)
-    with pytest.raises(translate.TranslationRefused):
-        translate.translate_episode(ep, b, FakeClient(stop="refusal"))
+def test_translate_is_manual_even_if_credentials_exist(brand_dir, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "offline-test-placeholder")
+    episode = brand_dir / "episodes/ep001.yaml"
+    before = episode.read_bytes()
+    assert main(["translate", "--brand", str(brand_dir), "--episode", str(episode)]) == 2
+    assert episode.read_bytes() == before

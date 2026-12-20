@@ -15,3 +15,7 @@ Load order: this file only. Open a step's source only when you reach that step.
 ## Gate
 
 Builder never verifies own work; go to W3.
+
+## Final review gate
+
+Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).

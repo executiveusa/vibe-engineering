@@ -29,6 +29,9 @@ def render(ep: Episode, audio: Path, out: Path, fmt: str, top: str, bottom: str,
     scenes = [s for s in ep.scenes if s.end > start and s.start < end]
     if not scenes:
         raise ValueError(f"{ep.id}: no scenes in window {start}-{end}")
+    if not audio.is_file() or any(not s.image.is_file() for s in scenes):
+        raise ValueError("Render inputs must be local files")
+    out = out.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
 
     # Subtitles shifted into the window.
@@ -39,8 +42,8 @@ def render(ep: Episode, audio: Path, out: Path, fmt: str, top: str, bottom: str,
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     for s in scenes:
         dur = min(s.end, end) - max(s.start, start)
-        cmd += ["-loop", "1", "-t", f"{dur:.3f}", "-i", str(s.image)]
-    cmd += ["-ss", f"{start:.3f}", "-t", f"{end - start:.3f}", "-i", str(audio)]
+        cmd += ["-protocol_whitelist", "file,pipe", "-loop", "1", "-t", f"{dur:.3f}", "-i", str(s.image)]
+    cmd += ["-protocol_whitelist", "file,pipe", "-ss", f"{start:.3f}", "-t", f"{end - start:.3f}", "-i", str(audio)]
     ass_arg = str(ass_path).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
     vf = _scene_filter(len(scenes), w, h) + f";[base]ass='{ass_arg}'[v]"
     cmd += [

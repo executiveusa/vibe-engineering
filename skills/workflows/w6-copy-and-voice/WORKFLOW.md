@@ -13,3 +13,7 @@ Load order: this file only. Open a step's source only when you reach that step.
 ## Gate
 
 Never invent details. The author approves final wording.
+
+## Final review gate
+
+Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).

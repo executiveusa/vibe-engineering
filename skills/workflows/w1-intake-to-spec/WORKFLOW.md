@@ -15,3 +15,7 @@ Load order: this file only. Open a step's source only when you reach that step.
 ## Gate
 
 Stop when the next build step is clear enough to spec.
+
+## Final review gate
+
+Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).

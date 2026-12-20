@@ -7,24 +7,20 @@ import sys
 import time
 from pathlib import Path
 
-from fce import qa, render, subtitles, translate, upload, voice
-from fce.config import load_brand, load_episode, save_episode_text
+from fce import qa, render, subtitles, upload
+from fce.config import load_brand, load_episode
 
 
 def _ctx(args):
     brand = load_brand(args.brand)
     ep = load_episode(Path(args.episode), brand)
-    out = Path(args.out) / brand.slug / ep.id
+    out = Path(args.out).resolve() / brand.slug / ep.id
     return brand, ep, out
 
 
 def cmd_translate(args) -> int:
-    brand, ep, _ = _ctx(args)
-    filled = translate.translate_episode(ep, brand)
-    if filled:
-        save_episode_text(ep)
-    print(json.dumps({"filled": filled}))
-    return 0
+    print("Automatic translation is not supported. Supply reviewed local captions.")
+    return 2
 
 
 def cmd_check(args) -> int:
@@ -38,17 +34,15 @@ def cmd_check(args) -> int:
     return 0 if ok else 2
 
 
-def _audio(brand, ep, out: Path) -> Path:
-    lang = brand.primary_language
-    clips = voice.synth_lines(ep, brand, lang, out / "voice")
-    return voice.mix_voice(ep.track_file, clips, out / f"{ep.id}.mix.m4a")
-
-
 def cmd_render(args) -> int:
     brand, ep, out = _ctx(args)
     top, bottom = brand.primary_language, _second(brand)
     accent = brand.style.get("subtitle_accent_ass", "&H001A1AC4")
-    audio = _audio(brand, ep, out)
+    findings = qa.check(ep, brand, Path(args.out) / brand.slug / "history.json")
+    if qa.blocked(findings):
+        print("QA BLOCKED, not rendering")
+        return 2
+    audio = ep.track_file
     files = [render.render(ep, audio, out / f"{ep.id}.long.mp4", "long", top, bottom, accent=accent)]
     for s in ep.shorts:
         files.append(render.render(ep, audio, out / f"{ep.id}.{s['id']}.short.mp4", "short",
@@ -70,13 +64,11 @@ def cmd_upload(args) -> int:
     results = []
     long_file = out / f"{ep.id}.long.mp4"
     meta = upload.build_metadata(ep, brand, args.privacy)
-    results.append(upload.upload(long_file, caps, meta, args.dry_run, out / "upload.long.json"))
+    results.append(upload.upload(long_file, caps, meta, True, out / "upload.long.json"))
     for s in ep.shorts:
         f = out / f"{ep.id}.{s['id']}.short.mp4"
         m = upload.build_metadata(ep, brand, args.privacy, short=True)
-        results.append(upload.upload(f, {}, m, args.dry_run, out / f"upload.{s['id']}.json"))
-    if not args.dry_run:
-        qa.record(ep, Path(args.out) / brand.slug / "history.json")
+        results.append(upload.upload(f, {}, m, True, out / f"upload.{s['id']}.json"))
     print(json.dumps(results, indent=2, ensure_ascii=False)[:4000])
     return 0
 
@@ -85,13 +77,13 @@ def cmd_run(args) -> int:
     t0 = time.time()
     steps = {}
     brand, ep, out = _ctx(args)
-    if not args.offline and translate.missing(ep, brand.languages):
-        steps["translate"] = cmd_translate(args)
     steps["check"] = cmd_check(args)
     if steps["check"] != 0:
         return _report(args, steps, t0, 2)
     steps["render"] = cmd_render(args)
-    steps["upload"] = cmd_upload(args)
+    if steps["render"] != 0:
+        return _report(args, steps, t0, steps["render"])
+    steps["proposal"] = cmd_upload(args)
     return _report(args, steps, t0, max(steps.values()))
 
 
@@ -100,7 +92,7 @@ def _report(args, steps, t0, code) -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "run.json").write_text(json.dumps({
         "episode": ep.id, "brand": brand.slug, "steps": steps,
-        "dry_run": args.dry_run, "seconds": round(time.time() - t0, 1), "exit": code,
+        "dry_run": True, "seconds": round(time.time() - t0, 1), "exit": code,
     }, indent=2))
     print("run report:", out / "run.json")
     return code
@@ -121,8 +113,8 @@ def main(argv=None) -> int:
         s.add_argument("--episode", required=True, help="episode YAML path")
         s.add_argument("--out", default="out")
         s.add_argument("--privacy", choices=["private", "unlisted", "public"], default=None)
-        s.add_argument("--dry-run", action="store_true", help="write upload requests, do not call YouTube")
-        s.add_argument("--offline", action="store_true", help="skip Claude translation")
+        s.add_argument("--dry-run", action="store_true", help="compatibility flag; all requests stay offline")
+        s.add_argument("--offline", action="store_true", help="compatibility flag; all requests stay offline")
         s.set_defaults(fn=fn)
     s = sub.add_parser("samples", help="generate placeholder scene images + owned test track")
     s.add_argument("--brand", required=True)
