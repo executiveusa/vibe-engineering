@@ -6,3 +6,5 @@ build
 .factory/evidence
 # Vendored third-party skills kept verbatim for clean re-vendoring
 skills/cook
+# Owner doctrine kept verbatim as the canonical copy
+docs/governance/DIGITAL-PRINCIPLES.md

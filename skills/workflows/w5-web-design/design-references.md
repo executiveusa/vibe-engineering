@@ -1,6 +1,25 @@
 # Design reference sources
 
-Load when: a build needs real designs to aim at, usually before the Cook step or any reference-matching work. References are how the agent learns what good looks like; a short prompt plus strong references beats a long prompt. Sources below are options, not requirements. Pick what fits the brief; choosing none is valid.
+Load when: a build needs real designs to aim at, usually before the Cook step or any reference-matching work. References are how the agent learns what good looks like; a short prompt plus strong references beats a long prompt. Sources below are options, not requirements. Pick what fits the brief. In the vibe design workflow, stage 03 requires locked references; elsewhere choosing none is valid.
+
+## Owner's order for stage 03 (2026-12-08)
+
+Look in this order, share each candidate with the owner as a link with one line on what it does well, and let the owner pick. Record every pick in `{run}/03_references/references.md`.
+
+1. **godly.design** (https://godly.design/). The owner's first stop for strong live websites. Not reachable from the agent sandbox on 2026-12-08 (the network proxy refused it), so an agent without access opens it in a browser lane it is allowed to use, or asks the owner to paste links from it. Do not scrape it.
+2. **Awwwards**: the site, or Awwwards MCP below for search, details and briefs. Content is for inspiration under its terms.
+3. **Refero** (https://refero.design/): styles, then screens, then flows, through its MCP. Connect with `claude mcp add --transport http refero https://api.refero.design/mcp --header "Authorization: Bearer $REFERO_MCP_TOKEN"`, with the token in the agent's own environment or secret store. Never write the token into this repository, a brief or a log.
+4. **Type**: the Awwwards best-fonts collection (https://www.awwwards.com/awwwards/collections/best-fonts/), checked against the primary reference. Not reachable from the agent sandbox on 2026-12-08 either. Record each face's licence and source; a face that cannot be licensed for the client is dropped.
+
+## Studying apps, flows and 3D
+
+The owner allows studying how a reference app works and reusing its journey, flow and structure. The look, words, code, images, logos and 3D assets stay the reference owner's.
+
+- **rea** (https://github.com/morluto/rea, commit `29b93d8`, MIT): reverse-engineers how software works and records evidence. Its own disclaimer limits it to software you own or are authorized to examine, and it will not reproduce protected code or assets. Use it only on public pages or the owner's own products.
+- **replica-skill** (https://github.com/Jakeschincariol/replica-skill, commit `77c9436`, MIT): rebuilds "what an app does, never what it owns", clean-room, public pages only, with a rebrand sweep before launch. Use its recon and architect steps for flows; this workflow's stages 03 to 07 replace its design, brand and launch steps.
+- 3D: a reference's model, texture or scene is never copied. Awwwards MCP's 3D capture downloads assets only with a declared rights basis (owned, licensed or permission).
+
+Neither tool is installed by this file; installing either needs the owner's yes.
 
 ## The sources
 

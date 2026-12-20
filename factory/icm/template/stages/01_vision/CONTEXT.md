@@ -36,6 +36,10 @@ One job: define the human change before feature ideas take over.
 
 The human approves the user, problem, measurable outcome, ownership promise, product boundaries, and intended experience qualities before Blueprint.
 
+## Check
+
+Checked by the owner, against the Human gate above. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 A reader can explain who this helps, what becomes easier or more possible, why it matters, what the experience should feel like, what the owner keeps control of, and what the first useful version does not include.

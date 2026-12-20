@@ -41,6 +41,10 @@ One job: release the approved work reversibly, with ownership and live proof.
 
 The authorized human separately approves production release and any legal, financial, safety, medical, destructive, public-commitment, or rights-sensitive action. Approval permits the action; it does not itself prove production health.
 
+## Check
+
+Checked by the authorized human, against the Human gate above. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 Before release, say `NOT VERIFIED`. For web software, include the MISSION v2 decision, declared content policy, proof-matrix status, and every `UNVERIFIED` item with its handling. After release, state where the product is live, which live checks passed, which public assets are rights-cleared, who owns every important account and key, how health is watched, and exactly how to undo the release.

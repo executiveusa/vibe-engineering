@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -99,7 +99,7 @@ test('merge gate CLI reads the committed receipt and refuses code changed after 
     assert.equal(run(process.execPath, [script]).status, 1, 'no receipt is HOLD');
 
     const receipt = path.join(dir, 'docs', 'evidence', 'production-readiness-judge.json');
-    spawnSync('mkdir', ['-p', path.dirname(receipt)]);
+    mkdirSync(path.dirname(receipt), { recursive: true });
     writeFileSync(receipt, JSON.stringify(shipReceipt()));
     gitc('add', '.');
     gitc('commit', '-qm', 'judge');
@@ -235,8 +235,8 @@ test('the dry agent stages behave deterministically in a scratch repo', () => {
     assert.equal(run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'init']).status, 0);
     const dryRun = path.join(repoRoot, 'factory', 'dry-agent-run.mjs');
     // The sandbox copy layout puts dry-receipt.mjs next to dry-agent-run.mjs.
-    spawnSync('cp', [dryRun, path.join(dir, 'dry-agent-run.mjs')]);
-    spawnSync('cp', [path.join(repoRoot, 'factory', 'dry-receipt.mjs'), path.join(dir, 'dry-receipt.mjs')]);
+    copyFileSync(dryRun, path.join(dir, 'dry-agent-run.mjs'));
+    copyFileSync(path.join(repoRoot, 'factory', 'dry-receipt.mjs'), path.join(dir, 'dry-receipt.mjs'));
     for (const stage of ['auditor', 'prd']) {
       const r = run(['node', 'dry-agent-run.mjs'], { VIBE_DRY_STAGE: stage });
       assert.equal(r.status, 0, r.stderr);
@@ -386,8 +386,8 @@ test('the dry commit contract: staged normally, empty-with-evidence when the tar
     const run = (cmd) => spawnSync(cmd[0], cmd.slice(1), { cwd: dir, env: process.env, encoding: 'utf8' });
     assert.equal(run(['git', 'init', '-q']).status, 0);
     assert.equal(run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'init']).status, 0);
-    spawnSync('cp', [path.join(repoRoot, 'factory', 'dry-agent-run.mjs'), path.join(dir, 'dry-agent-run.mjs')]);
-    spawnSync('cp', [path.join(repoRoot, 'factory', 'dry-receipt.mjs'), path.join(dir, 'dry-receipt.mjs')]);
+    copyFileSync(path.join(repoRoot, 'factory', 'dry-agent-run.mjs'), path.join(dir, 'dry-agent-run.mjs'));
+    copyFileSync(path.join(repoRoot, 'factory', 'dry-receipt.mjs'), path.join(dir, 'dry-receipt.mjs'));
   };
   // Case 1: normal repo - real staged commit
   let dir = mk();
