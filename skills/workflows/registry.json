@@ -1180,7 +1180,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 34,
+    "inRepositorySkills": 37,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
