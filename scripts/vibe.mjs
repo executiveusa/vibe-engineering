@@ -6,6 +6,7 @@ import { VibeTruthClient } from '../packages/truth-sdk/index.mjs';
 import { getIcmBackendMap, getSkill, listSkills, runIcmWalk, runSkill } from '../icm/backend/index.mjs';
 import { getJourneyStatus, verifyJourneyStage, verifyJourneyStageAutomatically } from '../src/journey/engine.mjs';
 import { ZERO_TO_PRODUCT_WORKFLOW } from '../src/workflows/zero-to-product.mjs';
+import { getSkillSource, listSkillSources, routeWorkflow } from '../src/workflows/skill-router.mjs';
 import { installVibe } from './install-vibe.mjs';
 
 const [command, ...args] = process.argv.slice(2);
@@ -79,6 +80,22 @@ if (command === 'install' || command === 'init') {
   const repository = args[0] ?? null;
   const consequenceLevel = args[1] ?? 'medium';
   print(await client.resolveContext({ project: { repository, mode: 'brownfield' }, task: { type: 'software-change', consequenceLevel } }));
+} else if (command === 'route') {
+  const [request, stage] = args;
+  if (!request?.trim()) throw new Error('Usage: vibe route "task" [ICM stage]');
+  const route = routeWorkflow({ request, icmStage: stage });
+  if (route.selection === 'unmatched') {
+    print({ selection: route.selection, workflow: null, next: 'Use a specific task, ICM stage, or skill ID.' });
+  } else {
+    print(route);
+  }
+} else if (command === 'skill-sources') {
+  print({ sources: listSkillSources(args[0]) });
+} else if (command === 'skill-source') {
+  if (!args[0]) throw new Error('Usage: vibe skill-source <id>');
+  const found = getSkillSource(args[0]);
+  if (!found) throw new Error('Unknown skill source: ' + args[0]);
+  print(found);
 } else if (command === 'skills') {
   print({ skills: listSkills() });
 } else if (command === 'skill') {
@@ -100,7 +117,7 @@ if (command === 'install' || command === 'init') {
     start: ['vibe install .', 'vibe journey', 'vibe loop "build the product end to end"', 'vibe status', 'vibe verify-stage', 'vibe run review "review the candidate"'],
   });
 } else {
-  console.error('Usage: vibe <install|init|journey|zero-to-product|loop|long-run|loop-engineering|status|verify-stage|explain|map|walk|skills|skill|run|method|manifest|truth|workflow|context> [arguments]');
+  console.error('Usage: vibe <install|init|journey|zero-to-product|loop|long-run|loop-engineering|status|verify-stage|explain|map|walk|route|skill-sources|skill-source|skills|skill|run|method|manifest|truth|workflow|context> [arguments]');
   console.error('  vibe install .                     Install Vibe into the current project');
   console.error('  vibe journey                       Guided zero-to-product workflow');
   console.error('  vibe loop "goal"                    Long-running Loop Engineering mode');
@@ -111,6 +128,9 @@ if (command === 'install' || command === 'init') {
   console.error('  vibe install ./app --force         Refresh Vibe-managed files intentionally');
   console.error('  vibe map                           Print the ICM backend map');
   console.error('  vibe walk                          Run the deterministic ICM walk test');
+  console.error('  vibe route "task" [ICM stage]      Find one workflow by task');
+  console.error('  vibe skill-source <id>             Find the reading path for one repository or external skill');
+  console.error('  vibe skill-sources [workflow-id]   List source metadata');
   console.error('  vibe skills                        List callable Vibe skills');
   console.error('  vibe skill grill                   Read one skill');
   console.error('  vibe run review "review PR 12"     Use the dominant OpenCodeReview-backed review skill');
