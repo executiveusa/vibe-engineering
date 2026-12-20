@@ -16,6 +16,8 @@ Record cost before generating. Keep outputs out of the skills folder.
 
 For a requested podcast cut list from an already cleared local recording, use the [podcast planning guide](../../video/riverside/SKILL.md). It never retrieves a recording from a service.
 
+For an animated scene that needs shot timing or an editor handoff before production, use [Animation studio planning](../../video/animation-studio/PLANNING.md). This is a planning step, not permission to render or publish.
+
 ## Final review gate
 
 Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).
