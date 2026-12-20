@@ -63,6 +63,8 @@ Before material work, load the [mandatory activation spine](references/activatio
 4. Read only the current ICM stage contract and references that stage names.
 5. If Vibe MCP is available, use `vibe_method` for the canonical method or `vibe_context` for task-scoped context instead of loading every artifact.
 
+For a read-only search readiness check on a repo or website, use [Vibe SEO](../vibe-seo/SKILL.md).
+
 ## Rigor by consequence
 
 Gates cost time and money, so match them to the consequence level from `docs/governance/CONSEQUENCE_DOCTRINE.md` (when in doubt, HIGH):

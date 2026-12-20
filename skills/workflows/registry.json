@@ -814,6 +814,20 @@
   },
   "localSkills": [
     {
+      "id": "vibe-seo",
+      "title": "Vibe SEO",
+      "aliases": [
+        "seo",
+        "seo-audit"
+      ],
+      "workflow": "w7-research-and-skill-making",
+      "when": "Optionally inspect a captured HTML file for search readiness. Does not crawl, install tools, access accounts, or publish.",
+      "path": "skills/vibe-seo/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand"
+    },
+    {
       "id": "vibe-forge",
       "title": "Vibe Forge",
       "workflow": "w1-intake-to-spec",
@@ -1344,7 +1358,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 61,
+    "inRepositorySkills": 62,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
