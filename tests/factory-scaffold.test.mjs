@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { access, mkdir, mkdtemp, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, mkdtemp, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createWorkspace } from '../scripts/factory-new.mjs';
 
 const testDir = path.dirname(fileURLToPath(import.meta.url));
@@ -36,6 +36,37 @@ test('one-click factory creates and validates an ICM workspace safely', async ()
     assert.match(created.stdout, /Next stage: stages\/00_intake\/CONTEXT.md/);
 
     await access(path.join(target, 'stages', '04_verify', 'output', '.gitkeep'));
+    const activationFiles = [
+      'vibe-engineering/SKILL.md',
+      'vibe-engineering/references/activation-spine.md',
+      'vibe-engineering/scripts/preflight.mjs',
+      'INDEX.md', 'workflows/INDEX.md', 'workflows/registry.json',
+      'workflows/humanlayer/show-me/SKILL.md',
+      'workflows/humanlayer/PROVENANCE.md', 'workflows/humanlayer/LICENSE',
+    ];
+    for (const relative of activationFiles) {
+      assert.deepEqual(await readFile(path.join(target, '.vibe', 'skills', relative)),
+        await readFile(path.join(repoRoot, 'skills', relative)), relative);
+    }
+    const manifest = JSON.parse(await readFile(path.join(target, '.vibe/manifest.json'), 'utf8'));
+    assert.equal(manifest.houseSkill, '.vibe/skills/vibe-engineering/SKILL.md');
+    assert.equal(manifest.mode, 'greenfield');
+    assert.ok(manifest.sourceCommit === null || /^[0-9a-f]{40}$/.test(manifest.sourceCommit));
+    const { assess } = await import(pathToFileURL(path.join(target, '.vibe/skills/vibe-engineering/scripts/preflight.mjs')).href);
+    const result = assess(target, { run: () => ({ status: 127, stdout: '' }) });
+    assert.equal(result.checks.activation, true);
+    assert.equal(result.checks.showMe, true);
+    assert.equal(result.checks.catalog, true);
+    assert.equal(result.status, 'HOLD', 'Absent runtime or ledger must not pass');
+    await assert.rejects(access(path.join(target, '.beads')), { code: 'ENOENT' });
+    const activationPath = path.join(target, '.vibe/skills/vibe-engineering/references/activation-spine.md');
+    const activationSource = await readFile(activationPath);
+    await unlink(activationPath);
+    const brokenActivation = run(doctorScript, [target]);
+    assert.notEqual(brokenActivation.status, 0);
+    assert.match(brokenActivation.stderr, /Missing required file: .*activation-spine\.md/);
+    await writeFile(activationPath, activationSource);
+
     const projectYaml = await readFile(path.join(target, 'PROJECT.yaml'), 'utf8');
     assert.match(projectYaml, /name: "Neighborhood \\"Health\\" \$& Guide"/);
     const generatedReadme = await readFile(path.join(target, 'README.md'), 'utf8');
@@ -242,4 +273,77 @@ test('concurrent writes to an initially empty target are preserved', async () =>
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }
+});
+
+test('sales funnel preset routes a normal ICM workspace to the canonical blueprint', async () => {
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'vibe-sales-funnel-'));
+  const target = path.join(tempRoot, 'sales-funnel');
+  try {
+    const generated = run(createScript, [
+      '--name', 'Speed to Lead',
+      '--mode', 'brownfield',
+      '--preset', 'sales-funnel',
+      '--target', target,
+    ]);
+    assert.equal(generated.status, 0, generated.stderr);
+    assert.match(generated.stdout, /Sales funnel blueprint: references\/SALES_FUNNEL\.md/);
+    const context = await readFile(path.join(target, 'CONTEXT.md'), 'utf8');
+    assert.match(context, /\]\(references\/SALES_FUNNEL\.md\)/);
+    const copied = await readFile(path.join(target, 'references', 'SALES_FUNNEL.md'), 'utf8');
+    const source = await readFile(path.join(repoRoot, 'skills/workflows/w5-web-design/_shared/sales-funnel-blueprint.md'), 'utf8');
+    assert.equal(copied, source);
+    const state = JSON.parse(await readFile(path.join(target, '.factory', 'state.json'), 'utf8'));
+    assert.equal(state.currentStage, '00_intake');
+    assert.deepEqual(state.completedStages, []);
+    assert.equal(state.project.preset, 'sales-funnel');
+    const doctor = run(doctorScript, [target]);
+    assert.equal(doctor.status, 0, doctor.stderr);
+
+    const rejectedTarget = path.join(tempRoot, 'rejected');
+    const rejected = run(createScript, [
+      '--name', 'Invalid preset',
+      '--preset', 'unknown',
+      '--target', rejectedTarget,
+    ]);
+    assert.notEqual(rejected.status, 0);
+    assert.match(rejected.stderr, /--preset must be sales-funnel/);
+    await assert.rejects(access(rejectedTarget), { code: 'ENOENT' });
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('source provenance is captured before generating an unignored in-tree workspace', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'vibe-source-pin-'));
+  const source = path.join(root, 'source');
+  try {
+    await mkdir(source);
+    for (const rel of ['factory/icm/template', 'factory/vendor/security-audit-skill', 'skills',
+      'scripts/factory-doctor.mjs', 'scripts/factory-control.mjs', 'scripts/security-audit-gate.mjs', 'package.json']) {
+      await mkdir(path.dirname(path.join(source, rel)), { recursive: true });
+      await cp(path.join(repoRoot, rel), path.join(source, rel), { recursive: true });
+    }
+    const git = (...args) => {
+      const r = spawnSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', ...args], { cwd: source, encoding: 'utf8' });
+      assert.equal(r.status, 0, r.stderr);
+      return r.stdout.trim();
+    };
+    git('init', '-q');
+    git('add', '.');
+    git('commit', '-qm', 'fixture');
+    const head = git('rev-parse', 'HEAD');
+    assert.equal(git('status', '--porcelain'), '');
+    const opts = { name: 'Pin test', mode: 'greenfield', domain: 'test', audience: 'test' };
+    const first = path.join(source, 'generated');
+    await createWorkspace({ ...opts, target: first }, source);
+    const pin = JSON.parse(await readFile(path.join(first, '.vibe/manifest.json'), 'utf8'));
+    assert.equal(pin.sourceCommit, head);
+    assert.equal(pin.pinStatus, 'SOURCE_OBSERVED_APPROVAL_REQUIRED');
+    assert.notEqual(git('status', '--porcelain'), '');
+    const second = path.join(root, 'dirty-source-output');
+    await createWorkspace({ ...opts, target: second }, source);
+    const dirty = JSON.parse(await readFile(path.join(second, '.vibe/manifest.json'), 'utf8'));
+    assert.equal(dirty.sourceCommit, null);
+    assert.equal(dirty.pinStatus, 'UNVERIFIED_SOURCE');
+  } finally { await rm(root, { recursive: true, force: true }); }
 });

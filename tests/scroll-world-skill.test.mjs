@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../', import.meta.url));
 const skill = 'skills/scroll-world';
-const read = (path) => readFileSync(join(root, path), 'utf8');
+const read = (path) => readFileSync(join(root, path), 'utf8').replace(/\r\n/g, '\n');
 const stages = readdirSync(join(root, skill, 'stages')).sort();
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -49,7 +50,7 @@ test('model ids live in one home', () => {
   const ids = /gemini-nano-banana-3|gemini-3-pro-image|gemini-nano-banana-2\.1|gemini-3\.1-flash-lite-image/;
   const allowed = new Set([`${skill}/_shared/gemini.md`, `${skill}/scripts/nano-banana.mjs`, `${skill}/PROVENANCE.md`]);
   for (const file of walk(join(root, skill))) {
-    const rel = file.slice(root.length);
+    const rel = relative(root, file).split('\\').join('/');
     if (rel.includes('/vendor/') || allowed.has(rel)) continue;
     assert.doesNotMatch(readFileSync(file, 'utf8'), ids, `${rel} names a model id; point to _shared/gemini.md`);
   }
