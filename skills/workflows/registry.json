@@ -1369,12 +1369,32 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 65,
+    "inRepositorySkills": 67,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
   },
   "standaloneSkills": [
+      {
+        "id": "riverside-podcast-planning",
+        "title": "Riverside podcast planning",
+        "when": "Only for a requested podcast clip plan from already authorized local media.",
+        "path": "skills/video/riverside/SKILL.md",
+        "kind": "in-repository",
+        "status": "project-only",
+        "activation": "direct-only",
+        "provenance": "skills/video/riverside/PROVENANCE.md"
+      },
+      {
+        "id": "founder-ghostwriter",
+        "title": "Founder ghostwriting drafts",
+        "when": "Only for explicitly requested private founder drafts with cleared samples.",
+        "path": "skills/founder-ghostwriter/SKILL.md",
+        "kind": "in-repository",
+        "status": "project-only",
+        "activation": "direct-only",
+        "provenance": "skills/founder-ghostwriter/PROVENANCE.md"
+      },
     {
       "id": "faceless-channel",
       "title": "Faceless video preparation",

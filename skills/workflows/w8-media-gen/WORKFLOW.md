@@ -14,6 +14,8 @@ Load order: this file only. Open a step's source only when you reach that step.
 
 Record cost before generating. Keep outputs out of the skills folder.
 
+For a requested podcast cut list from an already cleared local recording, use the [podcast planning guide](../../video/riverside/SKILL.md). It never retrieves a recording from a service.
+
 ## Final review gate
 
 Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).
