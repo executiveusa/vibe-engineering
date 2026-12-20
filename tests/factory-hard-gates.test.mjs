@@ -298,6 +298,16 @@ test('MISSION v2 is the final exact-candidate web release gate', async () => {
     receipt.unverifiedItems[0].handling = 'PRESERVED_CURRENT_WORKING_DESTINATION';
     await writeFile(path.join(evidence, 'mission-v2-release.json'), JSON.stringify(receipt));
     result = await shipGate(target, { candidate });
+    assert.equal(result.status, 'HOLD');
+    assert.match(result.failures.join('\n'), /HTTPS release gate/);
+    const origin = 'https://site.example';
+    await writeFile(path.join(target, 'docs', 'release-https-origins.json'), JSON.stringify([origin]));
+    await writeFile(path.join(evidence, 'https-release.json'), JSON.stringify({
+      status: 'PASS', candidate, checkedAt: new Date().toISOString(),
+      checks: [{ origin, finalOrigin: origin, ok: true, httpStatus: 308, expiresAt: new Date(Date.now() + 86400000).toISOString() }],
+    }));
+    await writeFile(path.join(evidence, 'mission-v2-release.json'), JSON.stringify(receipt));
+    result = await shipGate(target, { candidate });
     assert.equal(result.status, 'SHIP');
     receipt.workLog.contentPolicy = '';
     await writeFile(path.join(evidence, 'mission-v2-release.json'), JSON.stringify(receipt));
