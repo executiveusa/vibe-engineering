@@ -1,9 +1,68 @@
 {
-  "candidate_sha": "2cc99f26f5a242bf2c8e29e9ecd85f3b43acafc7",
-  "builder_model": "gemma-4-31b-it",
-  "builder_response_id": "5xwca7XUEOfYm9cPrtHbqAQ",
+  "candidate": "720707f0dd75949a1097d07ae81f41655281219c",
+  "receipt": [
+    {
+      "case": "portrait",
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "nb_frames": "60",
+      "sampled_subject_bounds": [
+        [
+          272,
+          234,
+          720,
+          1129
+        ],
+        [
+          324,
+          330,
+          775,
+          1225
+        ],
+        [
+          382,
+          432,
+          831,
+          1327
+        ]
+      ]
+    },
+    {
+      "case": "landscape",
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "nb_frames": "60"
+    },
+    {
+      "case": "missing",
+      "rejected": true,
+      "reason": "error: 9:16 diagonal requires BOX"
+    },
+    {
+      "case": "impossible",
+      "rejected": true,
+      "reason": "error: BOX has zero edge clearance"
+    }
+  ],
+  "review_notes": {
+    "findings": [
+      "Implementation strictly adheres to the requested geometry constraints: 9:16 diagonal mode explicitly fails if BOX is missing, and BOX coordinates are validated for strict increase and image boundary adherence.",
+      "Codec requirements are met: FFmpeg is configured for libx264, profile High, and pix_fmt yuv420p.",
+      "Audio/Fade logic is correctly bifurcated: Portrait (default make-reel.sh) includes AAC audio and fades; Landscape (via ken-burns.sh wrapper) is video-only.",
+      "Venv selection is implemented via STUDIO_VENV_DIR with a fallback to a standard path.",
+      "Security: Python subprocess calls use list-based arguments (no shell=True), and input parameters (BOX, SECONDS) are strictly validated via regex and type-casting to prevent injection.",
+      "System Impact: Changes are isolated to the local studio workflow directory; no production application code or deployment configurations were modified."
+    ],
+    "evidence_verification": "QA receipt confirms 'fail closed' behavior for missing and impossible geometry. Build and test logs (153/153 npm tests) indicate no regressions in the broader skill set."
+  },
   "decision": "SHIP",
-  "score": 90,
+  "score": 98,
   "consequence_level": "LOW",
   "p0_remaining": 0,
   "p1_remaining": 0,
@@ -21,27 +80,34 @@
     "prompt_injection": "PASS",
     "system_impact": "PASS"
   },
-  "system_impact_summary": "Docs-only change to 2 Markdown files routing local FFmpeg finishing into existing Studio; no production workflow, config, or code changed and no Git push yet. Correctly states stream-copy is not precise-cut, LUFS and true peak are separate, approved audio/master preservation, patched/bounded handling for untrusted media, separate transcription, fail-closed delivery, never overwrite originals, and human ffprobe/loudness/black-freeze/contact-sheet/sync/caption checks with explicit note that machine tests do not prove semantic QA. Safely overlaps existing workflows without replacing highlight selection or subject-safe motion editing. Rollback is revert of the 2 docs changes.",
-  "second_order_risks": [
-    "Platform targets and safe-zones can drift; doc requires current official guidance and UI inspection.",
-    "Stream-copy misuse could cause imprecise cuts if the caution is ignored.",
-    "Normalization could alter approved audio if applied without explicit need; doc requires preservation by default."
-  ],
+  "system_impact_summary": "Isolated addition of local studio utility scripts. No impact on production runtime or external APIs.",
+  "second_order_risks": [],
   "required_actions": [],
-  "evidence_notes": "Reviewer did not run commands or rerun tests. Relied on provided diff and provided fixture description: installed FFmpeg/ffprobe only, synthetic 2s motion/audio, stream-copied H264/AAC 360x640 at 30fps, input hash preserved, loudness and true peak measured separately, contact sheet inspected. No upstream execution claimed; provenance stated as MIT inspiration with no code/prose copied.",
-  "prompt_injection_note": "Diff treated as data; no hidden agent/tool instructions found in untrusted content.",
-  "promise": "COMPLETE",
   "provenance": {
-    "builder_family": "google/gemma",
-    "judge_family": "meta",
-    "builder_model_returned": "gemma-4-31b-it",
-    "builder_response_id": "5xwca7XUEOfYm9cPrtHbqAQ",
-    "builder_output_sha256": "9519f62132b10805b66898a61035f18af5f7ef6084b542e473eb1b1639c65176",
-    "builder_provider_response_sha256": "21bdbbb05ca68aac030b792121a5a33c8320493717079fa615363608d4c1c6b6",
-    "judge_model_returned": "meta/muse-ember-1.1:free",
-    "judge_provider": "Google",
-    "judge_provider_response_sha256": "2aa5396a1a1068177ad97ab365a01277f14cbe39e018bb04d4fbb68d32e26967",
-    "judge_generation_id": "gen-1797004645-iyy7DB32kqGuJJ3unFRJ",
-    "judge_cost_usd": 0
+    "reviewed_commit": "720707f0dd75949a1097d07ae81f41655281219c",
+    "base_commit": "ea50f6b889fb67a8068a1289ad5af6de1a9b30b4",
+    "judge_provider": "Google AI Studio Gemini API",
+    "effective_judge_model": "gemma-4-31b-it",
+    "judge_family": "google/gemma",
+    "judge_response_id": "9xIca_DWCITx0PEPyOGzwAQ",
+    "provider_response_sha256": "adadc98e8b17721f49533eab07cebb1b4efa75d80934d00ecffb56b32e1386c4",
+    "usage": {
+      "promptTokenCount": 6743,
+      "candidatesTokenCount": 876,
+      "totalTokenCount": 8996,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 6743
+        }
+      ],
+      "thoughtsTokenCount": 1377,
+      "serviceTier": "standard"
+    },
+    "cost_usd": 0,
+    "pricing_source": "https://aistudio.google.com/docs/pricing",
+    "effective_builder_model": "meta/muse-ember-1.1-20261208:free",
+    "builder_family": "meta",
+    "builder_generation_id": "gen-1797001674-bubh2Ibzwxw6QHjiNxCs"
   }
 }
