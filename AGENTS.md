@@ -31,6 +31,8 @@ This file only routes. It holds no rules of its own.
 
 ## Before material work
 
+Load `skills/vibe-engineering/references/activation-spine.md` at the current approved House revision before governed writes. This is the single entry contract for ICM Architect, Beads, Show Me, and skill discovery.
+
 Read `docs/governance/HOUSE-LAW.md` once per task. It governs; this file does not restate it.
 
 Load only what the current stage names. Do not load every method document into every task.

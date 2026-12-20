@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import { get as httpGet } from 'node:http';
-import { get as httpsGet } from 'node:https';
+import { Agent as HttpsAgent, get as httpsGet } from 'node:https';
 import { isIP } from 'node:net';
 import { pathToFileURL } from 'node:url';
 
 const REDIRECT = new Set([301, 302, 303, 307, 308]);
+// A resumed session may not expose a peer certificate to the expiry probe.
+const expiryAgent = new HttpsAgent({ keepAlive: false, maxCachedSessions: 0 });
 
 export function productionOrigin(value) {
   const url = new URL(value);
@@ -21,7 +23,7 @@ export function readHeaders(url) {
     const secure = url.protocol === 'https:';
     const get = secure ? httpsGet : httpGet;
     // Explicitly reject untrusted/mismatched certificates even if the shell has an unsafe TLS default.
-    const request = get(url, secure ? { rejectUnauthorized: true, minVersion: 'TLSv1.2' } : {}, (response) => {
+    const request = get(url, secure ? { agent: expiryAgent, rejectUnauthorized: true, minVersion: 'TLSv1.2' } : {}, (response) => {
       const certificate = secure ? response.socket.getPeerCertificate() : undefined;
       response.destroy();
       resolve({ status: response.statusCode, location: response.headers.location, certificateExpiresAt: certificate?.valid_to });

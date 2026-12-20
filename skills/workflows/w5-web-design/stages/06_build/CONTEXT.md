@@ -14,6 +14,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Working (this run): `{run}/05_brand-kit/kit/brand-kit.manifest.json` (open the kit files it names only when placing them)
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md` (sections "Authority", "Hard bans" and "Rulings where the sources disagree", plus the "Real render" row of the ship checklist; the rest is stage 07's)
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
+- Reference (every run): `skills/workflows/w5-web-design/_shared/experience-contract.md` (Stage 06 implementation only)
 - Reference (every run): `skills/cook/PROVENANCE.md`
 - Reference (every run): `skills/cook/SKILL.md`
 - Reference (every run): `skills/human-voice/SKILL.md`
@@ -30,6 +31,8 @@ Do NOT load: other runs, the gauntlet skills, the files in `skills/cook/referenc
 4. Run the cook loop under the guardrails in PROVENANCE.md: shots are the locked references at the review sizes in quality-bar.md, the time cap and budget are written in `{run}/06_build/cook/BRIEF.md` first, and critics are fresh agents that see only the side-by-side images and the rubric.
 5. Stop at cook's stop check or the time cap, whichever comes first. Cook's stop check includes the owner approving the stills: ask them, and record their words.
 6. Where cook's own slop ban list and quality-bar.md differ, quality-bar.md wins; it is the one home for bans in this workflow.
+
+7. Implement the approved Experience section and record the actual motion implementation paths and evidence in `pages.md` for stage 07.
 
 ## Outputs
 
