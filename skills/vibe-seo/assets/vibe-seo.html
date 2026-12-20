@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'nonce-VibeSeoOfflineV1'; style-src 'nonce-VibeSeoOfflineV1'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Vibe SEO · Page check</title>
+    <style nonce="VibeSeoOfflineV1">
+      :root {
+        color-scheme: light dark;
+        --paper: #f8f7f2;
+        --ink: #182424;
+        --quiet: #445656;
+        --line: #809191;
+        --brand: #0b6154;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #182424;
+          --ink: #eef5ef;
+          --quiet: #b9c9c3;
+          --line: #879d93;
+          --brand: #9ee7cd;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: clamp(1.15rem, 4vw, 2.5rem);
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 47rem;
+        margin: auto;
+      }
+      .eyebrow {
+        margin: 0;
+        color: var(--brand);
+        font-weight: 750;
+        letter-spacing: 0.06em;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 3.25rem);
+        line-height: 1.08;
+        margin: 0.35rem 0 0.8rem;
+      }
+      p {
+        margin: 0.5rem 0 0.9rem;
+      }
+      label,
+      summary {
+        font-weight: 650;
+      }
+      form > label,
+      details label {
+        display: block;
+        margin-top: 0.7rem;
+      }
+      label span,
+      .quiet {
+        color: var(--quiet);
+        font-weight: 400;
+      }
+      textarea,
+      input {
+        width: 100%;
+        display: block;
+        margin: 0.25rem 0 0;
+        padding: 0.52rem;
+        background: transparent;
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 0.2rem;
+        font: inherit;
+      }
+      textarea {
+        min-height: 7rem;
+        resize: vertical;
+        font-family: ui-monospace, monospace;
+      }
+      details {
+        margin: 0.85rem 0;
+      }
+      summary {
+        cursor: pointer;
+      }
+      button {
+        background: var(--brand);
+        color: var(--paper);
+        border: 0;
+        border-radius: 0.2rem;
+        padding: 0.65rem 1rem;
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      :focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 3px;
+      }
+      #error {
+        font-weight: 650;
+      }
+      #results {
+        margin-top: 1.4rem;
+        border-top: 1px solid var(--line);
+        padding-top: 0.5rem;
+        overflow-wrap: anywhere;
+      }
+      ul {
+        padding-left: 1.4rem;
+      }
+      li + li {
+        margin-top: 0.45rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">VIBE ENGINEERING / SEO</p>
+      <h1>Check a page for SEO</h1>
+      <p>
+        Use saved HTML from a repo or website. The check runs in this tab and sends nothing
+        anywhere.
+      </p>
+      <form id="audit" autocomplete="off">
+        <label for="file">Choose an HTML file</label>
+        <input type="file" id="file" accept=".html,.htm,text/html" />
+        <label for="html">Or paste HTML <span>(used instead of the file)</span></label>
+        <textarea id="html" spellcheck="false" autocomplete="off"></textarea>
+        <details>
+          <summary>Add page URL or response headers (optional)</summary>
+          <label for="url">Page URL <span>(used only to resolve relative URLs)</span></label>
+          <input type="url" id="url" placeholder="https://example.com/page" />
+          <label for="status">Final HTTP status</label>
+          <input type="text" id="status" inputmode="numeric" placeholder="200" maxlength="3" />
+          <label for="robots">X-Robots-Tag <span>(paste exact header values)</span></label>
+          <input type="text" id="robots" spellcheck="false" autocomplete="off" maxlength="1024" />
+        </details>
+        <button type="submit" id="submit">Check page</button>
+        <p id="error" role="alert"></p>
+      </form>
+      <section id="results" aria-labelledby="results-title" hidden>
+        <h2 id="results-title" tabindex="-1">Page evidence</h2>
+        <p id="capture" class="quiet"></p>
+        <ul id="findings"></ul>
+        <p class="quiet">
+          One snapshot only. This does not verify indexing, rankings, robots.txt, sitemaps, or
+          rich-result eligibility.
+        </p>
+      </section>
+    </main>
+    <script nonce="VibeSeoOfflineV1">
+      'use strict';
+      const byId = (id) => document.getElementById(id);
+      const maxBytes = 2 * 1024 * 1024;
+      const compact = (value) => (value ?? '').replace(/\s+/g, ' ').trim();
+      const quote = (value) => {
+        const text = compact(value);
+        return JSON.stringify(text.length > 160 ? `${text.slice(0, 160)}…` : text);
+      };
+      const tokens = (value) => compact(value).toLowerCase().split(/\s+/);
+      const noindex = (value) => /(?:^|[,:\s])(?:noindex|none)(?=$|[,;\s])/i.test(value);
+      const list = (root, selector) => Array.from(root.querySelectorAll(selector));
+      const webUrl = (raw, base) => {
+        try {
+          if (!raw || !raw.trim()) return null;
+          const url = new URL(raw, base);
+          return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url : null;
+        } catch {
+          return null;
+        }
+      };
+
+      function pageFindings(html, url, status, header) {
+        // Inert document. Never mount any node from this input; CSP forbids subresource requests.
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const head = doc.head;
+        const out = [];
+        const record = (level, title, message) => out.push({ level, title, message });
+        const metas = (name, root = head) =>
+          list(root, 'meta[name]').filter(
+            (m) => compact(m.getAttribute('name')).toLowerCase() === name,
+          );
+        const links = (rel, root = head) =>
+          list(root, 'link[rel]').filter((l) => tokens(l.getAttribute('rel')).includes(rel));
+        const metadata = (label, nodes, read) => {
+          const values = nodes.map(read).map(compact);
+          if (!values.length || !values.some(Boolean))
+            record('Review', label, 'No nonempty value found in the head.');
+          else record('Observed', label, quote(values.find(Boolean)));
+          if (values.length > 1)
+            record(
+              'Review',
+              label,
+              `${values.length} values appear in the head. Check which should be kept.`,
+            );
+        };
+
+        if (!status) record('Not checked', 'HTTP status', 'No final response status was supplied.');
+        else if (status < 200 || status >= 300)
+          record(
+            'Review',
+            'HTTP status',
+            `Final response was recorded as ${status}. Check the intended indexable URL.`,
+          );
+        else
+          record(
+            'Observed',
+            'HTTP status',
+            `Supplied final response: ${status}. This does not prove indexing.`,
+          );
+        const directives = list(doc, 'meta[name]').filter((m) =>
+          /^(robots|googlebot|googlebot-news|bingbot)$/i.test(compact(m.getAttribute('name'))),
+        );
+        const exclusions = directives.filter((m) => noindex(m.getAttribute('content') ?? ''));
+        if (exclusions.length) {
+          for (const meta of exclusions.slice(0, 5))
+            record(
+              'Review',
+              'Index directive',
+              `${quote(meta.getAttribute('name'))}: ${quote(meta.getAttribute('content'))}. Check whether exclusion is intentional.`,
+            );
+          if (exclusions.length > 5)
+            record(
+              'Review',
+              'Index directives',
+              `${exclusions.length} exclusion tags found. Only the first five are shown.`,
+            );
+        } else
+          record(
+            'Observed',
+            'Index directive',
+            'No noindex or none found in the inspected meta tags.',
+          );
+        if (!header)
+          record(
+            'Not checked',
+            'X-Robots-Tag',
+            'No header value was supplied. Absence is not verified.',
+          );
+        else
+          record(
+            noindex(header) ? 'Review' : 'Observed',
+            'X-Robots-Tag',
+            `${quote(header)}. Confirm crawler scope and intent.`,
+          );
+
+        metadata('Title', list(head, 'title'), (node) => node.textContent);
+        metadata('Description', metas('description'), (node) => node.getAttribute('content'));
+        const language = compact(doc.documentElement.getAttribute('lang'));
+        record(
+          language ? 'Observed' : 'Review',
+          'Document language',
+          language
+            ? quote(language)
+            : 'No lang attribute found. Check the page language for accessibility.',
+        );
+        const headings = list(doc.body, 'h1');
+        record(
+          headings.length && compact(headings[0].textContent) ? 'Observed' : 'Review',
+          'Main heading',
+          headings.length
+            ? `${headings.length} H1 elements. First: ${quote(headings[0].textContent)}.`
+            : 'No H1 found in the captured body. Check the page hierarchy.',
+        );
+
+        const rawBase = head.querySelector('base[href]')?.getAttribute('href');
+        const base = rawBase ? webUrl(rawBase, url) : url;
+        if (rawBase && !base)
+          record(
+            'Review',
+            'Base URL',
+            'The head base URL could not be resolved to HTTP(S) from the supplied page URL.',
+          );
+        const canonical = links('canonical');
+        if (!canonical.length)
+          record(
+            'Observed',
+            'Canonical',
+            'No canonical link found in the HTML head. HTTP Link headers were not checked.',
+          );
+        if (canonical.length > 1)
+          record(
+            'Review',
+            'Canonical',
+            `${canonical.length} canonical links in the head. Check for conflicting targets.`,
+          );
+        if (canonical.length) {
+          const raw = canonical[0].getAttribute('href');
+          const target = webUrl(raw, base);
+          if (!target)
+            record(
+              'Review',
+              'Canonical target',
+              `Could not resolve ${quote(raw)} to HTTP(S). Check the href and supply the page URL for relative targets.`,
+            );
+          else
+            record(
+              url && target.origin !== url.origin ? 'Review' : 'Observed',
+              'Canonical target',
+              `${quote(target.href)}${url && target.origin !== url.origin ? ' points to a different origin. Confirm this is intended.' : '. Target not fetched.'}`,
+            );
+        }
+        const alternates = links('alternate').filter((link) => link.hasAttribute('hreflang'));
+        if (!alternates.length)
+          record(
+            'Observed',
+            'Hreflang',
+            'No alternate-language links in the head. May be expected for a single-language page.',
+          );
+        else {
+          const seen = new Map();
+          let unresolved = 0;
+          let overlaps = 0;
+          for (const link of alternates) {
+            const lang = compact(link.getAttribute('hreflang')).toLowerCase();
+            const target = webUrl(link.getAttribute('href'), base);
+            if (!lang || !target) unresolved++;
+            if (lang && target) {
+              const urls = seen.get(lang) ?? new Set();
+              urls.add(target.href);
+              seen.set(lang, urls);
+            }
+          }
+          for (const urls of seen.values()) if (urls.size > 1) overlaps++;
+          record(
+            unresolved || overlaps ? 'Review' : 'Observed',
+            'Hreflang',
+            `${alternates.length} declarations; ${unresolved} without a language or resolvable HTTP(S) URL; ${overlaps} language codes have conflicting targets. Reciprocity and language codes not verified.`,
+          );
+        }
+        const structured = list(doc, 'script[type]').filter(
+          (node) => compact(node.getAttribute('type')).toLowerCase() === 'application/ld+json',
+        );
+        let invalid = 0;
+        for (const block of structured) {
+          try {
+            JSON.parse(block.textContent);
+          } catch {
+            invalid++;
+          }
+        }
+        record(
+          invalid ? 'Review' : 'Observed',
+          'JSON-LD',
+          `${structured.length} ${structured.length === 1 ? 'block' : 'blocks'}; ${invalid} could not be parsed as JSON. Schema and rich-result eligibility not checked.`,
+        );
+        return out;
+      }
+
+      byId('audit').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const file = byId('file').files[0];
+        const pasted = byId('html').value;
+        const rawUrl = byId('url').value.trim();
+        const rawStatus = byId('status').value.trim();
+        const header = byId('robots').value.trim();
+        byId('results').hidden = true;
+        byId('error').textContent = '';
+        byId('submit').disabled = true;
+        try {
+          const url = rawUrl ? webUrl(rawUrl) : null;
+          if (rawUrl && !url)
+            throw new Error('Enter an HTTP or HTTPS page URL without credentials.');
+          if (rawStatus && !/^[1-5]\d{2}$/.test(rawStatus))
+            throw new Error('Enter a three-digit HTTP status from 100 to 599.');
+          if (pasted.length > maxBytes || (!pasted.trim() && file?.size > maxBytes))
+            throw new Error('Use a single HTML snapshot under 2 MB.');
+          let html = pasted;
+          if (!pasted.trim() && file) {
+            const bytes = await file.arrayBuffer();
+            try {
+              html = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+            } catch {
+              throw new Error('This file is not UTF-8. Paste the HTML from your browser instead.');
+            }
+          }
+          if (!html || !html.trim())
+            throw new Error('Choose an HTML file or paste a page snapshot.');
+          if (new TextEncoder().encode(html).length > maxBytes)
+            throw new Error('Use a single HTML snapshot under 2 MB.');
+          if (!/<[a-z!][^<>]*>/i.test(html))
+            throw new Error('The snapshot does not look like HTML.');
+          const findings = pageFindings(html, url, Number(rawStatus), header);
+          const ordered = [
+            ...findings.filter((item) => item.level === 'Review'),
+            ...findings.filter((item) => item.level !== 'Review'),
+          ];
+          const items = ordered.map(({ level, title, message }) => {
+            const item = document.createElement('li');
+            const label = document.createElement('strong');
+            label.textContent = `${level} · ${title}: `;
+            item.append(label, document.createTextNode(message));
+            return item;
+          });
+          byId('capture').textContent =
+            `Source: ${pasted.trim() ? 'pasted HTML' : file.name}. ${url ? `Page URL: ${quote(url.href)}.` : 'No page URL supplied.'}`;
+          byId('findings').replaceChildren(...items);
+          byId('results').hidden = false;
+          byId('results-title').focus();
+        } catch (error) {
+          byId('error').textContent = error.message;
+        } finally {
+          byId('submit').disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

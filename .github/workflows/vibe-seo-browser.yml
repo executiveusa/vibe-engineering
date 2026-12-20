@@ -1,0 +1,51 @@
+name: Vibe SEO browser smoke
+
+on:
+  pull_request:
+    paths:
+      - 'skills/vibe-seo/**'
+      - 'tests/vibe-seo-browser-smoke.mjs'
+      - '.github/workflows/vibe-seo-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-page:
+    name: Offline page (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            engines: chromium
+          - runner: macos-15-intel
+            engines: chromium,webkit
+          - runner: macos-15
+            engines: chromium,webkit
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Install test-only browsers outside the checkout
+        env:
+          VIBE_SEO_ENGINES: ${{ matrix.engines }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vibe-seo-tests" --ignore-scripts --no-audit --no-fund playwright@1.66.0
+          IFS=, read -r -a engines <<< "$VIBE_SEO_ENGINES"
+          node "$RUNNER_TEMP/vibe-seo-tests/node_modules/playwright/cli.js" install "${engines[@]}"
+      - name: Run the actual HTML file offline
+        env:
+          VIBE_SEO_ENGINES: ${{ matrix.engines }}
+        run: |
+          export VIBE_SEO_PLAYWRIGHT="$RUNNER_TEMP/vibe-seo-tests/node_modules/playwright/index.mjs"
+          node tests/vibe-seo-browser-smoke.mjs

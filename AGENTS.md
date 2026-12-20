@@ -10,13 +10,12 @@ This file only routes. It holds no rules of its own.
 
 ## Entry order
 
-`AGENTS.md → SOUL.md → ICMR.yaml → CONTEXT.md`, then only the file the current task needs.
+`AGENTS.md → ICMR.yaml → CONTEXT.md`, then only the file the current task needs.
 
 ## Where does everything live?
 
 | Need | Go to |
 |---|---|
-| Proactive collaborator ethos & Jarvis Voice Mode trigger | `SOUL.md` |
 | The full repository law (gates, review, release, rights, prohibited changes) | `docs/governance/HOUSE-LAW.md` |
 | Step 0 runtime contract | `ICMR.yaml` |
 | Task routing table and current context | `CONTEXT.md` |
@@ -31,6 +30,8 @@ This file only routes. It holds no rules of its own.
 | Project and commercial status | `PROJECT.yaml` |
 
 ## Before material work
+
+Load `skills/vibe-engineering/references/activation-spine.md` at the current approved House revision before governed writes. This is the single entry contract for ICM Architect, Beads, Show Me, and skill discovery.
 
 Read `docs/governance/HOUSE-LAW.md` once per task. It governs; this file does not restate it.
 

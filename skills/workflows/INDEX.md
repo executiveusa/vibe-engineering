@@ -6,6 +6,7 @@ Pick one row by its trigger, open that WORKFLOW.md, follow it. Do not load other
 
 | Workflow                                                              | Load when                                                                                         |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Vibe Forge factory](../forge-factory/WORKFLOW.md) | An idea, product, or service needs evidence-based idea-to-market routing or commercial validation. |
 | [Intake to spec](w1-intake-to-spec/WORKFLOW.md)                       | a request is fuzzy, new, or big; before any build                                                 |
 | [Build](w2-build/WORKFLOW.md)                                         | a spec exists and work should start                                                               |
 | [Proof and review](w3-proof-and-review/WORKFLOW.md)                   | anything is about to be called done, merged, or shipped                                           |
@@ -16,8 +17,14 @@ Pick one row by its trigger, open that WORKFLOW.md, follow it. Do not load other
 | [Media generation](w8-media-gen/WORKFLOW.md)                          | images, video, or audio must be produced                                                          |
 | [Decks and docs](w9-decks-docs/WORKFLOW.md)                           | slides, PDFs, documents, or diagrams are needed                                                   |
 
+Every workflow ends with the shared [OpenCodeReview closeout](REVIEW-CLOSEOUT.md).
+
+Know the task? Run `npm run vibe -- route "task" [ICM stage]`. Know the skill name? Run `npm run vibe -- skill-source <id>` and open only its returned path when the active step calls for it. For a workflow's skill names, use `npm run vibe -- skill-sources <workflow-id>` or the registry. These commands return metadata and do not read skill bodies.
+
 Also: [AGENTS.md](AGENTS.md) (how to load), [CONSUMERS.md](CONSUMERS.md) (how to mount), [sources/SOURCES.md](sources/SOURCES.md) (pins).
 
 Video skills live together in one area: [skills/video](../video/) (owner order, Dec 10, 2026).
 
-HumanLayer agent-loop skills (MIT, adopted Dec 10, 2026) live in [humanlayer/](humanlayer/) - standalone, not part of the w-router; read its PROVENANCE.md first.
+For a requested music lookup, use [Sample Lookup](../music/sample-lookup/SKILL.md). It uses MusicBrainz and Discogs; WhoSampled stays off without written permission.
+
+HumanLayer agent-loop skills (MIT, adopted Dec 10, 2026) live in [humanlayer/](humanlayer/) - standalone and excluded from workflow routing. Exact skill lookup can find their paths; read their PROVENANCE.md before opening one.

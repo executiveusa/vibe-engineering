@@ -36,15 +36,14 @@ Collect from the restaurant owner or supplied photos/screenshots:
 - Run the **Proofreading & Price Reconciliation Audit** and flag all conflicts explicitly for owner sign-off.
 
 ### 2. Generate Draft Proof (`BUILD`)
-When the CartaPress MCP is connected, execute in order:
-`cartapress_catalog` → `cartapress_create_brief` → `cartapress_validate` → `cartapress_preview` (captures SHA-256 fingerprint) → `cartapress_update_menu` (if revised) → `cartapress_approve` → `cartapress_export`.
+When an authorized CartaPress MCP is connected, create and validate a private draft, then call `cartapress_preview` and save its exact fingerprint. An edit requires validation and a new preview. Stop for the client's explicit approval of every price and the exact visual proof, and for the separate operator-signed approval record required by the engine. Call `cartapress_approve` only with that actual evidence, then `cartapress_export` only for the approved revision. Do not manufacture approval, call a printer, book a print order, or install a connector as part of a draft.
 
 When running offline against a local clone of `executiveusa/cartapress-studio`:
 1. Validate the brief with `validateBrief(brief)` from `src/lib/menu.mjs`.
 2. Generate vector SVG pages with `buildSVG(brief, pageIndex)` and `svgPageCount(brief)` from `src/lib/svg.mjs`.
 3. Generate the portable searchable HTML menu with `buildDigitalHtml(brief)` from `src/lib/digital.mjs`.
 4. Generate the RGB print proof PDF via `src/lib/print.mjs` / `src/lib/pdf-payload.mjs` (or Chromium print-to-PDF on the exact rendered SVG/HTML).
-5. Record the content SHA-256 fingerprint in the delivery packet.
+5. Record the content fingerprint in the private draft. Offline output is still a draft; it cannot stand in for client proof or the engine approval.
 
 ### 3. Visual & Content Verification (`PROOF`)
 - Render every SVG page to PNG and inspect visually for:

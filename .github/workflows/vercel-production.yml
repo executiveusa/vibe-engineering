@@ -24,6 +24,8 @@ jobs:
       VERCEL_PROJECT_ID: prj_KSlSLaANY91c08ZSrzsxxd37dUpB
       VERCEL_GIT_COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      # Whitespace-separated HTTPS origins; include redirects/aliases (e.g. apex and www).
+      VIBE_PRODUCTION_URLS: ${{ vars.VIBE_PRODUCTION_URLS || 'https://vibe-engineering-lime.vercel.app' }}
     steps:
       - name: Checkout verified main commit
         uses: actions/checkout@v4
@@ -55,9 +57,47 @@ jobs:
         if: steps.credential.outputs.configured == 'true'
         run: npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
 
-      - name: Deploy verified artifact to production
+      - name: Preflight production domain HTTPS
         if: steps.credential.outputs.configured == 'true'
-        run: npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+        shell: bash
+        run: |
+          read -r -a production_urls <<< "${VIBE_PRODUCTION_URLS//$'\n'/ }"
+          node factory/icm/template/shared/https-release-gate.mjs "${production_urls[@]}"
+
+      - name: Stage artifact without assigning production domains
+        if: steps.credential.outputs.configured == 'true'
+        id: candidate
+        shell: bash
+        run: |
+          candidate=$(npx --yes vercel@latest deploy --prebuilt --prod --skip-domain --token="$VERCEL_TOKEN")
+          # Output is a URL only. Refuse unexpected/multiline output before persisting it.
+          [[ "$candidate" =~ ^https://[a-z0-9-]+\.vercel\.app/?$ ]]
+          echo "url=$candidate" >> "$GITHUB_OUTPUT"
+
+      - name: Verify staged candidate before promotion
+        if: steps.credential.outputs.configured == 'true'
+        shell: bash
+        env:
+          CANDIDATE_URL: ${{ steps.candidate.outputs.url }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          node factory/icm/template/shared/https-release-gate.mjs "$CANDIDATE_URL"
+          curl --fail --silent --show-error --max-time 15 "${CANDIDATE_URL%/}/api/v1/self-test" > /tmp/vibe-candidate-self-test.json
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("/tmp/vibe-candidate-self-test.json","utf8")); if(!x.ok || x.sourceCommit !== process.env.EXPECTED_SHA) process.exit(1);'
+
+      - name: Promote only the verified candidate
+        if: steps.credential.outputs.configured == 'true'
+        shell: bash
+        env:
+          CANDIDATE_URL: ${{ steps.candidate.outputs.url }}
+        run: npx --yes vercel@latest promote "$CANDIDATE_URL" --token="$VERCEL_TOKEN"
+
+      - name: Recheck the live production HTTPS boundary
+        if: steps.credential.outputs.configured == 'true'
+        shell: bash
+        run: |
+          read -r -a production_urls <<< "${VIBE_PRODUCTION_URLS//$'\n'/ }"
+          node factory/icm/template/shared/https-release-gate.mjs "${production_urls[@]}"
 
       - name: Verify production homepage and runtime
         if: steps.credential.outputs.configured == 'true'
