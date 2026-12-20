@@ -1,5 +1,6 @@
 ---
 name: icm-awwwards-taste-gauntlet-audit
+description: Independently audit a website against a named reference for clarity, craft, usability, accessibility, and release evidence. Use in the Vibe design gauntlet.
 version: 1.0.0
 type: repo-agnostic website audit + remediation skill
 status: production-candidate
