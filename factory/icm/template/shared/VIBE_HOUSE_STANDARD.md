@@ -60,6 +60,8 @@ Separate verified facts from assumptions. Inspect before asking the owner to rep
 
 ## Global execution laws
 
+All governed material work follows the activation spine in `skills/vibe-engineering/references/activation-spine.md` (installed under `.vibe/skills/`). Beads tracks tasks; ICM tracks context and evidence. Show Me is the default communication protocol. No fictional task IDs or unreviewed upstream upgrades.
+
 1. Inspect before change.
 2. Reuse before inventing.
 3. Specify before building.
@@ -70,6 +72,7 @@ Separate verified facts from assumptions. Inspect before asking the owner to rep
 8. Ship only the exact proven revision.
 9. Verify the live environment after release.
 10. Material operational change opens a new `INTENT`.
+11. Never promote a public website or web app until its intended origins pass HTTPS trust, hostname, expiry, and HTTP-to-HTTPS checks. Accept valid managed certificates; default to automatic Let's Encrypt on self-hosted sites. Missing or pending certificate proof is HOLD.
 
 ## Truth rules
 

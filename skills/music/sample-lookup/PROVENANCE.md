@@ -20,6 +20,8 @@ Written for this repository on 2026-12-20. No third-party code is vendored. Term
 - API Terms of Use, https://support.discogs.com/hc/en-us/articles/360009334593: release titles, notes, credits, labels and companies are CC0 data. Commercial use is generally allowed, but reselling access or charging for features Discogs gives free needs their permission.
 - Show "Data provided by Discogs" with a link next to the data, and the non-affiliation notice in docs (in `adapters/discogs.mjs` attribution). Do not show data more than six hours stale or store it longer than needed.
 
+This application uses the Discogs API but is not affiliated with, sponsored or endorsed by Discogs. Discogs is a trademark of Zink Media, LLC.
+
 ## Fixtures
 
 `fixtures/` holds trimmed response shapes for offline tests. The MusicBrainz search fixture comes from a real 2026-12-20 response; the others use placeholder ids.
