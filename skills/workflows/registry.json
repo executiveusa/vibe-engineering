@@ -814,6 +814,16 @@
   },
   "localSkills": [
     {
+      "id": "token-efficiency",
+      "title": "Token efficiency",
+      "workflow": "w1-intake-to-spec",
+      "when": "Keep activation context and evidence small without running external status tools automatically.",
+      "path": "skills/token-efficiency/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand"
+    },
+    {
       "id": "vibe-seo",
       "title": "Vibe SEO",
       "aliases": [
@@ -1358,7 +1368,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 62,
+    "inRepositorySkills": 63,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."

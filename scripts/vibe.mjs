@@ -8,8 +8,12 @@ import { getJourneyStatus, verifyJourneyStage, verifyJourneyStageAutomatically }
 import { ZERO_TO_PRODUCT_WORKFLOW } from '../src/workflows/zero-to-product.mjs';
 import { getSkillSource, listSkillSources, routeWorkflow } from '../src/workflows/skill-router.mjs';
 import { installVibe } from './install-vibe.mjs';
+import { announceTokenEfficiency } from './token-efficiency.mjs';
 
 const [command, ...args] = process.argv.slice(2);
+if (['journey', 'zero-to-product', 'loop', 'long-run', 'loop-engineering'].includes(command)) {
+  announceTokenEfficiency();
+}
 const client = new VibeTruthClient({ baseUrl: process.env.VIBE_TRUTH_API_URL ?? 'http://localhost:4317' });
 
 function print(value) {

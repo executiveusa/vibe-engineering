@@ -74,6 +74,10 @@ All governed material work follows the activation spine in `skills/vibe-engineer
 10. Material operational change opens a new `INTENT`.
 11. Never promote a public website or web app until its intended origins pass HTTPS trust, hostname, expiry, and HTTP-to-HTTPS checks. Accept valid managed certificates; default to automatic Let's Encrypt on self-hosted sites. Missing or pending certificate proof is HOLD.
 
+## Activation default ? token efficiency
+
+At every Vibe activation, apply the token-efficiency skill (`.vibe/skills/token-efficiency/SKILL.md` in portable installs; `skills/token-efficiency/SKILL.md` upstream). Do not discover or launch a host status tool automatically. If tooling is unavailable or unverified, use ICM-scoped reads, targeted code retrieval, safe terminal-output compression and concise communication. Preserve exact evidence and all gates. Missing tools are degraded mode, not a blocker. Never install or change settings automatically. Respect `VIBE_TOKEN_EFFICIENCY=off`.
+
 ## Truth rules
 
 ```text
