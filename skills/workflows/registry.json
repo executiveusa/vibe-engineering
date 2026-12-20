@@ -807,6 +807,7 @@
   ],
   "review": {
     "codeEngine": "open-code-review",
+    "closeout": "skills/workflows/REVIEW-CLOSEOUT.md",
     "automaticGate": "src/journey/automatic-gates.mjs",
     "candidateCommand": "ocr review --from <base> --to <candidate>",
     "independence": "Different agent, different model family; no self approval.",
