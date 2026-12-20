@@ -12,7 +12,6 @@ if [ "${NB3_OWNER_APPROVED:-}" != "yes" ]; then
   echo "REFUSED: paid model. Quote the cost table, get the owner's explicit yes, then rerun with NB3_OWNER_APPROVED=yes" >&2
   exit 3
 fi
-KEY="${GEMINI_API_KEY:-}"
 PROMPT_FILE=""; SIZE="1K"; ASPECT=""; OUT=""; BASE=""; MASK=""; TASK=""
 while [ $# -gt 0 ]; do case "$1" in
   --prompt-file) PROMPT_FILE="$2"; shift 2;;
@@ -23,15 +22,16 @@ while [ $# -gt 0 ]; do case "$1" in
   --mask) MASK="$2"; shift 2;;
   --task) TASK="$2"; shift 2;;
   *) echo "unknown arg $1" >&2; exit 2;; esac; done
-[ -n "$KEY" ] || { echo "set GEMINI_API_KEY (vault, never chat)" >&2; exit 2; }
+[ -n "${GEMINI_API_KEY:-}" ] || { echo "set GEMINI_API_KEY (vault, never chat)" >&2; exit 2; }
 [ -n "$PROMPT_FILE" ] && [ -n "$OUT" ] || { echo "need --prompt-file and --out" >&2; exit 2; }
 case "$SIZE" in 1K|2K|4K|8K) ;; *) echo "size must be 1K|2K|4K|8K" >&2; exit 2;; esac
 EST=$(case "$SIZE" in 1K) echo 0.0336;; 2K) echo 0.0504;; 4K) echo 0.113;; 8K) echo 0.3402;; esac)
 echo "estimated image-output cost: \$$EST ($SIZE, Standard) plus input tokens"
 
-python3 - "$KEY" "$PROMPT_FILE" "$SIZE" "$ASPECT" "$OUT" "$BASE" "$MASK" "$TASK" "$EST" <<'PY'
+python3 - "$PROMPT_FILE" "$SIZE" "$ASPECT" "$OUT" "$BASE" "$MASK" "$TASK" "$EST" <<'PY'
 import sys, json, base64, urllib.request, datetime, os
-key, prompt_file, size, aspect, out, base, mask, task, est = sys.argv[1:10]
+prompt_file, size, aspect, out, base, mask, task, est = sys.argv[1:9]
+key = os.environ["GEMINI_API_KEY"]
 prompt_text = open(prompt_file).read()
 parts = [{"text": prompt_text}]
 def img_part(path, ref=None):

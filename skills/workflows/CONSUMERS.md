@@ -6,6 +6,13 @@ The shared machine-readable registry is `skills/workflows/registry.json`. The re
 
 Point the agent at `skills/workflows/INDEX.md` as the entry. Add one line to the project's agent instructions: "Before a task, read skills/workflows/INDEX.md and AGENTS.md; load only the matching workflow."
 
+## Exact skill lookup
+
+- Local CLI: `npm run vibe -- route "Review animations" PROOF` selects the workflow. `npm run vibe -- skill-source review-animations` returns the purpose, trigger, status and exact source for that skill.
+- HTTP: `POST /api/v1/workflow-router` selects a workflow. `GET /api/v1/workflow-router?skill=review-animations` retrieves one source record. A task response with `selection: unmatched` carries a compatibility fallback only. A blocked external source has no next-read path.
+- File-only: use the INDEX to choose one workflow and its active step. Look up the ID in the registry only if the task names a specialist or the current step requires one. Agents can locate a pinned external source, then apply its access and approval rules before using it. For a standalone source, open the returned provenance before the skill body.
+- `vibe skills`, `vibe skill <id>`, and `vibe run <id>` are for the existing callable Vibe runtime catalog. Repository sources and external references use `skill-source`.
+
 ## Hosted personal assistant (personal skills folder)
 
 Copy or link `skills/workflows/` into the personal skills area. Keep INDEX.md as the entry. Do not duplicate step sources; the INDEX points to them. Update by pulling this repo, not by editing copies.

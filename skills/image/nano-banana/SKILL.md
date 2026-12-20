@@ -28,10 +28,10 @@ Dry runs, auth checks, model listing and cost quotes are free and always allowed
 
 | Path | When to use | Auth |
 | --- | --- | --- |
-| Gemini API / Google AI Studio | Primary for agents. Exact per-image pricing, all tasks (generate, edit, mask, upscale, svg_layering). | Vault: "Google Gemini AI Studio API key". Verified Dec 10, 2026: key authenticates and sees `models/gemini-nano-banana-3`. |
+| Gemini API / Google AI Studio | Primary for agents. Exact per-image pricing, all tasks (generate, edit, mask, upscale, svg_layering). | Use a scoped Gemini credential from the project secret store. |
 | Gemini app | Owner playing interactively. | His Google account. |
 | Google Flow | Interactive layered/SVG work. | His Google account. |
-| Higgsfield | One place for many image/video/audio models; credits (~1.75 per NB3 image, layer decomposition ~6x a generation). Also runs inside Claude via the Higgsfield MCP, which lets a Claude agent generate images in-chat. | Vault: "Higgsfield API key THE PAULI EFFECT (id 5f56666d, from server env)". |
+| Higgsfield | One place for many image/video/audio models; credits (~1.75 per NB3 image, layer decomposition ~6x a generation). Also runs inside Claude via the Higgsfield MCP, which lets a Claude agent generate images in-chat. | Use an already authorized Higgsfield credential from the project secret store. |
 
 Prefer the AI Studio API: cheapest per image, scriptable, exact costs.
 

@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-import { copyFile, mkdir, readFile, readdir, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises';
+import { appendFile, copyFile, mkdir, readFile, readdir, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { inspectWorkspace, REQUIRED_STAGES } from './factory-doctor.mjs';
 
 const TEXT_EXTENSIONS = new Set(['.md', '.json', '.yaml', '.yml', '.mjs', '.js', '.txt']);
-const SUPPORTED_OPTIONS = new Set(['name', 'mode', 'domain', 'audience', 'target']);
+const SUPPORTED_OPTIONS = new Set(['name', 'mode', 'domain', 'audience', 'target', 'preset']);
 
 function parseArgs(argv) {
   const options = {
@@ -102,7 +103,22 @@ async function replaceTokens(root, replacements) {
   }
 }
 
+// Record only a clean Git checkout as an exact source revision. A packaged or
+// modified source is usable for discovery, but does not establish an approved pin.
+function cleanSourceCommit(sourceRoot) {
+  const git = (...args) => spawnSync('git', ['-C', sourceRoot, ...args], { encoding: 'utf8', windowsHide: true });
+  const top = git('rev-parse', '--show-toplevel');
+  if (top.status !== 0 || path.resolve(top.stdout.trim()) !== path.resolve(sourceRoot)) return null;
+  const status = git('status', '--porcelain', '--untracked-files=normal');
+  if (status.status !== 0 || status.stdout.trim()) return null;
+  const head = git('rev-parse', 'HEAD');
+  return head.status === 0 && /^[0-9a-f]{40}$/.test(head.stdout.trim()) ? head.stdout.trim() : null;
+}
+
 export async function createWorkspace(options, sourceRoot, hooks = {}) {
+  if (options.preset !== undefined && options.preset !== 'sales-funnel') {
+    throw new Error('--preset must be sales-funnel.');
+  }
   const slug = slugify(options.name);
   const target = path.resolve(options.target ?? path.join(process.cwd(), 'workspaces', slug));
   const existingEntries = await directoryEntries(target);
@@ -111,6 +127,8 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
     throw new Error(`Refusing to overwrite non-empty target: ${target}`);
   }
 
+  // Capture provenance before creating any generated files inside the source tree.
+  const sourceCommit = cleanSourceCommit(sourceRoot);
   const targetParent = path.dirname(target);
   const temporaryTarget = path.join(
     targetParent,
@@ -121,6 +139,17 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
   try {
     const templateRoot = path.join(sourceRoot, 'factory', 'icm', 'template');
     await copyDirectory(templateRoot, temporaryTarget);
+    if (options.preset === 'sales-funnel') {
+      await copyFile(
+        path.join(sourceRoot, 'skills', 'workflows', 'w5-web-design', '_shared', 'sales-funnel-blueprint.md'),
+        path.join(temporaryTarget, 'references', 'SALES_FUNNEL.md'),
+      );
+      await appendFile(
+        path.join(temporaryTarget, 'CONTEXT.md'),
+        '\n## Sales funnel preset\n\nRead [the sales funnel blueprint](references/SALES_FUNNEL.md) for the current stage. Start at Intake and record the offer and follow-up route before drafting the page.\n',
+        'utf8',
+      );
+    }
     await mkdir(path.join(temporaryTarget, 'scripts'), { recursive: true });
     await copyFile(
       path.join(sourceRoot, 'scripts', 'factory-doctor.mjs'),
@@ -156,6 +185,24 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
     replacements.CREATED_AT_YAML = JSON.stringify(replacements.CREATED_AT);
     await replaceTokens(temporaryTarget, replacements);
 
+    // Match the portable installer's local skill location. Copy after token
+    // substitution so vendored instructions and license bytes stay unchanged.
+    await copyDirectory(path.join(sourceRoot, 'skills'), path.join(temporaryTarget, '.vibe', 'skills'));
+    const packageJson = JSON.parse(await readFile(path.join(sourceRoot, 'package.json'), 'utf8'));
+    await writeFile(path.join(temporaryTarget, '.vibe', 'manifest.json'), JSON.stringify({
+      schemaVersion: 2,
+      name: 'vibe-engineering',
+      version: packageJson.version,
+      source: 'https://github.com/executiveusa/vibe-engineering',
+      sourceCommit,
+      pinStatus: sourceCommit ? 'SOURCE_OBSERVED_APPROVAL_REQUIRED' : 'UNVERIFIED_SOURCE',
+      houseStandard: 'shared/VIBE_HOUSE_STANDARD.md',
+      houseSkill: '.vibe/skills/vibe-engineering/SKILL.md',
+      installedAt: replacements.CREATED_AT,
+      mode: options.mode,
+      canonicalEntry: ['AGENTS.md', 'ICMR.yaml', 'CONTEXT.md', 'shared/VIBE_HOUSE_STANDARD.md'],
+    }, null, 2) + '\n', 'utf8');
+
     for (const stage of REQUIRED_STAGES) {
       const outputDirectory = path.join(temporaryTarget, 'stages', stage, 'output');
       await mkdir(outputDirectory, { recursive: true });
@@ -174,6 +221,7 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
         mode: options.mode,
         domain: options.domain,
         audience: options.audience,
+        ...(options.preset ? { preset: options.preset } : {}),
       },
       status: 'created',
       currentStage: '00_intake',
@@ -215,6 +263,7 @@ async function main() {
   console.log(`Location: ${result.target}`);
   console.log('Factory Doctor: PASS');
   console.log('Next stage: stages/00_intake/CONTEXT.md');
+  if (options.preset) console.log('Sales funnel blueprint: references/SALES_FUNNEL.md');
   console.log('Status: STRUCTURE READY — product not yet built or production-verified.');
 }
 

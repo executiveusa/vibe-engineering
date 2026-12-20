@@ -1,26 +1,29 @@
 #!/usr/bin/env bash
-# nb3-check.sh - free wiring check for Nano Banana 3.
-# Verifies the Gemini API key authenticates and gemini-nano-banana-3 is visible,
-# then prints the cost table. Makes NO generation call and prints NO key.
-# Usage: GEMINI_API_KEY=... ./nb3-check.sh   (or pass the key as $1)
+# Free metadata check for the Nano Banana 3 model. No generation call.
+# Set GEMINI_API_KEY in the environment using the project's secret store.
 set -euo pipefail
-KEY="${GEMINI_API_KEY:-${1:-}}"
-if [ -z "$KEY" ]; then
-  echo "no key: set GEMINI_API_KEY (agent: pull it from the vault, never from chat)" >&2
-  exit 2
-fi
-resp=$(curl -s -o /tmp/nb3_models.$$.json -w "%{http_code}" \
-  "https://generativelanguage.googleapis.com/v1beta/models?key=${KEY}&pageSize=100")
-if [ "$resp" != "200" ]; then
-  echo "auth FAILED (HTTP $resp)"; sed -n 's/.*"message": "\([^"]*\)".*/\1/p' /tmp/nb3_models.$$.json | head -1
-  rm -f /tmp/nb3_models.$$.json; exit 1
-fi
-if grep -q "gemini-nano-banana-3" /tmp/nb3_models.$$.json; then
-  echo "auth OK; models/gemini-nano-banana-3 visible"
-else
-  echo "auth OK but gemini-nano-banana-3 NOT visible to this key"; rm -f /tmp/nb3_models.$$.json; exit 1
-fi
-rm -f /tmp/nb3_models.$$.json
+python3 - <<'PYCODE'
+import json, os, sys, urllib.error, urllib.request
+
+key = os.environ.get("GEMINI_API_KEY")
+if not key:
+    sys.exit("Set GEMINI_API_KEY from the secret store, never in chat.")
+model = "models/gemini-nano-banana-3"
+request = urllib.request.Request(
+    "https://generativelanguage.googleapis.com/v1beta/" + model,
+    headers={"x-goog-api-key": key},
+)
+try:
+    with urllib.request.urlopen(request, timeout=15) as response:
+        result = json.load(response)
+except urllib.error.HTTPError as error:
+    sys.exit(f"Gemini model check failed (HTTP {error.code}).")
+except (urllib.error.URLError, TimeoutError, ValueError):
+    sys.exit("Gemini model metadata was unavailable.")
+if not isinstance(result, dict) or result.get("name") != model:
+    sys.exit("Gemini returned unexpected model metadata.")
+print("Auth OK; Nano Banana 3 model is visible.")
+PYCODE
 cat <<'TABLE'
 Cost per generation (Gemini API Standard, official docs Dec 2026; Batch is half):
   1K image $0.0336 | 2K $0.0504 | 4K $0.113 | 8K $0.3402

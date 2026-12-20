@@ -1,6 +1,6 @@
 # Provenance and local guardrails
 
-Not vendored. This folder is a usage note and scripts for Google's hosted Nano Banana 3 model (`gemini-nano-banana-3`). No model code or weights exist here; calls go to Google's Gemini API or to Higgsfield. Added 2026-12-10 at the owner's request (voice note, Dec 10, 6:44 PM CST: "upgrade vibe-engineering to understand images via Nano Banana 3").
+Not vendored. This folder is a usage note and scripts for Google's hosted Nano Banana 3 model (`gemini-nano-banana-3`). No model code or weights exist here; calls go to Google's Gemini API or to Higgsfield. Added 2026-12-10.
 
 ## Sources
 
@@ -15,5 +15,5 @@ Not vendored. This folder is a usage note and scripts for Google's hosted Nano B
 - All outputs carry SynthID watermarks and C2PA Content Credentials; do not strip them and plan disclosure accordingly.
 - Assets stay private previews. Nothing is posted, published or attached to a client deliverable without his yes.
 - Per-brand asset rules still apply; never mix brand footage or styles across brands.
-- No new paid accounts or keys to run this skill. The Gemini AI Studio key is already in the vault ("Google Gemini AI Studio API key"); the Higgsfield path uses the existing Higgsfield key.
+- Use project-scoped credentials from an authorized secret store. Do not expose credentials in process arguments or URLs.
 - API pricing verified against the official docs Dec 10, 2026; re-check the pricing page before quoting if this note is older than a month.
