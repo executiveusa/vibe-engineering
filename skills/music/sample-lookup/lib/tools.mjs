@@ -74,13 +74,21 @@ export function createToolHandlers(adapters) {
   const relationSources = () => enabled().filter((a) => a.getSampleRelations);
 
   async function resolve({ source = 'musicbrainz', id, artist, title }) {
-    if (id) return { source, id };
+    if (id && byId(source)?.getSampleRelations) return { source, id };
     if (!title) throw new Error('Give an id, or a title (and ideally an artist).');
+    const errors = [];
+    const tried = new Set();
     for (const a of [byId(source), ...relationSources()].filter(Boolean)) {
-      if (!a.searchTrack || !a.getSampleRelations) continue;
-      const [best] = await a.searchTrack({ artist, title, limit: 1 });
-      if (best) return { source: a.id, id: best.id };
+      if (tried.has(a.id) || !a.searchTrack || !a.getSampleRelations) continue;
+      tried.add(a.id);
+      try {
+        const [best] = await a.searchTrack({ artist, title, limit: 1 });
+        if (best) return { source: a.id, id: best.id };
+      } catch (e) {
+        errors.push(`${a.id}: ${e.message}`);
+      }
     }
+    if (errors.length) throw new Error(`Search failed: ${errors.join('; ')}`);
     return null;
   }
 
@@ -139,6 +147,7 @@ export function createToolHandlers(adapters) {
               found.rights = await rightsSource.getRightsHolders({
                 artist: t.artist,
                 title: t.title,
+                releaseId: t.id && t.source === rightsSource.id ? t.id : undefined,
               });
             } catch (e) {
               notes.push(`Owner lookup failed: ${e.message}`);

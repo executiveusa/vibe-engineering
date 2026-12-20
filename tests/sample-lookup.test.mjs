@@ -248,3 +248,39 @@ test('polite client spaces requests and backs off on 503', async () => {
   assert.ok(slept.includes(50), 'backoff used');
   assert.ok(seen[2][1] - seen[1][1] >= 1000, 'requests at least 1s apart');
 });
+
+test('a failing source does not stop the next sample source', async () => {
+  const failing = {
+    id: 'musicbrainz',
+    enabled: true,
+    searchTrack: async () => {
+      throw new Error('HTTP 503 from musicbrainz.org');
+    },
+    getSampleRelations: async () => ({}),
+  };
+  const backup = createWhoSampledLicensedAdapter({
+    client: {
+      license: 'test grant',
+      searchTrack: async () => [{ id: 'w1' }],
+      getSampleRelations: async () => ({
+        track: { title: 'Otis' },
+        samples: [{ track: { title: 'Try a Little Tenderness' } }],
+        sampledBy: [],
+      }),
+    },
+  });
+  const out = await call(createServer([failing, backup]), 'get_samples', {
+    title: 'Otis',
+  });
+  assert.equal(out.found, true);
+  assert.equal(out.samples[0].track.title, 'Try a Little Tenderness');
+});
+
+test('a chosen Discogs release id is used for owner lookup', async () => {
+  const a = await adapters();
+  await call(createServer(a.list), 'rights_checklist', {
+    tracks: [{ artist: 'Jay-Z', title: 'Otis', source: 'discogs', id: '222' }],
+  });
+  assert.ok(a.dc.calls.some((u) => u.endsWith('/releases/222')));
+  assert.ok(!a.dc.calls.some((u) => /database\/search/.test(u)));
+});
