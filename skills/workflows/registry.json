@@ -814,6 +814,16 @@
   },
   "localSkills": [
     {
+      "id": "nano-banana",
+      "title": "Nano Banana 3",
+      "workflow": "w8-media-gen",
+      "when": "Optional hosted image generation and editing after an explicit owner spend approval; never auto-run.",
+      "path": "skills/image/nano-banana/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand"
+    },
+    {
       "id": "bob-local-3d",
       "title": "Bob local 3D",
       "workflow": "w8-media-gen",
@@ -1324,7 +1334,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 57,
+    "inRepositorySkills": 58,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
