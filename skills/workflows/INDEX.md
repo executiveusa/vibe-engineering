@@ -23,4 +23,6 @@ Also: [AGENTS.md](AGENTS.md) (how to load), [CONSUMERS.md](CONSUMERS.md) (how to
 
 Video skills live together in one area: [skills/video](../video/) (owner order, Dec 10, 2026).
 
+For a requested music lookup, use [Sample Lookup](../music/sample-lookup/SKILL.md). It uses MusicBrainz and Discogs; WhoSampled stays off without written permission.
+
 HumanLayer agent-loop skills (MIT, adopted Dec 10, 2026) live in [humanlayer/](humanlayer/) - standalone and excluded from workflow routing. Exact skill lookup can find their paths; read their PROVENANCE.md before opening one.

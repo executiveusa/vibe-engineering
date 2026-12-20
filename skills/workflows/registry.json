@@ -1344,12 +1344,22 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 59,
+    "inRepositorySkills": 60,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
   },
   "standaloneSkills": [
+    {
+      "id": "sample-lookup",
+      "title": "Music sample lookup",
+      "when": "Use only for a requested music metadata lookup or rights research checklist. This reports evidence; it does not grant clearance.",
+      "path": "skills/music/sample-lookup/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/music/sample-lookup/PROVENANCE.md"
+    },
     {
       "id": "rpi",
       "title": "Research, plan, implement",
