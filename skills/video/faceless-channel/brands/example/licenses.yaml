@@ -1,0 +1,13 @@
+# One record per track. The QA gate blocks upload for any track not listed here.
+# source: owned_original | commissioned | direct_license | creator_music | audio_library | ai_generated | pitch_only
+tracks:
+  - track_id: test-tone-owned
+    title: Test Tone Pad
+    artist: Example Co (internal)
+    source: owned_original
+    holders: [Example Co]
+    territory: worldwide
+    expires: null
+    artist_share_pct: 0
+    attribution: ""
+    contract: ""
