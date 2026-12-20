@@ -814,6 +814,16 @@
   },
   "localSkills": [
     {
+      "id": "vibe-forge",
+      "title": "Vibe Forge",
+      "workflow": "w1-intake-to-spec",
+      "when": "Route one evidence-based idea-to-market stage; this read-only helper never authorizes outreach, builds, spending, or a release.",
+      "path": "skills/forge-factory/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand"
+    },
+    {
       "id": "nano-banana",
       "title": "Nano Banana 3",
       "workflow": "w8-media-gen",
@@ -1334,7 +1344,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 58,
+    "inRepositorySkills": 59,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
