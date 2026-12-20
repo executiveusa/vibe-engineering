@@ -20,4 +20,6 @@ Also: [AGENTS.md](AGENTS.md) (how to load), [CONSUMERS.md](CONSUMERS.md) (how to
 
 Video skills live together in one area: [skills/video](../video/) (owner order, Dec 10, 2026).
 
+Music sample and clearance lookups live in [skills/music/sample-lookup](../music/sample-lookup/SKILL.md): an MCP server on MusicBrainz and Discogs, WhoSampled only with a license.
+
 HumanLayer agent-loop skills (MIT, adopted Dec 10, 2026) live in [humanlayer/](humanlayer/) - standalone, not part of the w-router; read its PROVENANCE.md first.
