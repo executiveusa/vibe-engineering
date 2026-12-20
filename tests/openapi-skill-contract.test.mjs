@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const spec = await readFile(new URL('../openapi/vibe-truth-api-v1.yaml', import.meta.url), 'utf8');
+const spec = (await readFile(new URL('../openapi/vibe-truth-api-v1.yaml', import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
 
 function schemaBlock(name, nextName) {
   const start = spec.indexOf(`    ${name}:\n`);

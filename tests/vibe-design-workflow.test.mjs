@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../', import.meta.url));
 const w5 = 'skills/workflows/w5-web-design';
 const read = (path) => readFileSync(join(root, path), 'utf8');
 const stages = readdirSync(join(root, w5, 'stages')).sort();

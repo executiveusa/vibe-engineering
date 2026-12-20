@@ -14,6 +14,8 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Working (this run): `{run}/04_wireframe/contract.md` (the states list)
 - Working (this run): `{run}/05_brand-kit/check.md`, `{run}/05_brand-kit/kit/kit-check.md`, and `{run}/05_brand-kit/brand.json` and `layers.json` (to confirm the kit check is current)
 - Reference (every run): `skills/workflows/w5-web-design/_shared/quality-bar.md`
+- Reference (every run): `skills/workflows/w5-web-design/_shared/experience-contract.md` (Stage 07 evidence only)
+- Working (this run): `{run}/04_wireframe/contract.md` (Experience section)
 - Working (new brands only): `{run}/03_references/direction.md`, `{run}/03_references/direction/` and `{run}/05_brand-kit/direction/` (the layer 1 to 3 scores)
 - Reference (new brands only, outside this repository): the creative direction contract (studio/_system/contracts/CREATIVE_DIRECTION.md in executiveusa/brand-kit-builder-, on its main branch), sections 2, 4 and 5 only
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md` (section "Reviewers for stage 07" only)
@@ -31,6 +33,8 @@ Do NOT load: the builder's notes or self-scores, other runs, the rest of the gau
 4. Compare blind against the primary reference and name the one biggest gap (section 19).
 5. For a new brand, run layers 4 and 5 of the creative direction contract on the built pages (application stress test, including its repeat of the distinctiveness test on the selected design, and commercial desirability) at its thresholds. Write its files, with the contract's names, to `{run}/07_gauntlet/direction/`.
 6. Record each ship-checklist row as pass or fail with its evidence. On any fail, return to stage 06 for that gap and any P0 or P1 finding only, then review again.
+
+7. Include the Experience evidence in the existing gauntlet checklist; apply the same HOLD and exact-commit rules.
 
 ## Outputs
 
