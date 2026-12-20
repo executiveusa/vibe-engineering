@@ -2,7 +2,7 @@
 description: Start or resume the Vibe Journey for this project.
 ---
 
-Apply the token-efficiency skill once at activation before broad repository reads; see the House Standard for fallback. If invoking `vibe journey`, its CLI performs the bounded status probe automatically.
+Apply the token-efficiency skill once at activation before broad repository reads; see the House Standard for fallback. The `vibe journey` CLI does not run external status tools.
 
 Read `AGENTS.md`, `ICMR.yaml`, and `CONTEXT.md` in that order. Then run the Vibe journey status command and present only the current stage, its purpose, required gates, and the single best next action in plain language.
 

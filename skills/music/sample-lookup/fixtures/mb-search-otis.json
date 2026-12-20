@@ -1,0 +1,21 @@
+{
+  "count": 2,
+  "offset": 0,
+  "recordings": [
+    {
+      "id": "c857137c-b09b-4ed5-8006-961624e27854",
+      "score": 100,
+      "title": "Otis",
+      "first-release-date": "2011-07-21",
+      "artist-credit": [{ "name": "Jay‐Z", "joinphrase": " & " }, { "name": "Kanye West" }]
+    },
+    {
+      "id": "7c76761f-25e6-474a-b7ad-c8de16f90476",
+      "score": 100,
+      "title": "OTIS",
+      "disambiguation": "Cookin’ Soul remix",
+      "first-release-date": "2015-05-31",
+      "artist-credit": [{ "name": "Jay‐Z", "joinphrase": " & " }, { "name": "Kanye West" }]
+    }
+  ]
+}
