@@ -9,8 +9,13 @@ Load order: this file only. Open a step's source only when you reach that step.
 1. Rewrite robotic text without changing facts. Source: repo: skills/human-voice.
 2. Catch generic or unfinished output. Source: repo: skills/stop-slop.
 3. Writing structure helpers (read before use). Source: external: writing-* skills. external: mattpocock/skills @ v1.2.3 (MIT), reference only
-4. Founder ghostwriting & client thought-leadership engine (voice corpus, anchor bank, isolated drafting, cold adversarial review, feedback ledger). Source: repo: skills/founder-ghostwriter (read skills/founder-ghostwriter/PROVENANCE.md and ONBOARDING-CHECKLIST.md first; pairs with skills/video/riverside insight calls).
 
 ## Gate
 
 Never invent details. The author approves final wording.
+
+For explicitly requested founder-post drafts, use the [private founder-ghostwriting guide](../../founder-ghostwriter/SKILL.md). It does not access accounts or publish.
+
+## Final review gate
+
+Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).

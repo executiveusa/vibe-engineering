@@ -7,7 +7,3 @@ workspaces
 # Python bytecode
 __pycache__/
 *.pyc
-
-# Riverside recording & transcript workspaces (keep client recordings/NDA material out of git)
-workspace/
-skills/video/riverside/workspace/

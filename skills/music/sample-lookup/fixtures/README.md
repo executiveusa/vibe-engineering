@@ -1,0 +1,1 @@
+Test fixtures shaped like MusicBrainz ws/2 and Discogs API responses, trimmed by hand. The search fixture is a real response from 2026-12-20; the lookup and Discogs fixtures follow the documented response shape with ids replaced by placeholders. They are for offline tests only.

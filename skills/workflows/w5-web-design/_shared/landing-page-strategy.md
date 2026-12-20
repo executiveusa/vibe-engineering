@@ -10,6 +10,10 @@ Begin with who, problem, context, desired outcome, offer, proof, objection, acti
 
 Mode (new or existing), outcome, target visitor, visitor's state of mind, problem, offer, commercial value, the primary action, what happens after the click, proof that exists, objections, brand assets that exist, constraints, technical environment, success measure. Unknown is written as unknown.
 
+## Sales funnel with guided follow-up
+
+When the visitor requests a deliverable and a guided next step, use the [sales funnel blueprint](sales-funnel-blueprint.md) during the project lock and conversion contract. It includes the factory entry and the Intake-to-Ship handoff. Use the target project's own visual system and fulfilment choices.
+
 ## One page, one dominant job
 
 One primary action, for example book, buy, donate, request access, RSVP or contact. Secondary actions may exist but never compete with it.
