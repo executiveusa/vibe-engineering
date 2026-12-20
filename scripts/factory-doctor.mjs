@@ -39,6 +39,16 @@ const REQUIRED_FILES = [
   'references/README.md',
   'references/ENGINEERING-WORKFLOW.md',
   '.factory/state.json',
+  '.vibe/manifest.json',
+  '.vibe/skills/vibe-engineering/SKILL.md',
+  '.vibe/skills/vibe-engineering/references/activation-spine.md',
+  '.vibe/skills/vibe-engineering/scripts/preflight.mjs',
+  '.vibe/skills/INDEX.md',
+  '.vibe/skills/workflows/INDEX.md',
+  '.vibe/skills/workflows/registry.json',
+  '.vibe/skills/workflows/humanlayer/show-me/SKILL.md',
+  '.vibe/skills/workflows/humanlayer/PROVENANCE.md',
+  '.vibe/skills/workflows/humanlayer/LICENSE',
 ];
 
 const REQUIRED_NONEMPTY_FILES = new Set(

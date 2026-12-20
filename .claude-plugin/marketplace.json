@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "vibe-engineering",
-  "description": "Install the Vibe Engineering House Skill: one canonical ICM + artifact-lifecycle router with supporting product, engineering, proof, review, anti-slop, and release procedures, plus the animation studio (gates G1-G4, paid-render guard hooks) and links to the private Montage and Yappyverse studio plugins.",
+  "description": "Install the Vibe Engineering House Skill: one canonical ICM + artifact-lifecycle router with supporting product, engineering, proof, review, anti-slop, and release procedures.",
   "owner": {
     "name": "The Pauli Effect"
   },
@@ -20,31 +20,10 @@
         "./skills/deep-work",
         "./skills/proof",
         "./skills/ship",
-        "./skills/scroll-world",
-        "./skills/video/animation-studio",
-        "./skills/video/cinematic-video-studio"
+        "./skills/scroll-world"
       ],
       "description": "Canonical Vibe Engineering House Skill plus supporting procedures. The umbrella skill owns ICM context, INTENT → SPEC → PLAN → BUILD → PROOF → COUNCIL → JUDGE → SHIP → OPERATE and routes to smaller skills only when needed.",
       "category": "development"
-    },
-    {
-      "name": "montage",
-      "source": {
-        "source": "github",
-        "repo": "executiveusa/montage-remastered"
-      },
-      "description": "Montage video tooling (private repo, needs your GitHub access): local $0 lane (Whisper transcripts, subtitles, 9:16 clips, loudness), cloud lane (cheapest video model per shot, quote then approved spend), Motion Master explainers. Its cloud lane request_* tools are covered by the studio paid-render hook.",
-      "category": "media"
-    },
-    {
-      "name": "yappy-studio-private",
-      "source": {
-        "source": "git-subdir",
-        "url": "executiveusa/YAPPYVERSE-FACTORY",
-        "path": "studio"
-      },
-      "description": "Private Yappyverse studio content (needs your GitHub access): the 8 vendored video prompt skills used for direction and story only, with Ink Noir overrides in _reference/VIDEO_SKILLS_WORKFLOW.md. Pairs with skills/video/animation-studio.",
-      "category": "media"
     }
   ]
 }

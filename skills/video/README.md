@@ -4,31 +4,25 @@ Every video skill lives under `skills/video/`. Owner order, Dec 10, 2026: "make 
 
 ## In this area
 
-| Path | What it is |
-| --- | --- |
-| `animation-studio/` | The production studio: 13 job folders (showrunner to tracker), owner gates G1-G4, model routing per shot, templates. Guard hooks at the plugin root block paid renders until G3 (cost + look) is signed, keep Pauli out of every visual prompt and keep the Ink Noir look. Private story content and the 8 vendored prompt skills install as `yappy-studio-private`. Folded in from YAPPYVERSE-FACTORY on Dec 18, 2026. |
-| `cinematic-video-studio/` | The studio: open-source film/animation/finishing suite (Blender, Manim, MLT, FFmpeg, -16 LUFS audio, bilingual subs, GPU i2v bridge). Install: `cinematic-video-studio/scripts/install-studio.sh`, prove: `scripts/walk-test.sh`. |
-| `peakcut/` | Rapid-content cutter under the flywheel: long video (talk, podcast, stream, launch) into captioned 9:16 clips. Pointer note to the owner's private PeakCut instance (MIT upstream, see its PROVENANCE.md); nothing posts without his yes. |
-| `cinematic-video-studio/recipes/vox-explainer/` | One-prompt Vox-style explainer pipeline (folded MIT upstream, see its PROVENANCE.md; running it spends hosted API credits — owner's word first). |
+| Path                                            | What it is                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cinematic-video-studio/`                       | The studio: open-source film/animation/finishing suite (Blender, Manim, MLT, FFmpeg, -16 LUFS audio, bilingual subs, GPU i2v bridge). Install: `cinematic-video-studio/scripts/install-studio.sh`, prove: `scripts/walk-test.sh`.                                                                          |
+| [`bob/`](bob/SKILL.md)                          | Optional local CPU modeling, GLB export and proof renders for titles, props and 3D assets. No installer, binary or paid provider is bundled.                                                                                                                                                               |
+| `peakcut/`                                      | Rapid-content cutter under the flywheel: long video (talk, podcast, stream, launch) into captioned 9:16 clips. Pointer note to the owner's private PeakCut instance (MIT upstream, see its PROVENANCE.md); nothing posts without his yes.                                                                  |
+| `faceless-channel/`                             | Agent-run faceless YouTube channel engine (`fce`): scripts + licensed music in, bilingual long-form + Shorts + captions out, rights gate before a private upload. Brands are folders; only `brands/example/` lives here, real brands stay private. Prove: `python3 -m pytest -q` (13 tests, needs ffmpeg). |
+| `cinematic-video-studio/recipes/vox-explainer/` | One-prompt Vox-style explainer pipeline (folded MIT upstream, see its PROVENANCE.md; running it spends hosted API credits — owner's word first).                                                                                                                                                           |
+
+For approved briefs that need a shot list before production, use [Animation studio planning](animation-studio/SKILL.md). It prepares a private handoff without running a renderer.
 
 ## Named external recipes (adopted Dec 9, screened live on GitHub)
 
-| Recipe | Source | Status |
-| --- | --- | --- |
-| subtitles + dubbing | VideoLingo (Apache-2.0) | adopted |
-| sound effects | earshot (MIT) | adopted |
-| motion graphics in code | Remotion | adopted, flag: paid company license at scale |
-| animation styles | lemo-opuscar | reference only (MIT code; CC BY-NC docs, adapt allowed; never republish docs) |
-| OpenMontage | AGPL-3.0 | excluded (competing studio, would force this repo open) |
-
-## Linked plugins (same marketplace, private repos)
-
-| Plugin | Repo | What it adds |
-| --- | --- | --- |
-| `montage` | `executiveusa/montage-remastered` | local $0 lane (transcribe, subtitles, 9:16 clips, loudnorm), cloud lane with quote and approved spend, Motion Master explainers |
-| `yappy-studio-private` | `executiveusa/YAPPYVERSE-FACTORY` (`studio/`) | the 8 vendored video prompt skills, direction and story only |
-
-Install: `/plugin marketplace add executiveusa/vibe-engineering`, then `/plugin install vibe-engineering@vibe-engineering`, `montage@vibe-engineering`, `yappy-studio-private@vibe-engineering`.
+| Recipe                  | Source                  | Status                                                                        |
+| ----------------------- | ----------------------- | ----------------------------------------------------------------------------- |
+| subtitles + dubbing     | VideoLingo (Apache-2.0) | adopted                                                                       |
+| sound effects           | earshot (MIT)           | adopted                                                                       |
+| motion graphics in code | Remotion                | adopted, flag: paid company license at scale                                  |
+| animation styles        | lemo-opuscar            | reference only (MIT code; CC BY-NC docs, adapt allowed; never republish docs) |
+| OpenMontage             | AGPL-3.0                | excluded (competing studio, would force this repo open)                       |
 
 ## Related, not in this area
 
