@@ -1344,12 +1344,26 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 60,
+    "inRepositorySkills": 61,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
   },
   "standaloneSkills": [
+    {
+      "id": "prompt-architect",
+      "title": "VIBE INTENT prompt architect",
+      "aliases": [
+        "vibe-intent",
+        "vibe-prompt"
+      ],
+      "when": "Use only for an explicitly requested prompt or model-specific handoff. A structurally valid prompt does not authorize execution or release.",
+      "path": "skills/prompt-architect/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/prompt-architect/references/research.md"
+    },
     {
       "id": "sample-lookup",
       "title": "Music sample lookup",
