@@ -15,7 +15,7 @@ This manual lane publishes an approved, committed static directory to the existi
      publish --commit "$REVIEWED_SHA" --directory path/to/static-site --approved-unlisted
    ```
 
-The helper archives regular files from the exact commit, ignores the worktree, and rejects symlinks, submodules, hidden paths and oversized trees. It asks only the installed preview helper to create a random HTTPS host. It checks the served entry file, commit marker, anti-indexing and referrer protections before returning a verified receipt. Keep the receipt and link private; do not post them into a GitHub thread. A failed proof is not a successful preview. If a URL was created before a verification failure, give it only to the operator for cleanup.
+The helper archives regular files from the exact commit, ignores the worktree, and rejects symlinks, submodules, hidden paths and oversized trees. It asks only the installed preview helper to create a random HTTPS host. It checks the served entry file, commit marker, anti-indexing and referrer protections before returning a verified receipt. Keep the receipt and link private; do not post them into a GitHub thread. A failed proof is not a successful preview. If a URL was created before verification failed, keep it private. Certificate issuance can take longer than the initial check. Use `verify --commit "$REVIEWED_SHA" --directory path/to/static-site --url "$EXACT_PREVIEW_URL"` with the same global options to check the existing preview without publishing again. If it still fails, keep the preview unverified and give the exact URL only to the operator to clean up.
 
 ## Remove one reviewed preview
 

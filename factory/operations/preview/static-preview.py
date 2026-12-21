@@ -36,14 +36,14 @@ def run(args, data=None):
 def bundle(commit, directory):
     if not SHA.fullmatch(commit) or not PATH.fullmatch(directory):
         raise ValueError("use a full commit SHA and a safe repository-relative directory")
-    if run(["git", "rev-parse", "--verify", f"{commit}^{{commit}}"]).decode().strip() != commit:
+    if run(["git", "--no-replace-objects", "rev-parse", "--verify", f"{commit}^{{commit}}"]).decode().strip() != commit:
         raise ValueError("candidate does not resolve to that exact commit")
-    if run(["git", "cat-file", "-t", f"{commit}:{directory}"]).strip() != b"tree":
+    if run(["git", "--no-replace-objects", "cat-file", "-t", f"{commit}:{directory}"]).strip() != b"tree":
         raise ValueError("candidate path must be a directory")
     prefix = directory + "/"
     count = size = 0
     expected = {}
-    stream = run(["git", "ls-tree", "-rlz", commit, "--", directory])
+    stream = run(["git", "--no-replace-objects", "ls-tree", "-rlz", commit, "--", directory])
     for entry in filter(None, stream.split(b"\0")):
         meta, name = entry.decode("ascii").split("\t", 1)
         mode, kind, oid, length = meta.split()
@@ -59,7 +59,7 @@ def bundle(commit, directory):
             raise ValueError("static preview exceeds size or file count limit")
     clean = io.BytesIO()
     index = None
-    with tarfile.open(fileobj=io.BytesIO(run(["git", "archive", commit, directory])), mode="r:") as original:
+    with tarfile.open(fileobj=io.BytesIO(run(["git", "--no-replace-objects", "archive", commit, directory])), mode="r:") as original:
         with tarfile.open(fileobj=clean, mode="w:gz") as archive:
             for member in original:
                 if member.isdir():
@@ -145,6 +145,10 @@ def main():
     publish.add_argument("--commit", required=True)
     publish.add_argument("--directory", required=True)
     publish.add_argument("--approved-unlisted", action="store_true", required=True)
+    check = sub.add_parser("verify", help="check one existing preview without republishing")
+    check.add_argument("--commit", required=True)
+    check.add_argument("--directory", required=True)
+    check.add_argument("--url", required=True)
     reviewed = sub.add_parser("reviewed")
     reviewed.add_argument("--url", required=True)
     a = p.parse_args()
@@ -158,6 +162,11 @@ def main():
         print(json.dumps({"state": "removed", "preview": name}))
         return
     data, digest = bundle(a.commit, a.directory)
+    if a.action == "verify":
+        name = preview_host(a.url, a.project, a.suffix)
+        verify(a.url, a.commit, digest)
+        print(json.dumps({"state": "verified-preview", "commit": a.commit, "preview": name, "url": a.url}))
+        return
     command = (f'set -eu; grep -Fxq -- IP={ip} /usr/local/bin/preview-publish; '
                'd=$(mktemp -d); trap \'rm -rf "$d"\' EXIT; '
                'chmod 755 "$d"; tar -xzf - -C "$d" --no-same-owner --no-same-permissions; '
