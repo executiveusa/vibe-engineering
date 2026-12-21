@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "example-only",
+  "clientId": "vibe-client-zero",
+  "objective": "Book qualified Vibe Audit conversations",
+  "campaignId": "vibe-reference-month-01",
+  "questions": [
+    "What should be verified first?",
+    "How do we know a product works?",
+    "What happens when a build fails?",
+    "How does an audit help the owner?"
+  ],
+  "assetRoot": null,
+  "brandSource": null,
+  "ownedDestination": null,
+  "timezone": null,
+  "channelIntegrationIds": {},
+  "approval": {
+    "studio": false,
+    "client": false
+  },
+  "publish": false,
+  "notes": "Replace all nulls with verified tenant-owned values; strategy inputs may be sent to existing engine only in approved context. This is not a schedule API payload."
+}
