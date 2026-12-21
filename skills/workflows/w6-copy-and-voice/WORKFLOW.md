@@ -13,3 +13,9 @@ Load order: this file only. Open a step's source only when you reach that step.
 ## Gate
 
 Never invent details. The author approves final wording.
+
+For explicitly requested founder-post drafts, use the [private founder-ghostwriting guide](../../founder-ghostwriter/SKILL.md). It does not access accounts or publish.
+
+## Final review gate
+
+Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).

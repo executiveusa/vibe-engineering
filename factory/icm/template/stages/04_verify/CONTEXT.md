@@ -56,6 +56,10 @@ One job: test the claims against the actual artifact and actual environment avai
 
 Critical findings and unresolved high findings block progression. The builder cannot approve its own implementation or be the sole taste critic. A missing, stale, or non-PASS Simplicity Review blocks every software product. A Subtraction Gauntlet `HOLD` blocks progression; `REVISE` requires bounded correction or authorized disposition. Missing distribution rights block the affected public asset even when the rest of the release may proceed without it.
 
+## Check
+
+Checked by a reviewer other than the builder, against the Human gate above and the evidence files listed under Outputs. Write the verdict to `output/check.md`, first line `pass` or `fail: <why>`. A `fail` stops the run at this stage.
+
 ## Plain-language proof
 
 Separate “the code compiled” from “the product works.” State exactly what was tested, what was removed or retained and why, what was compared, what was rights-cleared, what failed, what quality prevents further subtraction, and what still needs a real person or live target environment.

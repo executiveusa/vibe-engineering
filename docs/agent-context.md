@@ -8,16 +8,7 @@ V.I.B.E. means **Verify It Before Everything**.
 
 ## Canonical lifecycle
 
-```text
-INTENT → SPEC → PLAN → BUILD → PROOF → COUNCIL → JUDGE → SHIP → OPERATE
-```
-
-Existing full-factory workspaces retain these compatible physical stage folders:
-
-```text
-00_intake → 01_vision → 02_blueprint → 03_build → 04_verify
-→ 05_council → 06_judge → 07_ship → 08_improve
-```
+The lifecycle, its order and the compatible physical stage folders of full-factory workspaces have one home: `_config/stage-system.yaml`.
 
 ## Canonical sources
 

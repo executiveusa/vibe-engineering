@@ -11,6 +11,8 @@ Before material work, use the current Vibe Engineering House contract when upstr
 - Repository: `https://github.com/executiveusa/vibe-engineering`
 - House Skill: `https://raw.githubusercontent.com/executiveusa/vibe-engineering/main/skills/vibe-engineering/SKILL.md`
 - Local global standard: `shared/VIBE_HOUSE_STANDARD.md`
+- Local House snapshot: `.vibe/manifest.json` and `.vibe/skills/vibe-engineering/SKILL.md`. Confirm the approved source revision before material work.
+- Mandatory local activation: `.vibe/skills/vibe-engineering/references/activation-spine.md`. Run `node .vibe/skills/vibe-engineering/scripts/preflight.mjs .`; missing pin or Beads authority means HOLD governed writes.
 
 Upstream owns the general House method. This project owns its project-specific facts and owner decisions. Reconcile by intent; never overwrite local project law blindly.
 

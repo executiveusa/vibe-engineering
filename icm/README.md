@@ -6,7 +6,7 @@ The goal is simple: **walk the filesystem and know what the system does, where a
 
 ## Walk order
 
-1. Read `/AGENTS.md` — repository law and non-negotiable gates.
+1. Read `/AGENTS.md` — entry and routing; it points to `/docs/governance/HOUSE-LAW.md` for the repository law and non-negotiable gates.
 2. Read `/ICMR.yaml` — the Step 0 runtime contract.
 3. Read `/icm/backend/map.mjs` — machine-readable backend map.
 4. Read `/icm/WALK.md` — the human walk test and expected path.

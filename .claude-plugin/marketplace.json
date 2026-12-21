@@ -19,7 +19,8 @@
         "./skills/human-voice",
         "./skills/deep-work",
         "./skills/proof",
-        "./skills/ship"
+        "./skills/ship",
+        "./skills/scroll-world"
       ],
       "description": "Canonical Vibe Engineering House Skill plus supporting procedures. The umbrella skill owns ICM context, INTENT → SPEC → PLAN → BUILD → PROOF → COUNCIL → JUDGE → SHIP → OPERATE and routes to smaller skills only when needed.",
       "category": "development"

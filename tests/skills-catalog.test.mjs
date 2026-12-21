@@ -41,3 +41,25 @@ test('proof and ship are terminal until an approved workflow or authority choose
   assert.equal(runSkill('proof').execution.next, null);
   assert.equal(runSkill('ship').execution.next, null);
 });
+
+test('MASTER MODE routes CLI and MCP invocations to the canonical House adapter', () => {
+  for (const command of ['master-mode', 'control-tower', 'master mode', 'activate-master-mode']) {
+    assert.equal(getSkill(command)?.id, 'master-mode', command);
+  }
+  const result = runSkill('master-mode', { mission: 'read-only-agent-status' });
+  assert.equal(result.input.mission, 'read-only-agent-status');
+  assert.match(result.execution.instructions.join(' '), /skills\/master-mode\/SKILL\.md/);
+  assert.match(result.execution.instructions.join(' '), /independent exact-revision review/);
+  assert.equal(result.execution.next, null);
+});
+
+test('Vibe SEO routes CLI and MCP invocations to the portable offline skill', () => {
+  for (const command of ['vibe-seo', 'seo', 'seo-audit', 'pauli-claude-seo']) {
+    assert.equal(getSkill(command)?.id, 'vibe-seo', command);
+  }
+  const result = runSkill('seo', { target: 'https://example.com' });
+  assert.equal(result.input.target, 'https://example.com');
+  assert.match(result.execution.instructions.join(' '), /skills\/vibe-seo\/SKILL\.md/);
+  assert.match(result.execution.instructions.join(' '), /skills\/vibe-seo\/assets\/vibe-seo\.html/);
+  assert.equal(result.execution.next, null);
+});

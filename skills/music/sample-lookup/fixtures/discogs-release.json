@@ -1,0 +1,14 @@
+{
+  "id": 1000001,
+  "title": "Otis",
+  "year": 2011,
+  "uri": "https://www.discogs.com/release/1000001-Otis",
+  "labels": [{ "name": "Roc-A-Fella Records" }, { "name": "Def Jam Recordings" }],
+  "companies": [
+    { "name": "UMG Recordings, Inc.", "entity_type_name": "Phonographic Copyright (p)" },
+    { "name": "UMG Recordings, Inc.", "entity_type_name": "Copyright (c)" },
+    { "name": "Example Music Publishing", "entity_type_name": "Published By" },
+    { "name": "Universal Music Distribution", "entity_type_name": "Distributed By" }
+  ],
+  "notes": "Contains a sample of \"Try A Little Tenderness\" as performed by Otis Redding. Mastered at Example Studio."
+}

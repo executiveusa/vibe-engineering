@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "status": "reference_only",
+  "source": {
+    "repository": "executiveusa/social-media-template",
+    "commit": "3b55a1712ad6732b80de83a43f75265d6ee98114",
+    "htmlBlob": "48b4cbf086a6c5f77ddc5b65688d3e208902ce9a",
+    "cssBlob": "6fa549d0bf110b3c16d5e60926fcb94ba17a54dc",
+    "provenance": "Historical extraction of Copy of Social Template / ASC3ND Interactive Campaign Test; not a fresh export of social-template-1de5b3."
+  },
+  "template": {
+    "layout": "index.html",
+    "stylesheet": "styles.css",
+    "assets": [
+      "assets/learn.svg",
+      "assets/see.svg",
+      "assets/experience.svg"
+    ],
+    "breakpoints": [
+      991,
+      767,
+      479
+    ],
+    "palette": {
+      "cream": "#F1EADF",
+      "ink": "#111515",
+      "lime": "#D8FF43",
+      "orange": "#F35A25",
+      "petrol": "#15586F",
+      "device": "#0B0E10"
+    },
+    "publishOrder": [
+      "monday",
+      "wednesday",
+      "friday"
+    ],
+    "displayOrder": [
+      "friday",
+      "wednesday",
+      "monday"
+    ]
+  },
+  "owners": {
+    "method": "executiveusa/vibe-engineering",
+    "execution": "executiveusa/social-media-template",
+    "scheduler": "Postiz",
+    "tenantTruth": "client repository or private asset registry",
+    "nonprofitOffer": "Groundwork / UJIMA"
+  },
+  "limits": {
+    "monthsPerPlan": [
+      1,
+      2,
+      3
+    ],
+    "weeksPerCycle": 4,
+    "postsPerCycle": 12,
+    "autoPublish": false,
+    "paidRendering": false,
+    "outboundCapture": false,
+    "productionVerified": false
+  },
+  "releaseRequirements": [
+    "exact asset and caption digest",
+    "studio approval",
+    "client approval",
+    "sponsor approval where applicable",
+    "explicit channel IDs and timestamps",
+    "Instagram grid preflight",
+    "deduplication and rollback",
+    "verified consent and rights",
+    "independent review",
+    "live receipt"
+  ]
+}

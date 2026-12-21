@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const selector = path.join(repoRoot, 'scripts', 'select-nightly-vercel-batch.mjs');
@@ -14,7 +14,7 @@ function runSelector(env) {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'selector-test-'));
   const output = path.join(dir, 'github_output');
   const summary = path.join(dir, 'github_summary');
-  const result = spawnSync('node', ['--import', stub, selector], {
+  const result = spawnSync(process.execPath, ['--import', pathToFileURL(stub).href, selector], {
     cwd: repoRoot,
     env: {
       ...process.env,
@@ -65,8 +65,13 @@ test('branch 2: VERCEL_TOKEN keeps the existing Vercel batch selection', () => {
   const { include, hasTargets } = parseOutput(r.output);
   assert.equal(hasTargets, 'true');
   assert.ok(include.length >= 1);
-  // ERROR state ranks ahead of READY.
-  assert.equal(include[0].repository, 'executiveusa/alpha');
+  // The selector intentionally rotates its sorted candidates by the calendar
+  // day. Verify that the error-state project remains eligible and prioritized
+  // in metadata instead of asserting a fixed position after daily rotation.
+  assert.deepEqual(new Set(include.map((item) => item.repository)),
+    new Set(['executiveusa/alpha', 'executiveusa/beta']));
+  assert.equal(include.find((item) => item.repository === 'executiveusa/alpha').priority, 0);
+  assert.equal(include.find((item) => item.repository === 'executiveusa/beta').priority, 2);
 });
 
 test('branch 3: without a Vercel token, factory/targets.json drives selection', () => {
