@@ -55,6 +55,28 @@ class PreviewTest(unittest.TestCase):
             with self.subTest(other=other), self.assertRaises(ValueError):
                 preview.preview_host(other, 'demo', suffix)
 
+    def test_verify_existing_never_opens_ssh(self):
+        sha = '0' * 40
+        digest = b'known-index-digest'
+        url = 'https://demo-' + 'a' * 24 + '.192.0.2.3.sslip.io/'
+        cli = ['static-preview.py', '--ssh-target', 'safe-alias', '--server-name', 'preview',
+               '--suffix', '192.0.2.3.sslip.io', '--project', 'demo', 'verify', '--commit', sha,
+               '--directory', 'site', '--url', url]
+        with patch.object(preview.sys, 'argv', cli), patch.object(preview, 'bundle', return_value=(b'', digest)), \
+                patch.object(preview, 'verify') as check, patch.object(preview, 'ssh') as ssh, \
+                patch('sys.stdout', new_callable=io.StringIO) as out:
+            preview.main()
+            check.assert_called_once_with(url, sha, digest)
+            ssh.assert_not_called()
+            self.assertIn('verified-preview', out.getvalue())
+            check.side_effect = preview.URLError('TLS not ready')
+            out.truncate(0)
+            out.seek(0)
+            with self.assertRaises(preview.URLError):
+                preview.main()
+            self.assertEqual(out.getvalue(), '')
+            ssh.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()
