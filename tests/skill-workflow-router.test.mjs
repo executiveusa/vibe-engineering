@@ -82,6 +82,23 @@ test('cold CLI route and exact lookup find one source without returning its body
   assert.equal(callable.id, 'grill');
 });
 
+test('PeakCut and Craft Anything parse as separate entries and route to their own workflows', () => {
+  const registry = JSON.parse(readFileSync('skills/workflows/registry.json', 'utf8'));
+  const cases = [
+    ['peakcut', 'w8-media-gen', 'skills/video/peakcut/SKILL.md', 'Use PeakCut to cut a long video into captioned vertical clips'],
+    ['craft-anything', 'w5-web-design', 'skills/craft-anything/SKILL.md', 'Use Craft Anything to study an existing site'],
+  ];
+  for (const [id, workflow, path, request] of cases) {
+    const entries = registry.localSkills.filter((entry) => entry.id === id);
+    assert.equal(entries.length, 1, `${id} needs its own registry object`);
+    assert.deepEqual([entries[0].workflow, entries[0].path], [workflow, path]);
+    assert.equal(getSkillSource(id).nextRead, path);
+    const route = routeWorkflow({ request });
+    assert.equal(route.workflow.id, workflow);
+    assert.ok(route.availableLocalSkills.some((entry) => entry.id === id));
+  }
+});
+
 test('stage selection defaults to canonical ICM mapping, including physical folder names', () => {
   assert.equal(routeWorkflow({}).workflow.id, 'w1-intake-to-spec');
   assert.equal(routeWorkflow({ icmStage: '04_verify' }).workflow.id, 'w3-proof-and-review');
