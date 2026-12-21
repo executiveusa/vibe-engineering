@@ -10,6 +10,7 @@ Paths and the verdict format: `skills/workflows/w5-web-design/_shared/runs.md`.
 - Working (this run): `{run}/03_references/references.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/landing-page-strategy.md`
 - Reference (every run): `skills/workflows/w5-web-design/_shared/taste-principles.md`
+- Reference (every run): `skills/workflows/w5-web-design/_shared/experience-contract.md` (Stage 04 contract only)
 - Reference (every run): `skills/workflows/w5-web-design/design-references.md` (section "Studying apps, flows and 3D" only)
 - Reference (only when the brief names no stack): `skills/workflows/w5-web-design/design-libraries.md`
 
@@ -24,6 +25,8 @@ Do NOT load: the quality bar, brand kit, cook, colour or type files.
 5. Where a reference's flow or structure is worth reusing, study it under the rules in design-references.md. Note what was borrowed.
 6. If the brief names no stack, offer at most one component library from design-libraries.md that fits the primary reference, or none; the approver picks, and `contract.md` records it.
 7. Draft the wireframe in greyscale (HTML or SVG) at the review sizes, 1440x900 desktop and 390x844 mobile (copied from the real-render row of `_shared/quality-bar.md`, which wins if they differ), with labelled placeholders for missing facts and pictures.
+
+8. Record the Experience section in `contract.md` as specified in experience-contract.md; include the static fallback and proof plan.
 
 ## Outputs
 

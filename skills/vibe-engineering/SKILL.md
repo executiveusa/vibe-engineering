@@ -55,11 +55,15 @@ If local Vibe law differs from upstream:
 
 ## First action
 
+Before material work, load the [mandatory activation spine](references/activation-spine.md): Show Me, approved ICM upstream, actual Beads readiness, and metadata-only skill discovery. A missing task ledger or required authority is a HOLD, not an invitation to invent a receipt.
+
 1. Inspect the repository before changing it.
 2. Confirm the pinned House version in `.vibe/manifest.json`. If upstream is newer, note it for a reviewed upgrade; keep working on the pinned version.
 3. Read project-local `AGENTS.md`, `ICMR.yaml`, and `CONTEXT.md` when present.
 4. Read only the current ICM stage contract and references that stage names.
 5. If Vibe MCP is available, use `vibe_method` for the canonical method or `vibe_context` for task-scoped context instead of loading every artifact.
+
+For a read-only search readiness check on a repo or website, use [Vibe SEO](../vibe-seo/SKILL.md).
 
 ## Rigor by consequence
 
@@ -166,6 +170,8 @@ Judge returns `SHIP` or `HOLD`. Judge does not rewrite the work it judges.
 
 Verify destination, branch, environment, domains, data/credential ownership, public-asset rights, monitoring, backup, rollback, and post-release checks.
 
+For every public web launch, HTTPS is a hard gate before traffic switches: verify the trusted chain, hostname, expiry, and HTTP-to-HTTPS redirect on every intended origin. Keep valid provider-managed certificates; default to automated Let's Encrypt for self-hosted sites. Pending issuance or missing proof is a HOLD. Re-run the checks after promotion. See Stage 07 and its exact-candidate HTTPS receipt.
+
 Security audit gate (new): before any app ships, an auditor who is not the builder runs the `security-audit` skill against the exact release candidate at least twice and records the result with `scripts/security-audit-gate.mjs`. The ship gate requires the `docs/evidence/security-audit.json` receipt: findings must pass the vendored validator (`factory/vendor/security-audit-skill/`), zero confirmed critical/high, confirmed medium-or-above findings carry a FIXED or WAIVED disposition, and the receipt binds the exact candidate SHA and findings hash. Sandbox targets only; existing apps get audit-only runs first, never live-target attacks.
 
 Ship only the exact proven revision. Production release requires authorized human approval where the project contract requires it. After release, verify the live target before claiming production success.
@@ -226,3 +232,7 @@ For major work, report:
 Do not claim SHIP or production success without the evidence required by the current stage.
 
 Security audit evidence rule: use sandboxed source/local checks only, no production credentials or live-target attacks. Require two distinct completed audit-run evidence files for the exact candidate SHA, each binding its findings file SHA-256, auditor identity, and completion time. The final gate re-runs the pinned validator and derives severity counts and fingerprint disposition coverage from findings bytes; a claimed runCount or receipt assertion alone never passes.
+
+## Token efficiency
+
+Apply the [token-efficiency skill](../token-efficiency/SKILL.md) once per activation if enabled. Keep context scoped and preserve full evidence. Vibe does not launch external status tools automatically.
