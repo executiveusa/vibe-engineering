@@ -9,4 +9,6 @@ description: Plan podcast clips and related assets from an already authorized lo
 2. Record the canonical revision and pick candidate ranges with exact source timecodes. Keep quotes verbatim, preserving context; flag any dates, numbers or claims that need written confirmation. Draft a short cut list and one distinct format for each chosen range. If asked to render a private preview, use an already approved local studio path and only the cleared material.
 3. Keep recordings, drafts and the rights record in the approved workspace. Do not search Riverside or other accounts, modify tool permissions, upload files, book guests, schedule posts, or publish from this skill. For a different revision, platform or commercial use, recheck rights and obtain separate approval of the exact output before release.
 
+For a private chapter list or show notes rather than clips, use the [show notes guide](SHOW-NOTES.md). The same clearance rule applies.
+
 The [pinned upstream pack](https://github.com/guerrilla2799/riverside-skills/tree/e6979ab09e82d00c404f62b57900503fd5657855) is a reference, not an installed or authorized integration. See [provenance](PROVENANCE.md).
