@@ -14,10 +14,13 @@ def checked_number(x, lo, hi):
         raise ValueError("Invalid numeric scene field")
     return float(x)
 
-def read_scene(path):
+def load_scene(path):
     if path.stat().st_size > 256_000:
         raise ValueError("Scene too large")
-    s=json.loads(path.read_text())
+    return json.loads(path.read_text())
+
+def read_scene(path, data=None):
+    s=load_scene(path) if data is None else data
     dur=checked_number(s["duration"],.1,120)
     sources=s["sources"]
     if not isinstance(sources,list) or not 1<=len(sources)<=16:

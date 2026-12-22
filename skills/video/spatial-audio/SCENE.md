@@ -27,4 +27,4 @@ python scripts/game_preview.py /path/to/demo-input/scene.json /path/to/new-previ
 SPATIAL_TEST_SOFA=/path/to/approved.sofa python scripts/test_spatial.py
 ```
 
-The HTML embeds the selected source audio, so keep it private if the sources are confidential. Browser playback requires a user click; Web Audio HRTF support varies by browser. The left/right regression tests the actual SOFA renderer, preventing a dual-mono export from passing simply because it has two channels.
+The HTML embeds the selected source audio, display labels, gains and trajectories, so keep it private if the sources are confidential. Unrelated input metadata and source paths are not embedded. Preview master gain is conservatively reduced as the combined source gain rises; this is headroom management, not mastered loudness or proof of physical playback safety. Browser playback requires a user click; Web Audio HRTF support varies by browser. The left/right regression tests the actual SOFA renderer, preventing a dual-mono export from passing simply because it has two channels.

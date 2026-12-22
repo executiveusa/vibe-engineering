@@ -2,9 +2,12 @@
 import os
 import tempfile
 import unittest
+import wave
+from unittest.mock import patch
 from pathlib import Path
 import numpy as np
 from render import hrtf, read_scene
+from game_preview import make_preview
 import json
 
 class Spatial(unittest.TestCase):
@@ -35,4 +38,29 @@ class Spatial(unittest.TestCase):
             p.write_text('{"duration":NaN,"sources":[]}')
             with self.assertRaises(ValueError):
                 list(read_scene(p))
+    def test_game_preview_omits_non_playback_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with wave.open(str(root/"private-stem.wav"),"wb") as f:
+                f.setparams((1,2,48000,0,"NONE","not compressed"))
+                f.writeframes(b"\x00\x00"*4800)
+            scene=root/"scene.json"
+            scene.write_text(json.dumps({"duration":.1,"private_note":"TOP_LEVEL_OMIT",
+                "sources":[{"file":"private-stem.wav","name":"<safe title>","gain":1,
+                "keys":[[0,0,0,1],[.1,0,0,1]],"private_note":"SOURCE_OMIT"}]}))
+            out=root/"preview.html"
+            with patch("game_preview.subprocess.check_output",return_value=b"test MP3") as ffmpeg:
+                make_preview(scene,out)
+                self.assertIn("file,pipe",ffmpeg.call_args.args[0])
+            html=out.read_text()
+            self.assertNotIn("TOP_LEVEL_OMIT",html)
+            self.assertNotIn("SOURCE_OMIT",html)
+            self.assertNotIn("private-stem.wav",html)
+            self.assertNotIn("<safe title>",html)
+            payload=html.split("const scene=",1)[1].split(";\n",1)[0]
+            data=json.loads(payload)
+            self.assertEqual(set(data),{"duration","sources"})
+            self.assertEqual(set(data["sources"][0]),{"name","gain","keys","audio"})
+            self.assertEqual(data["sources"][0]["name"],"<safe title>")
+            self.assertIn("master.gain.value=.65/Math.max(1,scene.sources.reduce",html)
 if __name__=="__main__": unittest.main()
