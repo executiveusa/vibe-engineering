@@ -1369,12 +1369,22 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 68,
+    "inRepositorySkills": 69,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
   },
   "standaloneSkills": [
+    {
+      "id": "socratic-tutor",
+      "title": "Personal Socratic tutor",
+      "when": "Only for explicitly requested tutoring, quizzing or mastery. Verify system-specific source facts, keep state private, and do not quiz ordinary requests.",
+      "path": "skills/socratic-tutor/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/socratic-tutor/PROVENANCE.md"
+    },
     {
       "id": "riverside-podcast-planning",
       "title": "Riverside podcast planning",

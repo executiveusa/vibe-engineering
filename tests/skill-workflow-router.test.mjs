@@ -290,3 +290,17 @@ test('closeout distinguishes unverified scope from artifact-only work and execut
   assert.equal(ship.review.closeout.state, 'REVIEW_REQUIRED');
   assert.equal(ship.review.codeReview.status, 'NOT_EXECUTED');
 });
+
+test('personal tutor is opt-in, has pinned upstream provenance and is not a workflow step', () => {
+  const tutor = getSkillSource('socratic-tutor');
+  assert.equal(tutor.nextRead, 'skills/socratic-tutor/SKILL.md');
+  assert.equal(tutor.activation, 'direct-only');
+  assert.equal(tutor.status, 'project-only');
+  assert.ok(existsSync(tutor.provenance));
+  assert.ok(existsSync('skills/socratic-tutor/LICENSE.md'));
+  assert.match(readFileSync(tutor.nextRead, 'utf8'), /disable-model-invocation: true/);
+  assert.match(readFileSync('skills/socratic-tutor/references/JANE-STREET-SKILL.md', 'utf8'), /# Socratic Tutor/);
+  for (const workflow of listWorkflows()) {
+    assert.equal(listSkillSources(workflow.id).some((item) => item.id === tutor.id), false);
+  }
+});
