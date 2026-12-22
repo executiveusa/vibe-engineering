@@ -36,3 +36,7 @@ Use a trusted self-hosted Linux runner with Docker. Configure repository secrets
 - `FLEET_GITHUB_TOKEN`
 
 The GitHub token must have access to the target repositories and permission to create branches, issues, and pull requests. Secrets must never be written into audit artifacts, prompts, logs, commits, or PR bodies.
+
+## Static previews
+
+For an approved static asset tree, use the [manual static preview lane](operations/preview/README.md). It is separate from release and does not run on push or pull request.

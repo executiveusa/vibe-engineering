@@ -6,10 +6,18 @@ Load order: this file only. Open a step's source only when you reach that step.
 
 ## Steps
 
-1. Pick an engine by job and budget. Source: bring your own.
+1. Pick an engine by job and budget. For images, optionally consult [Nano Banana 3](../../image/nano-banana/SKILL.md); check the model and quote the cost, then get explicit owner approval before any generation. For a bounded local 3D asset or proof render, optionally consult [Bob local 3D](../../video/bob/SKILL.md) and check its provenance before execution. Otherwise use the approved project engine.
 2. Generate and record the prompt, engine, and cost. Source: bring your own.
 3. Optional: cut a long video into captioned vertical clips. Source: repo: skills/video/peakcut (a pointer note; read skills/video/peakcut/PROVENANCE.md first). Output stays a private preview until the owner says yes; nothing is posted.
 
 ## Gate
 
 Record cost before generating. Keep outputs out of the skills folder.
+
+For a requested podcast cut list from an already cleared local recording, use the [podcast planning guide](../../video/riverside/SKILL.md). It never retrieves a recording from a service.
+
+For an animated scene that needs shot timing or an editor handoff before production, use [Animation studio planning](../../video/animation-studio/PLANNING.md). This is a planning step, not permission to render or publish.
+
+## Final review gate
+
+Complete the shared [OpenCodeReview closeout](../REVIEW-CLOSEOUT.md).
