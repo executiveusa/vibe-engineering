@@ -155,30 +155,41 @@ def speak_sapi(text: str) -> bool:
         return False
 
 
+def _try_lock(fd: int) -> None:
+    if os.name == "nt":
+        import msvcrt
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
 def acquire_lock(timeout_s: float = 12.0):
-    LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
-    deadline = time.time() + timeout_s
-    while time.time() < deadline:
-        try:
-            fd = os.open(str(LOCK_FILE), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.write(fd, str(os.getpid()).encode("ascii"))
-            os.close(fd)
-            return True
-        except FileExistsError:
-            try:
-                if time.time() - LOCK_FILE.stat().st_mtime > 20:
-                    LOCK_FILE.unlink(missing_ok=True)
-            except Exception:
-                pass
-            time.sleep(0.2)
-    return False
-
-
-def release_lock():
+    # Hold the kernel lock on this specific descriptor until speech finishes.
+    # A stale file is harmless: a dead process releases its lock automatically.
+    # Never delete the file, since unlinking it can create two lock identities.
     try:
-        LOCK_FILE.unlink(missing_ok=True)
-    except Exception:
-        pass
+        LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(str(LOCK_FILE), os.O_CREAT | os.O_RDWR, 0o600)
+    except OSError:
+        return None
+    deadline = time.monotonic() + timeout_s
+    while True:
+        try:
+            _try_lock(fd)
+            return fd
+        except OSError:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                os.close(fd)
+                return None
+            time.sleep(min(0.2, remaining))
+
+
+def release_lock(fd: int):
+    # Closing only the acquired descriptor releases its lock, never a new owner's.
+    os.close(fd)
 
 
 def approved_provider():
@@ -199,7 +210,8 @@ def speak(text: str, voice: str) -> str:
     clean = " ".join(text.strip().split())[:240]
     if not clean:
         return "empty"
-    if not acquire_lock():
+    lock_fd = acquire_lock()
+    if lock_fd is None:
         return "busy"
     try:
         with tempfile.TemporaryDirectory(prefix="vibe-voice-") as td:
@@ -216,7 +228,7 @@ def speak(text: str, voice: str) -> str:
                 return "windows-sapi"
             return "none"
     finally:
-        release_lock()
+        release_lock(lock_fd)
 
 
 def message_for_hook(event: str, payload: dict) -> str:

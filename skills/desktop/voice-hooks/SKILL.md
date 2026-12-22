@@ -11,7 +11,7 @@ Gives your agents a real human-sounding voice so they speak out loud when they f
 
 - **Ears & Hands:** OpenSky (`skills/desktop/opensky/`) — talk to your desktop & trigger actions.
 - **Triggers:** Agent lifecycle hooks (`Stop`, `SubagentStop`, `Notification` in Claude Code; `AfterAgent` in Gemini CLI; direct CLI calls from Antigravity/Vibe).
-- **Mouth:** `~/.vibe-voice/vibe-voice.py` with file-lock queuing so overlapping agents speak one at a time.
+- **Mouth:** `~/.vibe-voice/vibe-voice.py` with an OS-held file lock so overlapping agents speak one at a time. Busy hooks wait up to 12 seconds, then skip speech without interrupting the active speaker.
 - **Toggle:** `~/.vibe-voice-mode` (`on` or `off`, optional voice name on line 2).
 
 ## Quick Commands
@@ -36,6 +36,8 @@ python "$env:USERPROFILE\.vibe-voice\vibe-voice.py" --voice en-GB-RyanNeural
 This is a project-only, directly requested skill. Voice Mode stays off by default; installation does not enable it. When explicitly authorized for the current task, verify status and provenance before speaking. An existing ON state is not approval for network use or spending.
 
 ## Guardrails
+- Before installing or upgrading, wait for active voice hooks to finish. The persistent local speech-lock file is not an active-session marker; never delete it to recover a busy speaker. The OS releases the lock when the holder closes it or exits.
+- The installer uses 90 seconds for Claude Code and 90,000 milliseconds for Gemini CLI. It upgrades the old default timeout only for the exact generated command, preserving custom and unrelated hooks. One authorized network attempt can fall back only to local SAPI; a slow remote HTTP response can still hit the client's overall timeout (the HTTP socket timeout alone is not a total deadline).
 
 - Offline Windows SAPI is the default. Only after checking owner authorization and cleared text, select exactly one network provider via `VIBE_VOICE_PROVIDER=edge-tts|elevenlabs|openai` and `VIBE_VOICE_ALLOW_NETWORK=1`. Paid providers additionally require an approved budget and `VIBE_VOICE_ALLOW_PAID=1`. Existing API keys do not cause network speech. Do not automatically install Edge-TTS.
 
