@@ -12,6 +12,8 @@ Every video skill lives under `skills/video/`. Owner order, Dec 10, 2026: "make 
 | `faceless-channel/`                             | Agent-run faceless YouTube channel engine (`fce`): scripts + licensed music in, bilingual long-form + Shorts + captions out, rights gate before a private upload. Brands are folders; only `brands/example/` lives here, real brands stay private. Prove: `python3 -m pytest -q` (13 tests, needs ffmpeg). |
 | `cinematic-video-studio/recipes/vox-explainer/` | One-prompt Vox-style explainer pipeline (folded MIT upstream, see its PROVENANCE.md; running it spends hosted API credits — owner's word first).                                                                                                                                                           |
 
+For spatial sound in film, VR and games, use [Spatial Audio Studio](spatial-audio/SKILL.md): one scene, separate headphone, 5.1, AmbiX and game object outputs.
+
 For approved briefs that need a shot list before production, use [Animation studio planning](animation-studio/PLANNING.md). It prepares a private handoff without running a renderer.
 
 ## Named external recipes (adopted Dec 9, screened live on GitHub)

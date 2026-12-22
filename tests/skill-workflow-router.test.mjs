@@ -290,3 +290,14 @@ test('closeout distinguishes unverified scope from artifact-only work and execut
   assert.equal(ship.review.closeout.state, 'REVIEW_REQUIRED');
   assert.equal(ship.review.codeReview.status, 'NOT_EXECUTED');
 });
+
+test('Spatial Audio Studio is optional media skill, never an execution step', () => {
+  const id = 'spatial-audio';
+  const route = routeWorkflow({ request: 'Create spatial audio for a VR video' });
+  assert.equal(route.workflow.id, 'w8-media-gen');
+  const skill = route.availableLocalSkills.find((entry) => entry.id === id);
+  assert.equal(skill?.source, 'skills/video/spatial-audio/SKILL.md');
+  assert.equal(skill?.load, 'on-demand');
+  assert.ok(!route.steps.some((step) => JSON.stringify(step).includes(id)));
+  assert.ok(!routeWorkflow({ workflowId: 'w5-web-design' }).availableLocalSkills.some((entry) => entry.id === id));
+});
