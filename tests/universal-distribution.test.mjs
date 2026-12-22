@@ -55,6 +55,11 @@ test('installs the canonical filesystem entry, global House law, and agent adapt
     assert.match(cursor, /alwaysApply: true/);
     assert.deepEqual(manifest.canonicalEntry, ['AGENTS.md', 'ICMR.yaml', 'CONTEXT.md', '.vibe/VIBE_HOUSE_STANDARD.md']);
     assert.equal(manifest.houseStandard, '.vibe/VIBE_HOUSE_STANDARD.md');
+    assert.match(agents, /CASCADIA-OPERATING-TOPOLOGY\.md/);
+    assert.equal(manifest.cascadiaTopology, '.vibe/CASCADIA-OPERATING-TOPOLOGY.md');
+    const topology = await readFile(path.join(root, manifest.cascadiaTopology), 'utf8');
+    assert.equal(topology, await readFile(path.join(repoRoot, 'docs/architecture/CASCADIA-OPERATING-TOPOLOGY.md'), 'utf8'));
+    for (const word of ['Duet', 'Instinct', 'Hermes', 'Terabithia', 'CodeDen', 'Heisenberg', 'OpenMAUS', 'Switchyard', 'Paperclip', 'run_id', 'approval_ref', 'rollback']) assert.ok(topology.includes(word), word);
     assert.equal(manifest.houseSkill, '.vibe/skills/vibe-engineering/SKILL.md');
     assert.deepEqual(manifest.lifecycle, ['INTENT', 'SPEC', 'PLAN', 'BUILD', 'PROOF', 'COUNCIL', 'JUDGE', 'SHIP', 'OPERATE']);
     assert.ok(manifest.adapters.includes('codex'));
@@ -106,5 +111,22 @@ test('vibe install CLI creates a usable project contract', async () => {
     assert.match(result.next, /Verify It Before Everything/);
     assert.match(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), /filesystem is the source of truth/);
     assert.match(await readFile(path.join(root, '.vibe/VIBE_HOUSE_STANDARD.md'), 'utf8'), /INTENT → SPEC → PLAN → BUILD/);
+  });
+});
+
+
+test('non-force upgrade holds on mismatched Cascadia map before changing the manifest or owner files', async () => {
+  await withTempProject(async (root) => {
+    await installVibe({ target: root, skills: false }, repoRoot);
+    const mapPath = path.join(root, '.vibe/CASCADIA-OPERATING-TOPOLOGY.md');
+    const manifestPath = path.join(root, '.vibe/manifest.json');
+    const before = await readFile(manifestPath, 'utf8');
+    await writeFile(mapPath, 'older approved map', 'utf8');
+    await writeFile(path.join(root, 'AGENTS.md'), '# Owner-controlled entry', 'utf8');
+    await assert.rejects(installVibe({ target: root, skills: false }, repoRoot), /HOLD: existing Cascadia topology differs/);
+    assert.equal(await readFile(manifestPath, 'utf8'), before);
+    assert.equal(await readFile(mapPath, 'utf8'), 'older approved map');
+    assert.equal(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), '# Owner-controlled entry');
+    assert.match(JSON.parse(before).pinStatus, /SOURCE_OBSERVED_APPROVAL_REQUIRED|UNVERIFIED_SOURCE/);
   });
 });
