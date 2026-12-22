@@ -68,5 +68,5 @@ ensure_hook(home / '.gemini' / 'settings.json', [
 '@
 
 $mergeScript | & $pythonExe - $pyFwd $runner
-& $pythonExe (Join-Path $destDir 'vibe-voice.py') --on
+Write-Host 'Voice Mode was not enabled. Review current status and obtain owner approval before enabling.'
 & $pythonExe (Join-Path $destDir 'vibe-voice.py') --status

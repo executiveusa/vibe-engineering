@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = 'SilentlyContinue'
 
-$exe = 'C:\Users\execu\Documents\Opensky\v0.6.3-curl\Opensky.exe'
+$exe = (Join-Path $env:USERPROFILE "Documents\Opensky\v0.6.3-curl\Opensky.exe")
 $procs = Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -eq $exe -or $_.Name -eq 'Opensky.exe' }
 
 if ($Launch -and (-not $procs) -and (Test-Path $exe)) {

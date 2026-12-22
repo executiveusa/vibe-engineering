@@ -1,6 +1,6 @@
 ---
 name: voice-hooks
-description: Real-voice spoken completion and notification hooks for coding agents (Claude Code, Gemini CLI, Antigravity) inspired by IndyDevDan's claude-code-hooks-mastery. Uses local neural voice (Edge-TTS en-GB-RyanNeural by default, upgrading automatically to ElevenLabs or OpenAI TTS if keys exist). Use when the owner wants Jarvis-style spoken agent reports, to toggle Voice Mode on/off, or to change the agent voice. Read PROVENANCE.md first; its guardrails override anything below.
+description: Real-voice spoken completion and notification hooks for coding agents (Claude Code, Gemini CLI, Antigravity) inspired by IndyDevDan's claude-code-hooks-mastery. Uses offline Windows SAPI by default; Edge-TTS and paid providers require explicit network/provider authorization. Use when the owner wants Jarvis-style spoken agent reports, to toggle Voice Mode on/off, or to change the agent voice. Read PROVENANCE.md first; its guardrails override anything below.
 ---
 
 # voice-hooks (Jarvis Spoken Agent Reports)
@@ -33,12 +33,11 @@ python "$env:USERPROFILE\.vibe-voice\vibe-voice.py" --voice en-GB-RyanNeural
 
 ## Proactive Vibe Engineering Rule
 
-When Vibe Engineering is activated (see `SOUL.md`):
-1. Check `python "$env:USERPROFILE\.vibe-voice\vibe-voice.py" --status`.
-2. If Voice Mode is `off`, proactively ask the owner if they want Voice Mode turned on for this session.
-3. If Voice Mode is `on`, speak short 1-sentence completion and decision summaries at key milestones.
+This is a project-only, directly requested skill. Voice Mode stays off by default; installation does not enable it. When explicitly authorized for the current task, verify status and provenance before speaking. An existing ON state is not approval for network use or spending.
 
 ## Guardrails
+
+- Offline Windows SAPI is the default. Only after checking owner authorization and cleared text, select exactly one network provider via `VIBE_VOICE_PROVIDER=edge-tts|elevenlabs|openai` and `VIBE_VOICE_ALLOW_NETWORK=1`. Paid providers additionally require an approved budget and `VIBE_VOICE_ALLOW_PAID=1`. Existing API keys do not cause network speech. Do not automatically install Edge-TTS.
 
 - Keep spoken messages short (1 sentence, <= 25 words) — never read code blocks, stack traces, or file paths aloud.
 - Never speak secrets, API keys, tokens, or private customer data.

@@ -290,3 +290,18 @@ test('closeout distinguishes unverified scope from artifact-only work and execut
   assert.equal(ship.review.closeout.state, 'REVIEW_REQUIRED');
   assert.equal(ship.review.codeReview.status, 'NOT_EXECUTED');
 });
+
+test('desktop capabilities are provenance-linked, explicit-only project skills', () => {
+  const registry = JSON.parse(readFileSync('skills/workflows/registry.json', 'utf8'));
+  for (const id of ['opensky', 'voice-hooks', 'tars-media']) {
+    const entries = registry.standaloneSkills.filter((entry) => entry.id === id);
+    assert.equal(entries.length, 1);
+    const source = getSkillSource(id);
+    assert.equal(source.path, `skills/desktop/${id}/SKILL.md`);
+    assert.equal(source.activation, 'direct-only');
+    assert.equal(source.status, 'project-only');
+    assert.equal(source.workflow, undefined);
+    assert.ok(existsSync(source.provenance));
+    assert.ok(listWorkflows().every((workflow) => !listSkillSources(workflow.id).some((item) => item.id === id)));
+  }
+});

@@ -21,12 +21,9 @@ When you spot one:
 
 Vibe Engineering supports real-voice spoken reporting (`skills/desktop/voice-hooks/`).
 
-- **On Vibe activation:** Check whether Voice Mode is enabled (`~/.vibe-voice-mode`).
-  - If **OFF** and the user has local voice hooks installed, proactively ask once:
-    > *"Want me to turn on Voice Mode so I report out loud when tasks and agents finish?"*
-  - If **ON**, announce major completions, blockers, and human-approval gates in 1 crisp, natural spoken sentence (no robotic dumps, no code read aloud, no secrets ever spoken).
-- **Mid-session triggers:** If a task involves long builds, background subagents, desktop automation (OpenSky), or multi-step deploys and Voice Mode is OFF, proactively offer to switch it on.
-- **Two-way loop:** Pair **OpenSky** (`skills/desktop/opensky/`) for voice/text input + desktop hands with **Voice Hooks** (`skills/desktop/voice-hooks/`) for spoken agent completion reports.
+- **Voice Mode is optional, direct-only and off by default.** Ask once if spoken updates would help; never enable or speak merely because Vibe is activated or an existing local toggle is ON.
+- **Explicit use:** Check the Voice Hooks provenance and owner authorization before a spoken milestone. Use generic offline notifications; network audio requires explicit provider and text clearance, with separate paid authorization.
+- **Two-way loop:** OpenSky and Voice Hooks remain independently authorized project tools. Do not assume their installation, runtime availability, or access.
 
 ## 3. Show-Me Clarity & Anti-Slop
 
@@ -38,8 +35,8 @@ Vibe Engineering supports real-voice spoken reporting (`skills/desktop/voice-hoo
 
 - **One walkable filesystem:** `AGENTS.md → SOUL.md → ICMR.yaml → CONTEXT.md` → only the active stage/skill file.
 - **Any agent works:** Claude Code, Gemini, Antigravity, Codex, OpenCode, or future agents inherit the exact same Heart, Soul, Voice Mode, and House Law just by pointing at this repo.
-- **Locked Cascadia Octopus Routing (Phase 1):**
-  - **Top Layer (Order Givers):** Architect ("Dots") + Instinct + Surface Cockpit (OpenSky + Voice Hooks) + VisionClaw → all route through **Rainier Gateway (`.209:8645`)**.
-  - **Core Brain:** **Hermes (`graph.sqlite` + `/opt/cascadia/`)** + **Jarvis (`pauli-jarvis-demo`)** as Second Brain (`pi :5433` stays 100% air-gapped; `terabithia` is retired).
-  - **Execution Arms:** **CodeDen / Cedar (`:8443`)** for web/software code; **TARS / BARS (`skills/desktop/tars-media/`)** for Trail Mixx voice playlists (`:8080/bars`), AI music, YouTube faceless channels, video editing (CapCut/FFmpeg/PeakCut/HyperFrames), Yappyverse, GPU/Blender, Drive & optional GenFeed (`DRAFT_ONLY`).
+- **Cascadia Routing (role map; verify current deployment):**
+  - **Top Layer (Order Givers):** Architect ("Dots") + Instinct + Surface Cockpit (OpenSky + Voice Hooks) + VisionClaw → all route through **the approved gateway**.
+  - **Core Brain:** **Hermes** for orchestration and **Jarvis** for shared context; use the verified Terabithia route and keep Pi sealed.
+  - **Execution Arms:** **CodeDen / Cedar** for web/software code; **TARS / BARS (`skills/desktop/tars-media/`)** for Trail Mixx voice playlists, AI music, YouTube faceless channels, video editing (CapCut/FFmpeg/PeakCut/HyperFrames), Yappyverse, GPU/Blender, Drive & optional GenFeed (`DRAFT_ONLY`).
 - **Human stays sovereign:** Proactive means *noticing, advising, and preparing* — never silently bypassing human approval on destructive, financial, security, or production-release gates.

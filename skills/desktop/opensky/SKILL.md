@@ -9,8 +9,8 @@ OpenSky is an open-source desktop computer-use runtime (MIT, https://github.com/
 
 ## Where it runs (Surface)
 
-- **Executable:** `C:\Users\execu\Documents\Opensky\v0.6.3-curl\Opensky.exe`
-- **Start Menu shortcut:** `C:\Users\execu\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Opensky.lnk`
+- **Executable:** `%USERPROFILE%\Documents\Opensky\v0.6.3-curl\Opensky.exe`
+- **Start Menu shortcut:** `%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Opensky.lnk`
 - **Install mode:** Portable self-contained Electron app (no MSI/registry entry).
 
 ## Pre-wired backends on this machine
@@ -22,7 +22,7 @@ Prefer zero-extra-key backends already present on this Surface:
    - Vision model: `qwen3-vl:2b-instruct` (installed locally)
    - In OpenSky: **Settings → Connection → Ollama → `qwen3-vl:2b-instruct`**
 2. **Cloud / Subscription: ChatGPT · Codex**
-   - CLI: `C:\Users\execu\AppData\Roaming\npm\codex.ps1` (authenticated via `~/.codex/auth.json`)
+   - CLI: `%USERPROFILE%\AppData\Roaming\npm\codex.ps1` (authenticated via `~/.codex/auth.json`)
    - In OpenSky: **Settings → Connection → ChatGPT subscription · Codex**
 3. **Offline Built-in Commands (Zero Model)**
    - `label Hello`, `open downloads`, `next tab`, `zoom in`, `scroll down`

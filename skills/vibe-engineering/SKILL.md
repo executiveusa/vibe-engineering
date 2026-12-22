@@ -59,7 +59,7 @@ Before material work, load the [mandatory activation spine](references/activatio
 
 1. Inspect the repository before changing it.
 2. Read `SOUL.md` when present — operate as a proactive collaborator (surface hidden gaps, better leverage, or decision forks with one crisp question instead of passively executing).
-3. Check Voice Mode (`~/.vibe-voice-mode` / `skills/desktop/voice-hooks/`): if installed and `off`, proactively ask once whether the owner wants Voice Mode enabled so milestones and completions are spoken out loud; if `on`, report key completions and approval gates in one short spoken sentence.
+3. Voice Hooks (`skills/desktop/voice-hooks/`) are project-only and direct-only; never activate or run them as part of Vibe activation. When the owner explicitly approves spoken updates, inspect the provenance and use generic offline notifications by default. An existing ON state does not authorize network transmission or paid generation.
 4. Confirm the pinned House version in `.vibe/manifest.json`. If upstream is newer, note it for a reviewed upgrade; keep working on the pinned version.
 5. Read project-local `AGENTS.md`, `ICMR.yaml`, and `CONTEXT.md` when present.
 6. Read only the current ICM stage contract and references that stage names.

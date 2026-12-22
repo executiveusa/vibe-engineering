@@ -3,11 +3,9 @@
 Vibe Engineering Real-Voice Hook & TTS Runner (Windows/Cross-Platform)
 Inspired by IndyDevDan (disler/claude-code-hooks-mastery).
 
-Priority chain:
-  1. ElevenLabs (if ELEVENLABS_API_KEY set)
-  2. OpenAI TTS (if OPENAI_API_KEY set)
-  3. Microsoft Edge Neural TTS (edge-tts, free, real human voice - default en-GB-RyanNeural)
-  4. Windows System.Speech SAPI fallback (offline)
+Windows SAPI is the offline default. Network speech requires an explicitly selected
+provider and VIBE_VOICE_ALLOW_NETWORK=1; paid providers additionally require
+VIBE_VOICE_ALLOW_PAID=1. Never infer approval from installed keys.
 
 Always exits 0 in hook mode so audio issues never break agent runs.
 """
@@ -15,6 +13,7 @@ import argparse
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -42,9 +41,6 @@ def write_state(enabled: bool, voice: str):
 
 
 def find_edge_tts_cmd():
-    uvx = shutil.which("uvx") or str(HOME / "AppData/Local/hermes/bin/uvx.exe")
-    if uvx and pathlib.Path(uvx).exists():
-        return [uvx, "--from", "edge-tts", "edge-tts"]
     for c in [shutil.which("edge-tts"), str(HOME / "AppData/Local/hermes/hermes-agent/venv/Scripts/edge-tts.exe")]:
         if c and pathlib.Path(c).exists():
             return [c]
@@ -85,16 +81,28 @@ def play_audio(path: pathlib.Path):
     return False
 
 
+class NoVoiceRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def voice_open(request):
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoVoiceRedirect())
+    return opener.open(request, timeout=12)
+
+
 def speak_elevenlabs(text: str, out_mp3: pathlib.Path) -> bool:
     key = os.environ.get("ELEVENLABS_API_KEY")
     if not key:
         return False
     voice_id = os.environ.get("VIBE_ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb")  # George (British)
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", voice_id):
+        return False
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
     payload = json.dumps({"text": text, "model_id": "eleven_turbo_v2_5"}).encode("utf-8")
     req = urllib.request.Request(url, data=payload, headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
     try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with voice_open(req) as resp:
             out_mp3.write_bytes(resp.read())
         return play_audio(out_mp3)
     except Exception:
@@ -109,7 +117,7 @@ def speak_openai(text: str, out_mp3: pathlib.Path) -> bool:
     payload = json.dumps({"model": "gpt-4o-mini-tts", "voice": os.environ.get("VIBE_OPENAI_VOICE", "onyx"), "input": text}).encode("utf-8")
     req = urllib.request.Request(url, data=payload, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with voice_open(req) as resp:
             out_mp3.write_bytes(resp.read())
         return play_audio(out_mp3)
     except Exception:
@@ -173,20 +181,37 @@ def release_lock():
         pass
 
 
+def approved_provider():
+    provider = os.environ.get("VIBE_VOICE_PROVIDER", "windows-sapi")
+    if os.environ.get("VIBE_VOICE_ALLOW_NETWORK") != "1":
+        return "windows-sapi"
+    if provider == "edge-tts":
+        return provider if find_edge_tts_cmd() else "windows-sapi"
+    if os.environ.get("VIBE_VOICE_ALLOW_PAID") == "1":
+        if provider == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY"):
+            return provider
+        if provider == "openai" and os.environ.get("OPENAI_API_KEY"):
+            return provider
+    return "windows-sapi"
+
+
 def speak(text: str, voice: str) -> str:
     clean = " ".join(text.strip().split())[:240]
     if not clean:
         return "empty"
-    acquire_lock()
+    if not acquire_lock():
+        return "busy"
     try:
         with tempfile.TemporaryDirectory(prefix="vibe-voice-") as td:
             mp3 = pathlib.Path(td) / "speech.mp3"
-            if speak_elevenlabs(clean, mp3):
-                return "elevenlabs"
-            if speak_openai(clean, mp3):
-                return "openai"
-            if speak_edge_tts(clean, voice, mp3):
-                return f"edge-tts ({voice})"
+            provider = approved_provider()
+            # After one network attempt, fall back to offline speech only.
+            if provider == "elevenlabs" and speak_elevenlabs(clean, mp3):
+                return provider
+            if provider == "openai" and speak_openai(clean, mp3):
+                return provider
+            if provider == "edge-tts" and speak_edge_tts(clean, voice, mp3):
+                return provider
             if speak_sapi(clean):
                 return "windows-sapi"
             return "none"
@@ -201,9 +226,6 @@ def message_for_hook(event: str, payload: dict) -> str:
     if ev == "subagentstop":
         return "Subagent finished its run."
     if ev in ("notification", "permissionrequest"):
-        msg = str(payload.get("message") or "").strip()
-        if msg and len(msg) <= 100 and not any(s in msg.lower() for s in ("key", "token", "secret", "password")):
-            return f"Heads up, Bambu. {msg}"
         return "Heads up, Bambu. Your agent needs your input."
     return "Agent update ready."
 
@@ -238,12 +260,7 @@ def main():
         return 0
 
     if args.status:
-        engine = (
-            "elevenlabs" if os.environ.get("ELEVENLABS_API_KEY")
-            else "openai" if os.environ.get("OPENAI_API_KEY")
-            else f"edge-tts ({state['voice']})" if find_edge_tts_cmd()
-            else "windows-sapi"
-        )
+        engine = approved_provider()
         print(json.dumps({
             "voice_mode": "on" if state["enabled"] else "off",
             "voice": state["voice"],
