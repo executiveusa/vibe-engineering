@@ -815,6 +815,17 @@
   },
   "localSkills": [
     {
+      "id": "spatial-audio",
+      "title": "Spatial Audio Studio",
+      "workflow": "w8-media-gen",
+      "when": "When a requested film, VR or game needs local spatial sound exports or object stems. No automatic execution or paid calls.",
+      "path": "skills/video/spatial-audio/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand",
+      "provenance": "skills/video/spatial-audio/PROVENANCE.md"
+    },
+    {
       "id": "token-efficiency",
       "title": "Token efficiency",
       "workflow": "w1-intake-to-spec",
@@ -1369,7 +1380,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 68,
+    "inRepositorySkills": 69,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."

@@ -10,6 +10,8 @@ Load order: this file only. Open a step's source only when you reach that step.
 2. Generate and record the prompt, engine, and cost. Source: bring your own.
 3. Optional: cut a long video into captioned vertical clips. Source: repo: skills/video/peakcut (a pointer note; read skills/video/peakcut/PROVENANCE.md first). Output stays a private preview until the owner says yes; nothing is posted.
 
+For a requested spatial sound scene, use [Spatial Audio Studio](../../video/spatial-audio/SKILL.md). It is optional and local; no automatic rendering or VR publication.
+
 ## Gate
 
 Record cost before generating. Keep outputs out of the skills folder.
