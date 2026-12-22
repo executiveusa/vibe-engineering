@@ -1378,7 +1378,7 @@
     {
       "id": "socratic-tutor",
       "title": "Personal Socratic tutor",
-      "when": "Only for explicitly requested tutoring, quizzing or mastery. Verify system-specific source facts, keep state private, and do not quiz ordinary requests.",
+      "when": "Only for explicitly requested tutoring, quizzing or mastery. Combine Socratic questioning, Show Me, ELI5 and low-friction pacing; verify sources, keep progress private, and never quiz ordinary requests.",
       "path": "skills/socratic-tutor/SKILL.md",
       "kind": "in-repository",
       "status": "project-only",

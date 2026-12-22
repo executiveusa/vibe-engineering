@@ -29,4 +29,4 @@ For a requested music lookup, use [Sample Lookup](../music/sample-lookup/SKILL.m
 
 HumanLayer agent-loop skills (MIT, adopted Dec 10, 2026) live in [humanlayer/](humanlayer/) - standalone and excluded from workflow routing. Exact skill lookup can find their paths; read their PROVENANCE.md before opening one.
 
-For explicitly requested tutoring or mastery, use [Personal Socratic tutor](../socratic-tutor/SKILL.md). This standalone skill uses a diagnostic, an earned level map, and a final assessment; it never replaces ordinary answers or execution.
+For explicitly requested tutoring or mastery, use [Personal Socratic tutor](../socratic-tutor/SKILL.md). This standalone skill combines Socratic questioning, Show Me visuals, ELI5 explanations and ADHD-friendly pacing with an earned level map; it never replaces ordinary answers or execution.

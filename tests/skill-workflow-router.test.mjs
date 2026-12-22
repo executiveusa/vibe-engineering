@@ -304,3 +304,25 @@ test('personal tutor is opt-in, has pinned upstream provenance and is not a work
     assert.equal(listSkillSources(workflow.id).some((item) => item.id === tutor.id), false);
   }
 });
+
+test('tutor composes four pinned methods without installing competing skills or leaking answers', () => {
+  const tutor = readFileSync('skills/socratic-tutor/SKILL.md', 'utf8');
+  const provenance = readFileSync('skills/socratic-tutor/PROVENANCE.md', 'utf8');
+  for (const path of [
+    'skills/workflows/humanlayer/show-me/SKILL.md',
+    'skills/socratic-tutor/references/eli5/UPSTREAM.md',
+    'skills/socratic-tutor/references/eli5/LICENSE',
+    'skills/socratic-tutor/references/i-have-adhd/UPSTREAM.md',
+    'skills/socratic-tutor/references/i-have-adhd/LICENSE',
+    'skills/socratic-tutor/references/LESSON-EXAMPLE.md',
+  ]) assert.ok(existsSync(path), path);
+  assert.match(tutor, /One teaching loop, four complementary skills/);
+  assert.match(tutor, /ask exactly one concrete question and stop/i);
+  assert.match(tutor, /no answer-first rule during a diagnostic or assessment/i);
+  assert.match(tutor, /not a diagnosis/i);
+  assert.match(tutor, /never commit personal learning history/i);
+  assert.match(provenance, /a766623b062331fdde53467001379b4ddf3acc2f/);
+  assert.match(provenance, /658a9d0ff51e087300d864d8fa3569426337f997/);
+  assert.equal(getSkillSource('socratic-tutor').activation, 'direct-only');
+  assert.equal(getSkillSource('adhd').status, 'reference');
+});
