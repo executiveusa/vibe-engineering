@@ -31,6 +31,7 @@ This repository is the Client Zero implementation of Vibe Engineering: public st
 | Understand the current House method | `skills/vibe-engineering/SKILL.md` |
 | Understand global generated-project law | `factory/icm/template/shared/VIBE_HOUSE_STANDARD.md` |
 | Understand Heart & Soul design doctrine | `factory/icm/template/shared/HEART_AND_SOUL_STANDARD.md` |
+| Join or resume Cascadia work | `docs/architecture/CASCADIA-OPERATING-TOPOLOGY.md` (role, receipt and private overlay) |
 | Understand House architecture | `docs/architecture/VIBE-HOUSE-ARCHITECTURE.md`, `ARCHITECTURE.md` |
 | Design, build or launch a website, app or brand (any project) | `skills/workflows/INDEX.md`, then Vibe design (`skills/workflows/w5-web-design/WORKFLOW.md`) |
 | Build a sales funnel landing page with guided follow-up | [Sales funnel preset](factory/icm/README.md#sales-funnel-preset), then W5 design for the page |
