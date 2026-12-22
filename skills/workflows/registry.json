@@ -1369,7 +1369,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 68,
+    "inRepositorySkills": 71,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
@@ -1518,6 +1518,36 @@
       "status": "active",
       "activation": "direct-only",
       "provenance": "skills/voicestudio/PROVENANCE.md"
+    },
+    {
+      "id": "opensky",
+      "title": "OpenSky local desktop control",
+      "when": "Only for explicitly requested owner-authorized desktop control or read-only local checks; do not imply runtime access or elevate privileges.",
+      "path": "skills/desktop/opensky/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/desktop/opensky/PROVENANCE.md"
+    },
+    {
+      "id": "voice-hooks",
+      "title": "Optional agent voice hooks",
+      "when": "Only for explicitly requested spoken notifications; review hook installation, approved text, provider and budget first; do not enable automatically.",
+      "path": "skills/desktop/voice-hooks/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/desktop/voice-hooks/PROVENANCE.md"
+    },
+    {
+      "id": "tars-media",
+      "title": "TARS / BARS media orchestration",
+      "when": "Only for explicitly requested media work in the authorized BARS workspace; verify local route, ownership, rights and budget before actions.",
+      "path": "skills/desktop/tars-media/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/desktop/tars-media/PROVENANCE.md"
     }
   ]
 }
