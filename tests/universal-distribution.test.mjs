@@ -47,6 +47,8 @@ test('installs the canonical filesystem entry, global House law, and agent adapt
     assert.match(context, /VIBE_HOUSE_STANDARD\.md/);
     assert.match(houseStandard, /Layer 3 global operating doctrine/);
     assert.match(houseStandard, /BUILT ≠ VERIFIED/);
+    assert.match(houseStandard, /Search existing capabilities and maintained open-source solutions first/);
+    assert.match(houseStandard, /Proactively adopt a tested fit within authorized scope/);
     assert.match(houseStandard, /HEART_AND_SOUL_STANDARD\.md/);
     assert.match(claude, /VIBE_HOUSE_STANDARD\.md/);
     assert.match(codex, /VIBE_HOUSE_STANDARD\.md/);
@@ -84,6 +86,9 @@ test('installs portable skills under the Vibe namespace with one house router', 
     const proofSkill = await readFile(path.join(root, '.vibe/skills/proof/SKILL.md'), 'utf8');
     const houseStandard = await readFile(path.join(root, '.vibe/VIBE_HOUSE_STANDARD.md'), 'utf8');
     assert.match(houseSkill, /canonical router/i);
+    assert.match(houseSkill, /Open-source-first rule/);
+    assert.match(houseSkill, /adopt it proactively/);
+    assert.match(houseSkill, /unapproved spending/);
     assert.match(houseSkill, /INTENT → SPEC → PLAN → BUILD → PROOF → COUNCIL → JUDGE → SHIP → OPERATE/);
     assert.match(houseStandard, /One architecture/);
     assert.match(proofSkill, /proof/i);

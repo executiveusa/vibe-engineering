@@ -869,6 +869,16 @@
       "activation": "on-demand"
     },
     {
+      "id": "growth-intelligence",
+      "title": "Growth Intelligence",
+      "workflow": "w1-intake-to-spec",
+      "when": "When a client needs buyer intent, three evidence-led creative proposals, or a read-only advertising and attribution rehearsal; no live ads or enrichment.",
+      "path": "skills/growth-intelligence/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand"
+    },
+    {
       "id": "contagious-campaign-director",
       "title": "Contagious Campaign Director",
       "workflow": "w1-intake-to-spec",
@@ -1369,7 +1379,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 68,
+    "inRepositorySkills": 69,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
