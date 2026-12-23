@@ -118,3 +118,40 @@ test('protects positive scoped CRM intent despite platform zero; never claims in
   assert.equal(plan.intentEvidence.basis,'aggregate-scoped-fixture-not-individual-prediction');
   assert.equal(plan.intentEvidence.settledPayments,1);
 });
+
+test('cross-campaign rule uses exact same creative and strictly over 3x CAC while protecting conversion and grace',()=>{
+  const x=makeInput();
+  x.ads[0].spendCents=16000;
+  const other={...x.ads[0],id:'ad-3',campaignId:'camp-2',spendCents:15000};
+  x.ads.push(other);
+  assert.equal(buildGrowthFixture(x).plan.pauseProposals[0].reason,'ZERO_CONVERSION_CREATIVE_OVER_3X_CAC_ACROSS_CAMPAIGNS');
+  assert.equal(buildGrowthFixture(x).plan.budgetReview.sampleSpendCents,37000);
+  other.spendCents=14000;
+  assert.equal(buildGrowthFixture(x).plan.pauseProposals.length,0);
+  other.spendCents=15000;
+  other.conversions=1;
+  assert.equal(buildGrowthFixture(x).plan.pauseProposals.length,0);
+  other.conversions=0;
+  other.startAt='2026-12-18T12:00:00.000Z';
+  assert.equal(buildGrowthFixture(x).plan.pauseProposals.length,0);
+  other.startAt=x.ads[0].startAt;
+  other.attributionSettled=false;
+  assert.equal(buildGrowthFixture(x).plan.pauseProposals.length,0);
+  other.attributionSettled=true;
+  other.creativeId='different-exact-creative';
+  assert.equal(buildGrowthFixture(x).plan.pauseProposals.length,0);
+});
+
+test('hourly Google exact negative triage is distinct from Meta, respects ambiguity and AI Max two-week window',()=>{
+  const x=makeInput();
+  assert.equal(buildGrowthFixture(x).plan.googleReview.cadence,'hourly-read-only');
+  assert.equal(buildGrowthFixture(x).plan.negativeProposals.length,1);
+  x.searchTerms[0].intentScore=6;
+  assert.equal(buildGrowthFixture(x).plan.negativeProposals.length,0);
+  x.searchTerms[0].intentScore=1;
+  x.googleSearch.aiMaxEnabledAt='2026-12-18T00:00:00.000Z';
+  assert.equal(buildGrowthFixture(x).plan.negativeProposals.length,0);
+  x.googleSearch.aiMaxEnabledAt='2026-12-01T00:00:00.000Z';
+  x.searchTerms[0].campaignId='camp-1';
+  assert.throws(()=>buildGrowthFixture(x));
+});

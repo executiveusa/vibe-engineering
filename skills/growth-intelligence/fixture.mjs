@@ -83,8 +83,8 @@ function attribution(events, scope, angleIds, currency, now) {
 }
 
 export function buildGrowthFixture(input) {
-  only(input, ['mode','principal','membership','task','account','signals','approvedClaims','destination','angles','policy','ads','searchTerms','events','campaignBudget','review']);
-  const { mode, principal: scope, membership, task, account, signals, approvedClaims, destination, angles, policy, ads, searchTerms, events, campaignBudget, review } = input;
+  only(input, ['mode','principal','membership','task','account','signals','approvedClaims','destination','angles','policy','ads','searchTerms','events','campaignBudget','googleSearch','review']);
+  const { mode, principal: scope, membership, task, account, signals, approvedClaims, destination, angles, policy, ads, searchTerms, events, campaignBudget, googleSearch, review } = input;
   assert(mode === 'fixture', 'only synthetic fixture mode is implemented');
   only(scope, ['tenantId','clientId','actorId','sandboxId','role']);
   assert([scope.tenantId,scope.clientId,scope.actorId,scope.sandboxId].every(token) && scope.role === 'worker','worker scope required');
@@ -147,39 +147,73 @@ export function buildGrowthFixture(input) {
   // It is not a claim that a particular ad converted, nor that a prospect is identifiable.
   const protectedAngles = new Set(events.map(event=>event.angleId));
   const adMap = distinct(collection(ads,200,'ads'),'id','ad');
-  const pauseCandidates = [], pauseHolds = [], campaigns = new Set();
+  const pauseCandidates = [], pauseHolds = [], campaigns = new Set(), creativeGroups = new Map();
   for (const ad of adMap.values()) {
-    only(ad,['tenantId','clientId','id','campaignId','angleId','startAt','observedAt','impressions','spendCents','conversions','status']);
-    assert(sameScope(ad,scope) && token(ad.campaignId) && angleMap.has(ad.angleId) && [ad.impressions,ad.spendCents,ad.conversions].every(integer) && ['active','paused'].includes(ad.status), 'invalid scoped ad evidence');
+    only(ad,['tenantId','clientId','id','campaignId','creativeId','angleId','startAt','observedAt','impressions','spendCents','conversions','status','conversionEvent','currency','attributionSettled']);
+    assert(sameScope(ad,scope) && token(ad.campaignId) && token(ad.creativeId) && angleMap.has(ad.angleId) &&
+      ad.conversionEvent === campaignBudget.optimizationEvent && ad.currency === policy.currency &&
+      typeof ad.attributionSettled === 'boolean' && [ad.impressions,ad.spendCents,ad.conversions].every(integer) &&
+      ['active','paused'].includes(ad.status), 'invalid scoped comparable ad evidence');
     campaigns.add(ad.campaignId);
-    const age = futureAge(ad.startAt, now), lag = futureAge(ad.observedAt, now);
+    futureAge(ad.startAt, now); futureAge(ad.observedAt, now);
     assert(timestamp(ad.startAt) <= timestamp(ad.observedAt), 'ad observation precedes start');
-    const reason = ad.status !== 'active' ? 'NOT_ACTIVE' : ad.conversions > 0 ? 'PRESERVE_CONVERTER' : protectedAngles.has(ad.angleId) ? 'RECONCILE_ATTRIBUTED_INTENT' : lag > policy.maxMetricAgeHours*HOUR ? 'STALE_METRICS' : age < policy.graceDays*DAY ? 'GRACE_PERIOD' : ad.impressions < policy.minImpressions ? 'INSUFFICIENT_SAMPLE' : ad.spendCents < policy.targetCacCents * 2 ? 'BELOW_LOSS_THRESHOLD' : null;
-    if (reason) pauseHolds.push({adId:ad.id,reason});
-    else pauseCandidates.push({adId:ad.id,campaignId:ad.campaignId,reason:'ZERO_CONVERSION_SPEND_AT_LEAST_2X_CAC',spendCents:ad.spendCents});
+    const group = creativeGroups.get(ad.creativeId) ?? [];
+    assert(group.every(other=>other.angleId===ad.angleId), 'creative identity conflicts with mapped angle');
+    group.push(ad); creativeGroups.set(ad.creativeId,group);
   }
-  assert(campaigns.size === 1 && campaigns.has(campaignBudget.campaignId), 'single campaign budget scope required');
-  const sampleSpendCents = [...adMap.values()].reduce((sum, ad)=>sum+ad.spendCents,0);
+  const eligibleObservation = ad => futureAge(ad.observedAt,now) <= policy.maxMetricAgeHours*HOUR &&
+    timestamp(ad.observedAt)-timestamp(ad.startAt) >= policy.graceDays*DAY && ad.attributionSettled &&
+    ad.impressions >= policy.minImpressions;
+  for (const ad of adMap.values()) {
+    const group = creativeGroups.get(ad.creativeId);
+    const scopeCampaigns = new Set(group.map(row=>row.campaignId));
+    const crossSpend = group.reduce((sum,row)=>sum+row.spendCents,0);
+    const crossEligible = scopeCampaigns.size >= 2 && group.every(eligibleObservation) &&
+      crossSpend > policy.targetCacCents*3;
+    const reason = ad.status !== 'active' ? 'NOT_ACTIVE' :
+      group.some(row=>row.conversions>0) ? 'PRESERVE_CONVERTER' :
+      protectedAngles.has(ad.angleId) ? 'RECONCILE_ATTRIBUTED_INTENT' :
+      group.some(row=>futureAge(row.observedAt,now)>policy.maxMetricAgeHours*HOUR) ? 'STALE_METRICS' :
+      timestamp(ad.observedAt)-timestamp(ad.startAt)<policy.graceDays*DAY ? 'GRACE_PERIOD' :
+      group.some(row=>!row.attributionSettled) ? 'ATTRIBUTION_PENDING' :
+      ad.impressions<policy.minImpressions ? 'INSUFFICIENT_SAMPLE' :
+      ad.spendCents < policy.targetCacCents*2 && !crossEligible ? 'BELOW_LOSS_THRESHOLD' : null;
+    const daysObserved = (timestamp(ad.observedAt)-timestamp(ad.startAt))/DAY;
+    if(reason) pauseHolds.push({adId:ad.id,reason,daysObserved,graceDaysRemaining:Math.max(0,Math.ceil(policy.graceDays-daysObserved)),spendCents:ad.spendCents});
+    else pauseCandidates.push({adId:ad.id,campaignId:ad.campaignId,creativeId:ad.creativeId,
+      reason:ad.spendCents>=policy.targetCacCents*2?'ZERO_CONVERSION_SPEND_AT_LEAST_2X_CAC':'ZERO_CONVERSION_CREATIVE_OVER_3X_CAC_ACROSS_CAMPAIGNS',
+      spendCents:ad.spendCents,crossCampaignSpendCents:crossSpend});
+  }
+  assert(campaigns.has(campaignBudget.campaignId), 'planned campaign budget scope required');
+  const sampleSpendCents = [...adMap.values()].filter(ad=>ad.campaignId===campaignBudget.campaignId).reduce((sum,ad)=>sum+ad.spendCents,0);
   assert(Number.isSafeInteger(sampleSpendCents), 'sample spend overflow');
   const budgetRecommendation = sampleSpendCents >= campaignBudget.hypotheticalCeilingCents ? 'HOLD_CEILING_REACHED' :
     campaignBudget.mode === 'campaign_budget' ? 'NATIVE_ALLOCATION_REVIEW_ONLY' : 'SINGLE_AD_SET_REVIEW_ONLY';
+  // This is a conservative capacity illustration, not an allocation or a prediction.
+  const illustrativeTestSlots = Math.floor(campaignBudget.hypotheticalCeilingCents/(2*policy.targetCacCents));
   pauseCandidates.sort((a,b)=>b.spendCents-a.spendCents||a.adId.localeCompare(b.adId,'en'));
   for (const row of pauseCandidates.slice(policy.maxPauseProposals)) pauseHolds.push({adId:row.adId,reason:'PROPOSAL_CAP'});
+  only(googleSearch,['campaignId','aiMaxEnabledAt','optimizationEvent','intentCutoff']);
+  assert(token(googleSearch.campaignId) && !campaigns.has(googleSearch.campaignId) &&
+    googleSearch.optimizationEvent==='qualified_lead' && Number.isInteger(googleSearch.intentCutoff) &&
+    googleSearch.intentCutoff>=1 && googleSearch.intentCutoff<=3, 'distinct Google campaign and conservative intent cutoff required');
+  if(googleSearch.aiMaxEnabledAt!==null) futureAge(googleSearch.aiMaxEnabledAt,now);
   const negatives = [], negativeHolds = [], termRules = new Map();
   for (const row of collection(searchTerms,200,'search terms')) {
-    only(row,['tenantId','clientId','campaignId','term','classification','observedAt','impressions','conversions','rationale']);
-    assert(sameScope(row,scope) && campaigns.has(row.campaignId) && text(row.term) && text(row.rationale) && ['irrelevant','relevant','unknown'].includes(row.classification) && integer(row.impressions) && integer(row.conversions), 'invalid scoped search evidence');
+    only(row,['tenantId','clientId','campaignId','term','classification','intentScore','observedAt','impressions','conversions','rationale']);
+    assert(sameScope(row,scope) && row.campaignId===googleSearch.campaignId && text(row.term) && text(row.rationale) && ['irrelevant','relevant','unknown'].includes(row.classification) && integer(row.impressions) && integer(row.conversions) && Number.isInteger(row.intentScore) && row.intentScore>=1 && row.intentScore<=10, 'invalid scoped search evidence');
     const term = lower(row.term);
     const lag = futureAge(row.observedAt,now);
     const key = canonical([row.campaignId,term]);
     if (termRules.has(key)) { assert(termRules.get(key) === digest(row), 'conflicting search-term evidence'); continue; }
     termRules.set(key,digest(row));
     const reason = row.conversions > 0 ? 'PRESERVE_CONVERTER' : lag > policy.maxMetricAgeHours*HOUR ? 'STALE_METRICS' : row.impressions === 0 ? 'NO_SAMPLE' :
-      row.classification !== 'irrelevant' ? 'NOT_EXPLICITLY_IRRELEVANT' :
+      googleSearch.aiMaxEnabledAt!==null && timestamp(row.observedAt)-timestamp(googleSearch.aiMaxEnabledAt)<14*DAY ? 'AI_MAX_LEARNING_WINDOW' :
+      row.classification !== 'irrelevant' || row.intentScore>googleSearch.intentCutoff ? 'NOT_EXPLICITLY_IRRELEVANT' :
       protectedNormalized.some(p=>term.includes(p)||p.includes(term)) ? 'PROTECTED_TERM' :
       !/^[a-z0-9 ]{1,80}$/.test(term) || term.split(' ').length>10 ? 'UNSAFE_OR_UNSUPPORTED_TERM' : null;
     if (reason) negativeHolds.push({campaignId:row.campaignId,term,reason});
-    else negatives.push({campaignId:row.campaignId,term,matchType:'exact',reason:row.rationale});
+    else negatives.push({campaignId:row.campaignId,term,matchType:'exact',intentScore:row.intentScore,reason:row.rationale});
   }
   negatives.sort((a,b)=>a.campaignId.localeCompare(b.campaignId,'en')||a.term.localeCompare(b.term,'en'));
   for (const row of negatives.slice(policy.maxNegativeProposals)) negativeHolds.push({campaignId:row.campaignId,term:row.term,reason:'PROPOSAL_CAP'});
@@ -195,8 +229,8 @@ export function buildGrowthFixture(input) {
     mode:'fixture', status:review ? 'REVIEWED_FIXTURE' : 'PENDING_REVIEW', execution:'NOT_EXECUTED', liveAllowed:false, spendCents:0, digest:fingerprint,
     receipt:{tenantId:scope.tenantId,clientId:scope.clientId,actorId:scope.actorId,sandboxId:scope.sandboxId,taskId:task.taskId,runId:task.runId,beadId:task.beadId,observedAt:task.observedAt,reviewerId:review?.actorId??null,source:'synthetic-fixture',nextAction:'HOLD_LIVE'},
     plan:{account:account.domain,destination,angles:angles.map(a=>({...a,intentHypothesis:intentByStage[a.journeyStage],approvedFact:claims.get(a.claimId).statement})),
-      budgetReview:{...campaignBudget, sampleSpendCents, sampleOnly:true, recommendation:budgetRecommendation, execution:'NOT_EXECUTED', observedCurrency:policy.currency},
+      budgetReview:{...campaignBudget, sampleSpendCents, sampleOnly:true, illustrativeTestSlots, recommendation:budgetRecommendation, execution:'NOT_EXECUTED', observedCurrency:policy.currency},
       intentEvidence:{basis:'aggregate-scoped-fixture-not-individual-prediction', qualifiedLeads:measured.qualifiedLeads, acceptedDeals:measured.acceptedDeals, settledPayments:measured.settledPayments, protectionAngleIds:[...protectedAngles].sort()},
-      pauseProposals:pauseCandidates.slice(0,policy.maxPauseProposals),pauseHolds,negativeProposals:negatives.slice(0,policy.maxNegativeProposals),negativeHolds,attribution:measured}
+      pauseReview:{cadence:'daily-review-only',graceDays:policy.graceDays,perAdThresholdMultiple:2,crossCampaignThresholdMultiple:3,protectConverters:true,neverAutoApply:true}, googleReview:{cadence:'hourly-read-only',campaignId:googleSearch.campaignId,intentCutoff:googleSearch.intentCutoff,matchType:'exact',neverAutoApply:true},pauseProposals:pauseCandidates.slice(0,policy.maxPauseProposals),pauseHolds,negativeProposals:negatives.slice(0,policy.maxNegativeProposals),negativeHolds,attribution:measured}
   };
 }

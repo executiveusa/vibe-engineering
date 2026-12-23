@@ -17,14 +17,15 @@ export function makeInput() {
       { id: 'angle-3', journeyStage: 'decision', title: 'Request a quote', signalId: 's1', claimId: 'c1' },
     ],
     campaignBudget: { platform: 'meta', campaignId: 'camp-1', mode: 'campaign_budget', hypotheticalCeilingCents: 50000, optimizationEvent: 'qualified_lead', autoIncrease: false },
+    googleSearch: { campaignId: 'google-camp-1', aiMaxEnabledAt: '2026-12-01T12:00:00.000Z', optimizationEvent: 'qualified_lead', intentCutoff: 3 },
     policy: { graceDays: 14, targetCacCents: 10000, maxMetricAgeHours: 24, minImpressions: 1000, maxPauseProposals: 2, maxNegativeProposals: 2, protectedTerms: ['brand x', 'painting estimate'], currency: 'USD' },
     ads: [
-      scoped({ id: 'ad-1', campaignId: 'camp-1', angleId: 'angle-1', startAt: '2026-12-01T12:00:00.000Z', observedAt: '2026-12-22T11:00:00.000Z', impressions: 2000, spendCents: 21000, conversions: 0, status: 'active' }),
-      scoped({ id: 'ad-2', campaignId: 'camp-1', angleId: 'angle-2', startAt: '2026-12-01T12:00:00.000Z', observedAt: '2026-12-22T11:00:00.000Z', impressions: 2000, spendCents: 21000, conversions: 1, status: 'active' }),
+      scoped({ id: 'ad-1', campaignId: 'camp-1', creativeId: 'creative-a', angleId: 'angle-1', conversionEvent:'qualified_lead', currency:'USD', attributionSettled:true, startAt: '2026-12-01T12:00:00.000Z', observedAt: '2026-12-22T11:00:00.000Z', impressions: 2000, spendCents: 21000, conversions: 0, status: 'active' }),
+      scoped({ id: 'ad-2', campaignId: 'camp-1', creativeId: 'creative-b', angleId: 'angle-2', conversionEvent:'qualified_lead', currency:'USD', attributionSettled:true, startAt: '2026-12-01T12:00:00.000Z', observedAt: '2026-12-22T11:00:00.000Z', impressions: 2000, spendCents: 21000, conversions: 1, status: 'active' }),
     ],
     searchTerms: [
-      scoped({ campaignId: 'camp-1', term: 'free wall palette', classification: 'irrelevant', observedAt: '2026-12-22T11:00:00.000Z', impressions: 10, conversions: 0, rationale: 'Fixture unrelated to paid painting' }),
-      scoped({ campaignId: 'camp-1', term: 'brand x', classification: 'irrelevant', observedAt: '2026-12-22T11:00:00.000Z', impressions: 10, conversions: 0, rationale: 'Fixture conflicting classification' }),
+      scoped({ campaignId: 'google-camp-1', term: 'free wall palette', classification: 'irrelevant', intentScore: 1, observedAt: '2026-12-22T11:00:00.000Z', impressions: 10, conversions: 0, rationale: 'Fixture unrelated to paid painting' }),
+      scoped({ campaignId: 'google-camp-1', term: 'brand x', classification: 'irrelevant', intentScore: 1, observedAt: '2026-12-22T11:00:00.000Z', impressions: 10, conversions: 0, rationale: 'Fixture conflicting classification' }),
     ],
     events: [
       scoped({ id: 'ev-1', kind: 'qualified_lead', leadId: 'lead-1', dealId: null, paymentId: null, angleId: 'angle-2', amountCents: 0, currency: 'USD', observedAt: '2026-12-19T12:00:00.000Z' }),
