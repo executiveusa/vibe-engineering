@@ -26,7 +26,7 @@ Canonical lifecycle and its compatible physical ICM stage folders: see `_config/
 
 This repository is the upstream. Downstream projects should inspect the current House Skill before material work when upstream is reachable.
 
-Upstream owns the general House method. A downstream project owns its project-specific facts, owner decisions, credentials boundaries, product requirements, evidence, and intentional deviations. Reconcile by intent; never overwrite project law blindly.
+Upstream owns the general House method. A downstream project owns its project-specific facts, owner decisions, credentials boundaries, product requirements, evidence, and intentional deviations. Reconcile by intent; never overwrite project law blindly. All solution selection follows the House Skill's Open-source-first rule: inspect and reuse existing capabilities, search open-source upstreams, prove fit and rights, and adopt within authorization before considering paid or bespoke alternatives.
 
 ## Universal filesystem law
 

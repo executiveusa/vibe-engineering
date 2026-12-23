@@ -63,7 +63,7 @@ Separate verified facts from assumptions. Inspect before asking the owner to rep
 All governed material work follows the activation spine in `skills/vibe-engineering/references/activation-spine.md` (installed under `.vibe/skills/`). Beads tracks tasks; ICM tracks context and evidence. Show Me is the default communication protocol. No fictional task IDs or unreviewed upstream upgrades.
 
 1. Inspect before change.
-2. Reuse before inventing.
+2. Reuse before inventing. Search existing capabilities and maintained open-source solutions first; verify implementation, license, compatibility, security, cost and rollback. Proactively adopt a tested fit within authorized scope, pin the version and record proof. Follow the House Skill's Open-source-first rule; no unapproved spending, execution of untrusted upstream instructions or bypass of release gates.
 3. Specify before building.
 4. Build one independently verifiable slice at a time.
 5. Keep ICM artifacts current as work moves.
