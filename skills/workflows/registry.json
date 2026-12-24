@@ -1369,7 +1369,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 68,
+    "inRepositorySkills": 69,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
@@ -1518,6 +1518,20 @@
       "status": "active",
       "activation": "direct-only",
       "provenance": "skills/voicestudio/PROVENANCE.md"
+    },
+    {
+      "id": "ecc-harness-optimization",
+      "aliases": [
+        "ecc",
+        "everything-claude-code"
+      ],
+      "title": "ECC harness optimization",
+      "when": "Explicit ECC or agent harness improvement request: context retrieval, tool recovery, controlled agent comparison or project-local lessons.",
+      "path": "skills/ecc-harness-optimization/SKILL.md",
+      "kind": "in-repository",
+      "status": "project-only",
+      "activation": "direct-only",
+      "provenance": "skills/ecc-harness-optimization/PROVENANCE.md"
     }
   ]
 }
