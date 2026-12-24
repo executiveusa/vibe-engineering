@@ -290,3 +290,17 @@ test('closeout distinguishes unverified scope from artifact-only work and execut
   assert.equal(ship.review.closeout.state, 'REVIEW_REQUIRED');
   assert.equal(ship.review.codeReview.status, 'NOT_EXECUTED');
 });
+
+test('ECC resolves by exact lookup only and cannot activate a parallel workflow', () => {
+  const source = getSkillSource('ecc');
+  assert.equal(source.id, 'ecc-harness-optimization');
+  assert.equal(source.nextRead, 'skills/ecc-harness-optimization/SKILL.md');
+  assert.equal(source.activation, 'direct-only');
+  assert.equal(source.workflow, undefined);
+  assert.equal(getSkillSource('everything-claude-code').id, source.id);
+  assert.ok(existsSync(source.provenance));
+  assert.ok(existsSync('skills/ecc-harness-optimization/LICENSE'));
+  assert.match(readFileSync(source.provenance, 'utf8'), /88e768f5966094ce7ee163d205ce61c0a566ae31/);
+  for (const workflow of listWorkflows()) assert.ok(!listSkillSources(workflow.id).some((s) => s.id === source.id));
+  assert.ok(!routeWorkflow({ request: 'Build a booking page', icmStage: 'BUILD' }).availableLocalSkills.some((s) => s.id === source.id));
+});

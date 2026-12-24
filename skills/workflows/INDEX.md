@@ -28,3 +28,5 @@ Video skills live together in one area: [skills/video](../video/) (owner order, 
 For a requested music lookup, use [Sample Lookup](../music/sample-lookup/SKILL.md). It uses MusicBrainz and Discogs; WhoSampled stays off without written permission.
 
 HumanLayer agent-loop skills (MIT, adopted Dec 10, 2026) live in [humanlayer/](humanlayer/) - standalone and excluded from workflow routing. Exact skill lookup can find their paths; read their PROVENANCE.md before opening one.
+
+For an explicit ECC or agent harness optimization request, use [ECC harness optimization](../ecc-harness-optimization/SKILL.md) on demand; no separate runtime or automatic hook. Read its pinned provenance before using the upstream references.
