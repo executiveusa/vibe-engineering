@@ -15,6 +15,8 @@ Paths and the verdict format: `skills/scroll-world/_shared/runs.md`.
 - Reference (Layers or Hybrid): `skills/scroll-world/vendor/scroll-craft/references/taste.md`
 - Reference (Layers or Hybrid): `skills/scroll-world/vendor/scroll-craft/references/hero-depth.md` (sections "Choreograph restrained motion" and "Art-direct mobile separately")
 - Reference (World only): `skills/scroll-world/vendor/scroll-world/references/scrub-engine.js` (its usage header) and `skills/scroll-world/vendor/scroll-world/references/index-template.html`
+- Reference (only when the score has a filmed subject scrubbed by scroll): `skills/scroll-world/_shared/walker.md`
+- Reference (only when the brief asks for a story in chapters that load on scroll): `skills/scroll-world/_shared/story-scroll.md`
 
 Do NOT load: the Gemini notes, the generator scripts, other runs.
 

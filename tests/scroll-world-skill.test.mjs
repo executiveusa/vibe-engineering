@@ -114,3 +114,12 @@ test('every vendored ScrollCraft reference is routed from at least one stage', (
   const contracts = stages.map((stage) => read(`${skill}/stages/${stage}/CONTEXT.md`)).join('\n');
   for (const ref of refs) assert.ok(contracts.includes(`vendor/scroll-craft/references/${ref}`), ref);
 });
+
+test('walker and story engines are routed, parse, and pull in no dependency', () => {
+  const router = read(`${skill}/SKILL.md`);
+  for (const doc of ['walker.md', 'story-scroll.md']) assert.ok(router.includes(`_shared/${doc}`), doc);
+  for (const file of ['walker.js', 'story.js']) {
+    execFileSync(process.execPath, ['--check', join(root, skill, 'walker', file)]);
+    assert.doesNotMatch(read(`${skill}/walker/${file}`), /\bimport\s|require\(/, `${file} stays dependency-free`);
+  }
+});

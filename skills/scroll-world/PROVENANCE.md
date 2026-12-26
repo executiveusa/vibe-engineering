@@ -11,6 +11,10 @@ Where each part of this skill came from, its licence, and what was changed. Chec
 
 The same ScrollCraft commit is the submodule pinned by pauli-scroll-world and the one `Synthia-2026-4.0/upstream/UPSTREAM.md` records, so all three repositories agree on the version.
 
+## Walker and story engines (`walker/`)
+
+Written for this skill on 2026-12-26 from a practice build. No third-party code. metafizzy/infinite-scroll, inokawa/virtua and tangbc/vue-virtual-scroll-list (all MIT, checked the same day) were reviewed and not copied. `verify.py` needs Playwright; `frames.py` needs ffmpeg, Pillow and numpy; the page code needs nothing.
+
 ## ScrollCraft upstream as of 2026-12-09
 
 The owner pointed to https://github.com/nateherkai/scroll-craft again on 2026-12-09. Its `main` is still `75d81f7`, the commit vendored here, and its only tag is `nateherk-design--v0.2.0` (older). It holds no Nano Banana or Gemini code. Every reference, engine and script file in it is vendored above, and each reference is routed from a stage (a test checks this).
