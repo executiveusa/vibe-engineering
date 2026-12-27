@@ -1,0 +1,4 @@
+# 06 — Proof and delivery
+
+Job: prove the agreed vertical slice; verify exact target revision. Read 06-proof sources if needed. Use existing test harness or approved Playwright version; capture actual gameplay using authorized local FFmpeg after verifying build/license, not a fabricated video. Check desktop/mobile, input, state/reload, audio controls, reduced motion, viewport and performance on named devices; record asset bytes, frame timing and console errors. For a game require one complete playable action and persistent save if in spec. A browser route or generated screenshot alone is not gameplay proof.
+Output: test report, actual screenshot/video, scene and asset manifest, lockfile/version receipts, known limitations, rollback and evidence links. Independent OpenCodeReview closeout and Council/Judge follow the House before any release. No publish/deploy or spending without authority. Mark untested or missing hardware as HOLD, not PASS.

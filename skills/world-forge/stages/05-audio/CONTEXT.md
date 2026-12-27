@@ -1,0 +1,4 @@
+# 05 — Immersive audio
+
+Job: use existing approved sound assets and audio pipeline, then consider Howler for positional play and Tone for timing/procedural sound where appropriate. Read only 05-audio pins. Require user-initiated playback, mute/volume controls, stable spatial coordinates and stereo fallback. Spatial browser audio is not proof of headset/head tracking or multichannel export. For VR, verify the actual headset and WebXR runtime separately; do not claim it from binaural playback.
+Output: cue manifest with rights, trigger, speaker/source coordinates, gain, route and fallback; test moving listener, pause/resume, mute, and no sound without permission. No audio generation, samples or paid APIs by default. Skip with explicit reason for silent scenes. Gate: cues and controls verified, no protected material reconstructed. Next: 06.
