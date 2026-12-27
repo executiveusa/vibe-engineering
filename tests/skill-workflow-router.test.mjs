@@ -264,6 +264,17 @@ test('Bob is optional metadata for media only and does not add an execution step
   assert.ok(!routeWorkflow({ workflowId: 'w5-web-design' }).availableLocalSkills.some((skill) => skill.id === id));
 });
 
+test('gray-box animatic is found by the words people use for it and stays on-demand', () => {
+  for (const request of ['Make an animatic from this shot list', 'Previs the chase before we pay for video']) {
+    const route = routeWorkflow({ request });
+    assert.equal(route.workflow.id, 'w8-media-gen', request);
+    const skill = route.availableLocalSkills.find((item) => item.id === 'graybox-animatic');
+    assert.equal(skill?.load, 'on-demand');
+    assert.equal(skill?.source, 'skills/video/graybox-animatic/SKILL.md');
+    assert.ok(!route.steps.some((step) => JSON.stringify(step).includes('graybox-animatic')));
+  }
+});
+
 test('all nine workflows end in the same OpenCodeReview gate exposed by the router', () => {
   const closeout = 'skills/workflows/REVIEW-CLOSEOUT.md';
   assert.ok(existsSync(closeout));

@@ -1,0 +1,71 @@
+{
+  "title": "Courier (example)",
+  "format": "9:16",
+  "rules": {
+    "min_sec": 3,
+    "max_sec": 6,
+    "target_sec": 9,
+    "target_tolerance_sec": 1,
+    "max_pop_per_shot": 1,
+    "forbid": ["mystery client"],
+    "allow": ["for: mystery client"]
+  },
+  "shots": [
+    {
+      "id": "1",
+      "sec": 5,
+      "pop": "#d9a400",
+      "camera": { "from": { "zoom": 1 }, "to": { "x": 55, "y": 58, "zoom": 1.25 } },
+      "note": "A courier crosses the street and stops at the door.",
+      "line": "NARRATOR: Every parcel has a story.",
+      "boxes": [
+        { "label": "building", "x": 70, "y": 38, "w": 56, "h": 110, "tone": "light" },
+        { "label": "door", "x": 72, "y": 60, "w": 18, "h": 36, "tone": "dark" },
+        { "label": "street", "x": 50, "y": 86, "w": 100, "h": 50, "tone": "mid" },
+        {
+          "label": "courier",
+          "x": 8,
+          "y": 64,
+          "w": 12,
+          "h": 34,
+          "tone": "ink",
+          "moves": [
+            { "at": [0.5, 3.2], "x": 56, "what": "walks in from the left and stops at the door" }
+          ]
+        },
+        {
+          "label": "parcel",
+          "x": 14,
+          "y": 62,
+          "w": 9,
+          "h": 8,
+          "tone": "pop",
+          "moves": [
+            { "at": [0.5, 3.2], "x": 62, "what": "carried at chest height" },
+            { "at": [3.6, 4.2], "y": 68, "ease": "in", "what": "set down on the step" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "sec": 4,
+      "pop": "#d9a400",
+      "note": "Close on the parcel. The label can be read.",
+      "boxes": [
+        { "label": "step", "x": 50, "y": 74, "w": 100, "h": 60, "tone": "mid" },
+        { "label": "parcel", "x": 50, "y": 50, "w": 62, "h": 46, "tone": "pop" },
+        {
+          "text": "FOR: MYSTERY CLIENT",
+          "x": 50,
+          "y": 50,
+          "w": 46,
+          "h": 12,
+          "opacity": 0,
+          "tone": "paper",
+          "moves": [{ "at": [1, 1.6], "opacity": 1, "what": "the address label becomes readable" }]
+        }
+      ]
+    }
+  ]
+}

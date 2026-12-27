@@ -450,6 +450,9 @@
         "music",
         "vox explainer",
         "storyboard",
+        "animatic",
+        "previs",
+        "gray box",
         "cinematic video"
       ],
       "entry": "skills/workflows/w8-media-gen/WORKFLOW.md",
@@ -867,6 +870,17 @@
       "kind": "in-repository",
       "status": "optional",
       "activation": "on-demand"
+    },
+    {
+      "id": "graybox-animatic",
+      "title": "Gray-box animatic",
+      "workflow": "w8-media-gen",
+      "when": "When a shot list needs its timing, staging or camera seen before paid video generation, or a finished clip has one wrong color. Local code, no credits; never auto-install or auto-run.",
+      "path": "skills/video/graybox-animatic/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand",
+      "provenance": "skills/video/graybox-animatic/PROVENANCE.md"
     },
     {
       "id": "contagious-campaign-director",
@@ -1369,7 +1383,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 68,
+    "inRepositorySkills": 69,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
