@@ -7,8 +7,9 @@ Load order: this file only. Open a step's source only when you reach that step.
 ## Steps
 
 1. Pick an engine by job and budget. For images, optionally consult [Nano Banana 3](../../image/nano-banana/SKILL.md); check the model and quote the cost, then get explicit owner approval before any generation. For a bounded local 3D asset or proof render, optionally consult [Bob local 3D](../../video/bob/SKILL.md) and check its provenance before execution. Otherwise use the approved project engine.
-2. Generate and record the prompt, engine, and cost. Source: bring your own.
-3. Optional: cut a long video into captioned vertical clips. Source: repo: skills/video/peakcut (a pointer note; read skills/video/peakcut/PROVENANCE.md first). Output stays a private preview until the owner says yes; nothing is posted.
+2. Before paying for motion with more than one shot, optionally rehearse it with [Gray-box animatic](../../video/graybox-animatic/SKILL.md): boxes in place of art, real shot timings, no credits. Spend only after a person has watched it.
+3. Generate and record the prompt, engine, and cost. Source: bring your own.
+4. Optional: cut a long video into captioned vertical clips. Source: repo: skills/video/peakcut (a pointer note; read skills/video/peakcut/PROVENANCE.md first). Output stays a private preview until the owner says yes; nothing is posted.
 
 ## Gate
 

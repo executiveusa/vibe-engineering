@@ -22,4 +22,6 @@ Record the audience, deliverable, duration, aspect ratio, and review deadline. C
 | Open decisions | Named placeholders, clearance gaps, and creative choices that need the owner |
 | Proof request  | Smallest scene to preview, where it may be kept, and who can inspect it      |
 
+To check timing and staging without art or credits, turn the shot list into a [gray-box animatic](../graybox-animatic/SKILL.md).
+
 A reviewed plan is not permission to render, spend, or publish. If a preview is separately approved, inspect the actual frames and note the first failed check before doing more work. Keep any unapproved distribution on hold.
