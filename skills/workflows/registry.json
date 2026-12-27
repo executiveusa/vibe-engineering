@@ -883,6 +883,17 @@
       "provenance": "skills/video/graybox-animatic/PROVENANCE.md"
     },
     {
+      "id": "blue-hour-world",
+      "title": "Blue hour world (neon night scenes)",
+      "workflow": "w8-media-gen",
+      "when": "For an interactive neon night-time city or Yappyverse world scene, or a reference showing a glowing city at dusk. Free local template; never auto-install or auto-run.",
+      "path": "skills/video/blue-hour-world/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand",
+      "provenance": "skills/video/blue-hour-world/PROVENANCE.md"
+    },
+    {
       "id": "contagious-campaign-director",
       "title": "Contagious Campaign Director",
       "workflow": "w1-intake-to-spec",
@@ -1383,7 +1394,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 69,
+    "inRepositorySkills": 70,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
