@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blue hour world</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #05070f;
+        overflow: hidden;
+        font:
+          14px system-ui,
+          sans-serif;
+        color: #fff;
+      }
+      canvas {
+        display: block;
+        touch-action: none;
+      }
+      #ui {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      button {
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid #ffffff55;
+        border-radius: 8px;
+        background: #000a;
+        color: #fff;
+        cursor: pointer;
+      }
+      .capture #ui {
+        display: none;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="ui">
+      <button data-shot="0">Skyline</button>
+      <button data-shot="1">Street</button>
+    </div>
+    <script type="module" src="scene.js"></script>
+  </body>
+</html>
