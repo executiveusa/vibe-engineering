@@ -21,3 +21,29 @@ Identify the search task the page is meant to answer, such as booking a service,
 This is a single-page check, not a crawler. It does not check robots.txt, sitemaps, cross-page hreflang reciprocity, rendered-versus-source differences, search positions, actual indexing, local profile status, or rich-result eligibility. Use [Search Essentials](https://developers.google.com/search/docs/essentials), the [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [index directives](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag), and [canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) for current semantics. Publishing, installing optional tools, and accessing accounts need separate authorization.
 
 The [Pauli Claude SEO](https://github.com/executiveusa/pauli-claude-seo) extended suite is separate. Vibe SEO does not install it or rely on its Python runtime.
+
+## Turn verified findings into a one-page client report
+
+After the read-only Vibe SEO check, manually record only verified findings and explicitly unknown/proposed items in a local JSON file. The offline renderer does not fetch URLs, collect credentials, change listings, promise ranking/revenue, or launch campaigns. Project-specific branding and pricing are not shared defaults. Use source labels that are safe for the intended audience; do not include private data in public artifacts.
+
+```json
+{
+  "language": "en",
+  "brand": "Example Studio",
+  "business": "Example Cafe",
+  "market": "Example market",
+  "observedAt": "2026-12-26T12:00:00Z",
+  "findings": [
+    {
+      "title": "Page title",
+      "status": "observed",
+      "evidence": "Title from saved HTML",
+      "source": "Synthetic snapshot",
+      "next": "Repeat the same check after editing"
+    },
+    { "title": "Local ranking", "status": "unknown", "next": "Collect authorized evidence" }
+  ]
+}
+```
+
+Run `node scripts/generate-local-audit.mjs input.json report.html` in the Vibe checkout. Existing reports are never overwritten; choose a new output path in your private workspace. Use `language: "es"` for Spanish. An optional explicit `offer` object has `amount`, `currency`, `scope`, and `timing`; omit it until approved. Open the resulting HTML offline or print to PDF. Review before sharing. No installer, additional skill alias, or paid provider is required.
