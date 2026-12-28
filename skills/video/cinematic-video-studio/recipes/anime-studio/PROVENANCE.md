@@ -1,0 +1,7 @@
+# Source and rights
+
+Bambu selected Alex (@de1lymoon)'s December 2026 anime-studio post and its video as the visual quality standard. The 12 links were verified against GitHub and pinned by observed default HEAD on 2026-12-28 in sources.json. AniDoc resolves to robbyant-research/AniDoc, not the handle in the text. The post text was corroborated by an indexed public mirror; X returned 403 when opening the original, so no benchmark motion, soundtrack, technique or production claim has been verified.
+
+No upstream code, model weights, shots, media or article text has been incorporated. This recipe adds routing, original procedures and an original plan fixture, not an installation, license grant or compatibility promise. Before executing a source, inspect its pinned README, license, release instructions, dependencies, weight terms, hardware and commercial restrictions. The license for code does not automatically cover models, reference images or generated outputs. Record actual resolved revisions and rights evidence in the project. Never commit access tokens, import arbitrary custom nodes, run remote installers, disclose confidential inputs or download protected music from the reference. An authorized reference is for comparison only; use original characters and footage.
+
+Upstream update checks compare the pinned SHA with observed HEAD in a read-only review; a changed SHA is a candidate, not permission to update. Test revised capabilities and retain rollback before changing a pin.

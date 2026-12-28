@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "title": "The Lantern Keeper — original planning fixture",
+  "fps": 24,
+  "durationSeconds": 30,
+  "width": 1920,
+  "height": 1080,
+  "budgetUsd": 0,
+  "referenceStatus": "unverified",
+  "rightsStatus": "pending",
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 120,
+      "action": "A lantern keeper climbs the stairs of a quiet hilltop station.",
+      "camera": "wide, slow push",
+      "continuity": "blue scarf, amber lantern, wind left",
+      "method": "code-2d"
+    },
+    {
+      "id": "S02",
+      "start": 120,
+      "end": 216,
+      "action": "A gust extinguishes the lantern.",
+      "camera": "medium close-up",
+      "continuity": "blue scarf and amber lantern in right hand",
+      "method": "keyframes"
+    },
+    {
+      "id": "S03",
+      "start": 216,
+      "end": 324,
+      "action": "The keeper notices a faint light across the valley.",
+      "camera": "eye-line match, wide",
+      "continuity": "wind left, lantern unlit",
+      "method": "code-2d"
+    },
+    {
+      "id": "S04",
+      "start": 324,
+      "end": 456,
+      "action": "The keeper shields a tiny ember from the wind.",
+      "camera": "close-up on hands",
+      "continuity": "original costume and lantern unchanged",
+      "method": "keyframes"
+    },
+    {
+      "id": "S05",
+      "start": 456,
+      "end": 600,
+      "action": "The lantern relights as the keeper reaches the station door.",
+      "camera": "medium tracking",
+      "continuity": "amber flame returns, wind left",
+      "method": "image-to-video"
+    },
+    {
+      "id": "S06",
+      "start": 600,
+      "end": 720,
+      "action": "Warm light spreads across the window above the valley.",
+      "camera": "locked wide, hold",
+      "continuity": "amber station light, same valley",
+      "method": "code-2d"
+    }
+  ]
+}
