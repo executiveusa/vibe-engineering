@@ -17,6 +17,8 @@ Pick one row by its trigger, open that WORKFLOW.md, follow it. Do not load other
 | [Media generation](w8-media-gen/WORKFLOW.md)                          | images, video, or audio must be produced                                                          |
 | [Decks and docs](w9-decks-docs/WORKFLOW.md)                           | slides, PDFs, documents, or diagrams are needed                                                   |
 
+**Standalone World Forge:** for an explicitly requested interactive 3D world or playable scene, select [World Forge](../world-forge/SKILL.md) (`vibe-world` alias). The twelve upstreams are reference-only inside the skill, not separate workflows.
+
 Every workflow ends with the shared [OpenCodeReview closeout](REVIEW-CLOSEOUT.md).
 
 Know the task? Run `npm run vibe -- route "task" [ICM stage]`. Know the skill name? Run `npm run vibe -- skill-source <id>` and open only its returned path when the active step calls for it. For a workflow's skill names, use `npm run vibe -- skill-sources <workflow-id>` or the registry. These commands return metadata and do not read skill bodies.

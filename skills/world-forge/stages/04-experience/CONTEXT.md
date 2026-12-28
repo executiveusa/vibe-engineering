@@ -1,0 +1,4 @@
+# 04 — Interaction, physics and effects
+
+Job: make one meaningful interaction and state transition work before effects. Read 04-experience references selectively. Reuse the project's state/store; Zustand optional. Add approved Rapier web binding only when collisions/physics actually matter. Use fixed time steps for reproducible physics where applicable. Three.quarks/postprocessing optional; budget particle count, overdraw, GPU and fallback. Never hide broken state with visual effects.
+Output: explicit event/state contract, save schema and migration/reload test if persistence required, interaction and collision proof, effects toggle and lower-quality fallback. No unrequested multiplayer or backend. Gate: repeatable input changes expected state once and survives reload as specified; no duplicate side effects. Next: 05.

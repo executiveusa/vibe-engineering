@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-27",
+  "status": "reference-only",
+  "sources": [
+    {
+      "repository": "https://github.com/mrdoob/three.js",
+      "defaultBranch": "dev",
+      "observedCommit": "9f75186752b0f456519e854f49f326e368bfa956",
+      "observedCommitDate": "2026-12-27T10:50:03Z",
+      "license": "MIT",
+      "licenseSource": "https://github.com/mrdoob/three.js/tree/9f75186752b0f456519e854f49f326e368bfa956",
+      "role": "3D scene rendering",
+      "packageHint": "three",
+      "stage": "02-assets",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/donmccurdy/glTF-Transform",
+      "defaultBranch": "main",
+      "observedCommit": "c5cfdeb0d57162b4d920104d2e8c203331f2810b",
+      "observedCommitDate": "2026-12-10T01:35:22Z",
+      "license": "MIT",
+      "licenseSource": "https://github.com/donmccurdy/glTF-Transform/tree/c5cfdeb0d57162b4d920104d2e8c203331f2810b",
+      "role": "glTF/GLB optimization",
+      "packageHint": "@gltf-transform/core",
+      "stage": "02-assets",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/yomotsu/camera-controls",
+      "defaultBranch": "dev",
+      "observedCommit": "c51601107e266097edf6a9caa57bfa9eaa77427c",
+      "observedCommitDate": "2026-02-02T04:56:00Z",
+      "license": "MIT",
+      "licenseSource": "https://github.com/yomotsu/camera-controls/tree/c51601107e266097edf6a9caa57bfa9eaa77427c",
+      "role": "Camera controls",
+      "packageHint": "camera-controls",
+      "stage": "03-camera",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/tweenjs/tween.js",
+      "defaultBranch": "main",
+      "observedCommit": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+      "observedCommitDate": "2026-11-17T18:51:33Z",
+      "license": "MIT (LICENSE verified)",
+      "licenseSource": "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/LICENSE",
+      "role": "Interpolated transitions",
+      "packageHint": "@tweenjs/tween.js",
+      "stage": "03-camera",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/Alchemist0823/three.quarks",
+      "defaultBranch": "master",
+      "observedCommit": "9d0445c5949c7da570f412ad7007efecd0357886",
+      "observedCommitDate": "2026-11-17T00:04:42Z",
+      "license": "MIT",
+      "licenseSource": "https://github.com/Alchemist0823/three.quarks/tree/9d0445c5949c7da570f412ad7007efecd0357886",
+      "role": "Particle VFX",
+      "packageHint": "three.quarks",
+      "stage": "04-experience",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/pmndrs/postprocessing",
+      "defaultBranch": "main",
+      "observedCommit": "a1f103559d15cf56cbcbb15d4373711b09418f3f",
+      "observedCommitDate": "2026-11-01T13:53:09Z",
+      "license": "Zlib",
+      "licenseSource": "https://github.com/pmndrs/postprocessing/tree/a1f103559d15cf56cbcbb15d4373711b09418f3f",
+      "role": "Postprocessing",
+      "packageHint": "postprocessing",
+      "stage": "04-experience",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/dimforge/rapier",
+      "defaultBranch": "master",
+      "observedCommit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "observedCommitDate": "2026-10-10T12:08:56Z",
+      "license": "Apache-2.0",
+      "licenseSource": "https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "role": "Physics core (choose compatible JS/WASM binding)",
+      "packageHint": "@dimforge/rapier3d-compat",
+      "stage": "04-experience",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/pmndrs/zustand",
+      "defaultBranch": "main",
+      "observedCommit": "6fd8b3920fcfeab8d3b977db40e548ff66e5264b",
+      "observedCommitDate": "2026-12-24T11:53:24Z",
+      "license": "MIT",
+      "licenseSource": "https://github.com/pmndrs/zustand/tree/6fd8b3920fcfeab8d3b977db40e548ff66e5264b",
+      "role": "State management",
+      "packageHint": "zustand",
+      "stage": "04-experience",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/goldfire/howler.js",
+      "defaultBranch": "master",
+      "observedCommit": "1d3053576a860e9854645493ad6c4a72c6cc6e45",
+      "observedCommitDate": "2025-11-23T23:49:01Z",
+      "license": "MIT",
+      "licenseSource": "https://github.com/goldfire/howler.js/tree/1d3053576a860e9854645493ad6c4a72c6cc6e45",
+      "role": "Positional audio",
+      "packageHint": "howler",
+      "stage": "05-audio",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/Tonejs/Tone.js",
+      "defaultBranch": "dev",
+      "observedCommit": "16d318d68af6a653ca6e818629f3c6eb2d91e965",
+      "observedCommitDate": "2026-12-27T14:25:51Z",
+      "license": "MIT",
+      "licenseSource": "https://github.com/Tonejs/Tone.js/tree/16d318d68af6a653ca6e818629f3c6eb2d91e965",
+      "role": "Procedural audio and timing",
+      "packageHint": "tone",
+      "stage": "05-audio",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/microsoft/playwright",
+      "defaultBranch": "main",
+      "observedCommit": "854ed017757ddb4c8f064fbc8360e1f6e2c8921e",
+      "observedCommitDate": "2026-12-27T19:33:39Z",
+      "license": "Apache-2.0",
+      "licenseSource": "https://github.com/microsoft/playwright/tree/854ed017757ddb4c8f064fbc8360e1f6e2c8921e",
+      "role": "Browser interaction testing",
+      "packageHint": "@playwright/test",
+      "stage": "06-proof",
+      "mode": "reference-only"
+    },
+    {
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "defaultBranch": "master",
+      "observedCommit": "d8e7da8a44c223826e6fc2b8f3fdbecd986dc95f",
+      "observedCommitDate": "2026-12-27T19:10:43Z",
+      "license": "LGPL-2.1-or-later by default; optional GPL/nonfree configuration affects distribution (LICENSE.md verified)",
+      "licenseSource": "https://github.com/FFmpeg/FFmpeg/blob/d8e7da8a44c223826e6fc2b8f3fdbecd986dc95f/LICENSE.md",
+      "role": "Local capture encoding",
+      "packageHint": "ffmpeg",
+      "stage": "06-proof",
+      "mode": "reference-only"
+    }
+  ]
+}

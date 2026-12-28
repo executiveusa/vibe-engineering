@@ -1543,6 +1543,19 @@
       "status": "active",
       "activation": "direct-only",
       "provenance": "skills/voicestudio/PROVENANCE.md"
+    },
+    {
+      "id": "world-forge",
+      "title": "World Forge: interactive worlds and scenes",
+      "aliases": [
+        "vibe-world"
+      ],
+      "when": "For an explicitly requested interactive 3D world, playable browser scene, game vertical slice or immersive environment. Reuse existing engine and invoke only the current stage.",
+      "path": "skills/world-forge/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "direct-only",
+      "provenance": "skills/world-forge/PROVENANCE.md"
     }
   ]
 }
