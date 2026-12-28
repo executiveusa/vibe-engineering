@@ -12,6 +12,8 @@ const SIGN = (q.get('sign') || 'YAPPYVERSE').slice(0, 24);
 // Only same-folder files: the scene never fetches art from another site.
 const ART = (q.get('art') || '').split(',').filter((p) => /^art\/[\w.-]+$/.test(p));
 const capture = q.has('capture');
+// ?preset=vegas: a 2056 fight-night strip for the fight-video recipe.
+const vegas = q.get('preset') === 'vegas';
 if (capture) document.body.classList.add('capture');
 
 let seed = 1111; // same seed, same city
@@ -275,12 +277,18 @@ let loaded = 0;
 
 // Skyline hero: a hotel block with the name and the first picture.
 building(46, -110, 40, 36, 14);
-sign(SIGN, 34, '#ff3355', 44, 33, -102.6);
-screen(0, 30, 44, 18, -102.5, 0);
-// Street heroes.
-screen(0, 14, 17.5, 12.5, -12, -0.42);
-screen(1, 10, 27, 11, 1, -0.9);
-screen(2, 8, -19.5, 11, -28, 0.75);
+if (vegas) {
+  sign(SIGN, 34, '#ffb020', 44, 33, -102.6);
+  sign('LAS VEGAS 2056', 46, '#ff3fa0', 0, 27, -200);
+  sign('FIGHT NIGHT', 18, '#ff5fa8', -24, 17, -120).rotation.y = 0.5;
+} else {
+  sign(SIGN, 34, '#ff3355', 44, 33, -102.6);
+  screen(0, 30, 44, 18, -102.5, 0);
+  // Street heroes.
+  screen(0, 14, 17.5, 12.5, -12, -0.42);
+  screen(1, 10, 27, 11, 1, -0.9);
+  screen(2, 8, -19.5, 11, -28, 0.75);
+}
 building(30, -24, 14, 22, 14);
 building(-36, -6, 20, 24, 30);
 sign(SIGN, 20, '#ffd27a', -15, 19, -14).rotation.y = 0.75;
@@ -401,6 +409,16 @@ const shots = [
   { from: [-34, 62, 70], to: [-26, 56, 52], look: [16, 16, -100] },
   { from: [-3, 8.9, 45], to: [0, 8.6, 40], look: [1, 9.6, -20] },
 ];
+// Portrait moves for the fight video (0 arrival, 1 street, 2 tower).
+if (vegas)
+  shots.splice(
+    0,
+    shots.length,
+    { from: [-46, 92, 130], to: [-22, 54, 46], look: [10, 14, -130] },
+    { from: [0, 4.2, 22], to: [0, 4.6, -18], look: [0, 9, -120] },
+    { from: [6, 16, -130], to: [10, 30, -170], look: [17, 46, -300] },
+  );
+
 let shot = q.get('shot') === '1' ? 1 : 0,
   start = 0,
   yaw = 0,
@@ -472,5 +490,5 @@ if (capture) {
     shot = i;
     draw(t);
   };
-  window.ready = () => loaded >= (ART.length ? 4 : 0);
+  window.ready = () => loaded >= (ART.length && !vegas ? 4 : 0);
 } else renderer.setAnimationLoop((now) => draw((now - start) / 1000, now / 1000));
