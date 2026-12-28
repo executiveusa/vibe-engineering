@@ -17,4 +17,6 @@ The post shares no prompt, project files or method, and several hotel signs in t
 | [MCP for Unity](https://github.com/CoplayDev/unity-mcp)      | MIT         | Optional                                                    |
 | [Poly Haven](https://polyhaven.com/license)                  | CC0         | Optional assets                                             |
 
+`fight-video/` (added 2026-12-28) is original code under this repository's license. It uses [Pillow](https://github.com/python-pillow/Pillow) (MIT-CMU), [numpy](https://github.com/numpy/numpy) (BSD-3-Clause) and ffmpeg, installed by the user. No art, photos, fonts or music are vendored.
+
 Nothing installs or runs on discovery.

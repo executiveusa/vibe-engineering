@@ -1,0 +1,26 @@
+{
+  "plates": "plates",
+  "out": "fight.mp4",
+  "hero": {
+    "name": "THE TIGER",
+    "guard": "art/hero-guard.png",
+    "step": "art/hero-step.png",
+    "jab": "art/hero-jab.png",
+    "duck": "art/hero-duck.png",
+    "win": "art/hero-win.png"
+  },
+  "rival": {
+    "name": "THE RIVAL",
+    "guard": "art/rival-guard.png",
+    "swing": "art/rival-swing.png",
+    "down": "art/rival-down.png"
+  },
+  "ring": "art/ring.png",
+  "dream": ["art/dream-1.jpg", "art/dream-2.jpg"],
+  "portrait": "art/portrait.jpg",
+  "tagline": ["SIGUE EL TIGRE", "FOLLOW THE TIGER"],
+  "disclosure": "Arte con IA · AI art",
+  "music": null,
+  "voice": null,
+  "font": null
+}

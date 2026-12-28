@@ -32,6 +32,10 @@ Read [provenance](PROVENANCE.md) first. No account, model key or paid service is
 
 The template is stylized and light enough for a phone or a headless render. It is not photoreal.
 
+## Fight video
+
+For a 40 second vertical fight video set in Las Vegas 2056 (fight card, city, ring, knockout, bilingual captions), follow [fight-video/RECIPE.md](fight-video/RECIPE.md). It uses `?preset=vegas` in the template.
+
 ## When it needs to look more real
 
 | Need                               | Route                                                                                                                                                                                                                                                   |
