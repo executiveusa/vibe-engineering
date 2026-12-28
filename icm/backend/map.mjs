@@ -9,6 +9,8 @@ export const ICM_BACKEND_MAP = Object.freeze({
     walk: 'icm/WALK.md',
     machineMap: 'icm/backend/map.mjs',
     projectContract: 'ICMR.yaml',
+    context: 'CONTEXT.md',
+    skillRegistry: 'skills/workflows/registry.json',
   },
   lifecycle: ['DEFINE', 'PLAN', 'BUILD', 'VERIFY', 'REVIEW', 'SHIP'],
   publicRhythm: ['Choose', 'See', 'Shape', 'Make', 'Prove', 'Challenge', 'Decide', 'Release', 'Learn'],
@@ -64,7 +66,7 @@ export const ICM_BACKEND_MAP = Object.freeze({
     },
     mcp: {
       entry: 'api/mcp.mjs',
-      tools: ['vibe_icm_map', 'vibe_walk', 'vibe_skills', 'vibe_skill', 'vibe_run_skill', 'vibe_method', 'vibe_truth', 'vibe_workflow', 'vibe_context', 'vibe_detect', 'vibe_compile_icmr', 'vibe_validate_icmr'],
+      tools: ['vibe_icm_map', 'vibe_walk', 'vibe_skills', 'vibe_skill', 'vibe_run_skill', 'vibe_method', 'vibe_truth', 'vibe_workflow', 'vibe_context', 'vibe_detect', 'vibe_compile_icmr', 'vibe_validate_icmr', 'vibe_registry', 'vibe_skill_source', 'vibe_route_workflow'],
     },
   },
   rules: {
