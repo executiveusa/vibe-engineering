@@ -17,6 +17,7 @@ async function hasNonEmptyFile(file) {
 }
 
 for (const skill of SKILLS) {
+  if (skill.id === 'character-studio') continue; // Hand-authored under skills/video with Blender scripts.
   const dir = path.join(root, skill.id);
   const target = path.join(dir, 'SKILL.md');
   await mkdir(dir, { recursive: true });

@@ -838,6 +838,17 @@
       "provenance": "skills/video/graybox-animatic/PROVENANCE.md"
     },
     {
+      "id": "character-studio",
+      "title": "Character Studio",
+      "workflow": "w8-media-gen",
+      "when": "For a recurring feline mascot, paired cat and boxer rigs or a Blender GLB animation proof.",
+      "path": "skills/video/character-studio/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand",
+      "provenance": "skills/video/character-studio/PROVENANCE.md"
+    },
+    {
       "id": "blue-hour-world",
       "title": "Blue hour world (neon night scenes)",
       "workflow": "w8-media-gen",
@@ -1354,7 +1365,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 71,
+    "inRepositorySkills": 72,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."

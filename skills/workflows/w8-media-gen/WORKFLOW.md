@@ -8,6 +8,8 @@ Load order: this file only. Open a step's source only when you reach that step.
 
 For an original anime film or episode, route once to the [Anime Studio recipe](../../video/cinematic-video-studio/recipes/anime-studio/SKILL.md) inside the existing cinematic studio. It walks storyboard, look, motion, ink/composite and proof using twelve pinned reference repos. Keep the normal W8 rights, cost and final review gates; do not auto-install or render.
 
+For a reusable feline actor, start with [Character Studio](../../video/character-studio/SKILL.md) before shot production.
+
 1. Pick an engine by job and budget. For images, optionally consult [Nano Banana 3](../../image/nano-banana/SKILL.md); check the model and quote the cost, then get explicit owner approval before any generation. For a bounded local 3D asset or proof render, optionally consult [Bob local 3D](../../video/bob/SKILL.md) and check its provenance before execution. Otherwise use the approved project engine.
 2. Before paying for motion with more than one shot, optionally rehearse it with [Gray-box animatic](../../video/graybox-animatic/SKILL.md): boxes in place of art, real shot timings, no credits. Spend only after a person has watched it.
    For an interactive world or a neon night-city scene (Yappyverse), optionally use [Blue hour world](../../video/blue-hour-world/SKILL.md): a free browser template with real-text signs and your own art.

@@ -3,7 +3,7 @@ name: vibe-engineering
 description: Govern product and software work with V.I.B.E. — Verify It Before Everything. Canonical house skill for project intake, ICM context, intent/spec/plan artifacts, implementation, verification, Council/Judge review, release, operations, formatting, and agent handoff. Reads the smallest relevant ICM stage instead of loading the whole method.
 license: MIT
 metadata:
-  version: "3.0.1"
+  version: "3.2.0"
   tags: "Vibe Engineering, ICM, house architecture, product, engineering, verification, systems thinking, critical thinking"
 ---
 
@@ -236,3 +236,7 @@ Security audit evidence rule: use sandboxed source/local checks only, no product
 ## Token efficiency
 
 Apply the [token-efficiency skill](../token-efficiency/SKILL.md) once per activation if enabled. Keep context scoped and preserve full evidence. Vibe does not launch external status tools automatically.
+
+## Character animation
+
+Route reusable feline models and animation proofs to [Character Studio](../video/character-studio/SKILL.md).

@@ -64,3 +64,7 @@ bash skills/video/cinematic-video-studio/scripts/walk-test.sh
   git clone https://github.com/HKUDS/ViMax.git ~/.tools/ViMax && cd ~/.tools/ViMax && uv sync
   ```
 - **Rule:** Use ViMax for **animation, storyboards, and clearly labeled creative visuals** — never to fabricate real documentary footage (real documentary work stays in FFmpeg / MLT `melt` / OpenTimelineIO).
+
+## Recurring actors
+
+For a feline mascot, use [Character Studio](../character-studio/SKILL.md) before lighting shots. Link the approved master into each scene.
