@@ -19,29 +19,30 @@ bash skills/video/cinematic-video-studio/scripts/walk-test.sh
 
 ## Directory Map (ICM Walkable)
 
-| Path | Role |
-| --- | --- |
-| `SKILL.md` | Master routing map, tool matrix, and verified finishing recipes |
-| `scripts/install-studio.sh` | Cross-platform one-command installer (Ubuntu/Debian + macOS + Python) |
-| `scripts/walk-test.sh` | Automated agent Walk Test (checks binaries, Python DSP/NLE, 1s render, `.otio` export) |
-| `scripts/gpu-i2v-bridge.py` | Pluggable GPU Image-to-Video bridge (ComfyUI / Wan / LTX-Video / Fal.ai / Replicate) |
-| [Local FFmpeg finishing](recipes/ffmpeg-finishing/CONTEXT.md) | Finalizes edited masters for social delivery via local FFmpeg processing. |
-| `recipes/vox-explainer/` | Hosted one-prompt Vox-style explainer pipeline (upstream MIT skill, see its PROVENANCE.md; spends hosted API credits, get the owner's word before running) |
-| [BAYON reel workflow](BAYON_REEL_WORKFLOW.md) | Documentary and social reels: shot review, audio, 16:9/9:16 motion, bilingual captions, and delivery checks |
+| Path                                                          | Role                                                                                                                                                       |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SKILL.md`                                                    | Master routing map, tool matrix, and verified finishing recipes                                                                                            |
+| `scripts/install-studio.sh`                                   | Cross-platform one-command installer (Ubuntu/Debian + macOS + Python)                                                                                      |
+| `scripts/walk-test.sh`                                        | Automated agent Walk Test (checks binaries, Python DSP/NLE, 1s render, `.otio` export)                                                                     |
+| `scripts/gpu-i2v-bridge.py`                                   | Pluggable GPU Image-to-Video bridge (ComfyUI / Wan / LTX-Video / Fal.ai / Replicate)                                                                       |
+| [Anime Studio](recipes/anime-studio/SKILL.md)                 | One original anime production recipe: storyboard, consistency, motion, ink/color, composite and 30-second proof with twelve pinned upstream references.    |
+| [Local FFmpeg finishing](recipes/ffmpeg-finishing/CONTEXT.md) | Finalizes edited masters for social delivery via local FFmpeg processing.                                                                                  |
+| `recipes/vox-explainer/`                                      | Hosted one-prompt Vox-style explainer pipeline (upstream MIT skill, see its PROVENANCE.md; spends hosted API credits, get the owner's word before running) |
+| [BAYON reel workflow](BAYON_REEL_WORKFLOW.md)                 | Documentary and social reels: shot review, audio, 16:9/9:16 motion, bilingual captions, and delivery checks                                                |
 
 ---
 
 ## Full Open-Source Studio Matrix
 
-| Pillar | Tools | Purpose |
-| --- | --- | --- |
-| **3D Animation & 2D Grease Pencil** | `blender` (headless + `bpy` + OpenUSD) | 3D character rigs, Cycles/EEVEE lighting, 2D hand-drawn cartoons in 3D space, Pixar OpenUSD |
-| **2D Cartoons & Motion Graphics** | `manim`, `playwright` (60fps HTML/SVG), `PIL`, `convert` | Programmatic 2D cartoons, kinetic typography, BAYON black-screen serif title cards (`?render=1`) |
-| **Image-to-Video (GPU Bridge)** | `scripts/gpu-i2v-bridge.py` → ComfyUI (`Wan 2.1/2.2`, `LTX-Video`), Fal.ai, or Replicate | Animate stills into video with character consistency, then pull clips straight into the local NLE |
-| **Multi-Track NLE & Interchange** | `melt` (MLT Framework), `opentimelineio` (ASWF/Pixar), `frei0r-plugins` | Multi-track XML timelines, J/L-cuts, DaVinci Resolve / Premiere / FCP `.otio`/`.fcpxml`/`.edl` export |
-| **Editing, Clean-Plates & Mastering** | `ffmpeg`, `ffprobe`, `scenedetect`, `cv2` (OpenCV) | Frame-accurate cuts, non-AI locked-tripod clean-plates, 3D `.cube` LUTs, 10-bit ProRes 422 HQ & web H.264 (`+faststart`) |
-| **Broadcast Audio Finishing** | `noisereduce`, `pedalboard` (Spotify C++ DSP), `sox`, `soundfile`, `pyloudnorm` | Spectral dialogue cleanup, HPF/compressor/limiter, verified `-16 LUFS` / `-2 dBTP` EBU R128 mastering |
-| **Bilingual Subtitles & Speech** | `faster-whisper`, `pysubs2` | Millisecond word timestamps, EN/ES `.srt`/`.vtt`/`.ass` generation & time-shifting |
+| Pillar                                | Tools                                                                                    | Purpose                                                                                                                  |
+| ------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **3D Animation & 2D Grease Pencil**   | `blender` (headless + `bpy` + OpenUSD)                                                   | 3D character rigs, Cycles/EEVEE lighting, 2D hand-drawn cartoons in 3D space, Pixar OpenUSD                              |
+| **2D Cartoons & Motion Graphics**     | `manim`, `playwright` (60fps HTML/SVG), `PIL`, `convert`                                 | Programmatic 2D cartoons, kinetic typography, BAYON black-screen serif title cards (`?render=1`)                         |
+| **Image-to-Video (GPU Bridge)**       | `scripts/gpu-i2v-bridge.py` → ComfyUI (`Wan 2.1/2.2`, `LTX-Video`), Fal.ai, or Replicate | Animate stills into video with character consistency, then pull clips straight into the local NLE                        |
+| **Multi-Track NLE & Interchange**     | `melt` (MLT Framework), `opentimelineio` (ASWF/Pixar), `frei0r-plugins`                  | Multi-track XML timelines, J/L-cuts, DaVinci Resolve / Premiere / FCP `.otio`/`.fcpxml`/`.edl` export                    |
+| **Editing, Clean-Plates & Mastering** | `ffmpeg`, `ffprobe`, `scenedetect`, `cv2` (OpenCV)                                       | Frame-accurate cuts, non-AI locked-tripod clean-plates, 3D `.cube` LUTs, 10-bit ProRes 422 HQ & web H.264 (`+faststart`) |
+| **Broadcast Audio Finishing**         | `noisereduce`, `pedalboard` (Spotify C++ DSP), `sox`, `soundfile`, `pyloudnorm`          | Spectral dialogue cleanup, HPF/compressor/limiter, verified `-16 LUFS` / `-2 dBTP` EBU R128 mastering                    |
+| **Bilingual Subtitles & Speech**      | `faster-whisper`, `pysubs2`                                                              | Millisecond word timestamps, EN/ES `.srt`/`.vtt`/`.ass` generation & time-shifting                                       |
 
 ---
 

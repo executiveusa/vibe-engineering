@@ -1,11 +1,7 @@
 {
   "version": "1.1",
   "authority": "skills/vibe-engineering/SKILL.md",
-  "icm": [
-    "AGENTS.md",
-    "ICMR.yaml",
-    "CONTEXT.md"
-  ],
+  "icm": ["AGENTS.md", "ICMR.yaml", "CONTEXT.md"],
   "stages": {
     "INTENT": "w1-intake-to-spec",
     "SPEC": "w1-intake-to-spec",
@@ -21,10 +17,7 @@
     {
       "id": "w1-intake-to-spec",
       "title": "Intake to spec",
-      "stages": [
-        "INTENT",
-        "SPEC"
-      ],
+      "stages": ["INTENT", "SPEC"],
       "terms": [
         "idea",
         "business",
@@ -64,17 +57,12 @@
           "tool": "ICM tasks"
         }
       ],
-      "specialists": [
-        "adhd"
-      ]
+      "specialists": ["adhd"]
     },
     {
       "id": "w2-build",
       "title": "Plan and build",
-      "stages": [
-        "PLAN",
-        "BUILD"
-      ],
+      "stages": ["PLAN", "BUILD"],
       "terms": [
         "build",
         "code",
@@ -113,19 +101,12 @@
           "tool": "Browser + integration tests"
         }
       ],
-      "specialists": [
-        "pauli-engineering",
-        "lauren-verify"
-      ]
+      "specialists": ["pauli-engineering", "lauren-verify"]
     },
     {
       "id": "w3-proof-and-review",
       "title": "Proof and independent review",
-      "stages": [
-        "PROOF",
-        "COUNCIL",
-        "JUDGE"
-      ],
+      "stages": ["PROOF", "COUNCIL", "JUDGE"],
       "terms": [
         "review",
         "audit",
@@ -185,10 +166,7 @@
     {
       "id": "w4-ship-and-operate",
       "title": "Ship and operate",
-      "stages": [
-        "SHIP",
-        "OPERATE"
-      ],
+      "stages": ["SHIP", "OPERATE"],
       "terms": [
         "release",
         "ship",
@@ -231,12 +209,7 @@
     {
       "id": "w5-web-design",
       "title": "Vibe design (web, product and brand)",
-      "stages": [
-        "SPEC",
-        "BUILD",
-        "PROOF",
-        "COUNCIL"
-      ],
+      "stages": ["SPEC", "BUILD", "PROOF", "COUNCIL"],
       "terms": [
         "design",
         "website",
@@ -336,11 +309,7 @@
     {
       "id": "w6-copy-and-voice",
       "title": "Copy and voice",
-      "stages": [
-        "SPEC",
-        "BUILD",
-        "PROOF"
-      ],
+      "stages": ["SPEC", "BUILD", "PROOF"],
       "terms": [
         "write",
         "copy",
@@ -379,18 +348,12 @@
           "tool": "Human proof"
         }
       ],
-      "specialists": [
-        "no-ai-slop"
-      ]
+      "specialists": ["no-ai-slop"]
     },
     {
       "id": "w7-research-and-skill-making",
       "title": "Research and skill sourcing",
-      "stages": [
-        "INTENT",
-        "SPEC",
-        "PLAN"
-      ],
+      "stages": ["INTENT", "SPEC", "PLAN"],
       "terms": [
         "research",
         "source",
@@ -435,11 +398,7 @@
     {
       "id": "w8-media-gen",
       "title": "Media generation",
-      "stages": [
-        "SPEC",
-        "BUILD",
-        "PROOF"
-      ],
+      "stages": ["SPEC", "BUILD", "PROOF"],
       "terms": [
         "image",
         "video",
@@ -453,7 +412,10 @@
         "animatic",
         "previs",
         "gray box",
-        "cinematic video"
+        "cinematic video",
+        "anime",
+        "anime studio",
+        "anime short"
       ],
       "entry": "skills/workflows/w8-media-gen/WORKFLOW.md",
       "steps": [
@@ -487,11 +449,7 @@
     {
       "id": "w9-decks-docs",
       "title": "Decks and documents",
-      "stages": [
-        "SPEC",
-        "BUILD",
-        "PROOF"
-      ],
+      "stages": ["SPEC", "BUILD", "PROOF"],
       "terms": [
         "pdf",
         "presentation",
@@ -830,10 +788,7 @@
     {
       "id": "vibe-seo",
       "title": "Vibe SEO",
-      "aliases": [
-        "seo",
-        "seo-audit"
-      ],
+      "aliases": ["seo", "seo-audit"],
       "workflow": "w7-research-and-skill-making",
       "when": "Optionally inspect a captured HTML file for search readiness. Does not crawl, install tools, access accounts, or publish.",
       "path": "skills/vibe-seo/SKILL.md",
@@ -892,6 +847,17 @@
       "status": "optional",
       "activation": "on-demand",
       "provenance": "skills/video/blue-hour-world/PROVENANCE.md"
+    },
+    {
+      "id": "anime-studio",
+      "title": "Anime Studio (cinematic recipe)",
+      "workflow": "w8-media-gen",
+      "when": "For an original anime short or episode using the existing studio, ICM stages and pinned production references; local-first, no automatic execution.",
+      "path": "skills/video/cinematic-video-studio/recipes/anime-studio/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand",
+      "provenance": "skills/video/cinematic-video-studio/recipes/anime-studio/PROVENANCE.md"
     },
     {
       "id": "contagious-campaign-director",
@@ -992,9 +958,7 @@
       "kind": "in-repository",
       "status": "canonical",
       "activation": "at-step",
-      "aliases": [
-        "meeting-os-grill-followup"
-      ]
+      "aliases": ["meeting-os-grill-followup"]
     },
     {
       "id": "guerrilla-field-activations",
@@ -1185,9 +1149,7 @@
       "kind": "in-repository",
       "status": "canonical",
       "activation": "at-step",
-      "aliases": [
-        "refero-design"
-      ]
+      "aliases": ["refero-design"]
     },
     {
       "id": "third-party/starnet-refero-research",
@@ -1198,9 +1160,7 @@
       "kind": "in-repository",
       "status": "canonical",
       "activation": "at-step",
-      "aliases": [
-        "starnet-refero-research"
-      ]
+      "aliases": ["starnet-refero-research"]
     },
     {
       "id": "trigger-design",
@@ -1394,7 +1354,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 70,
+    "inRepositorySkills": 71,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
@@ -1443,10 +1403,7 @@
     {
       "id": "prompt-architect",
       "title": "VIBE INTENT prompt architect",
-      "aliases": [
-        "vibe-intent",
-        "vibe-prompt"
-      ],
+      "aliases": ["vibe-intent", "vibe-prompt"],
       "when": "Use only for an explicitly requested prompt or model-specific handoff. A structurally valid prompt does not authorize execution or release.",
       "path": "skills/prompt-architect/SKILL.md",
       "kind": "in-repository",

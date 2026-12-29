@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-28",
+  "reference": {
+    "author": "Alex (@de1lymoon)",
+    "url": "https://x.com/de1lymoon/status/2137302400721379668",
+    "kind": "quality-only",
+    "inspection": "Post text corroborated; direct playback HTTP 403. Actual video inspection is required before claiming comparative quality.",
+    "alternateText": "https://www.teapaw.org/de1lymoon"
+  },
+  "sources": [
+    {
+      "repo": "wonderunit/storyboarder",
+      "url": "https://github.com/wonderunit/storyboarder",
+      "commit": "8b81a25c71d5f7ca46e8d5b8e3d4f7b3968f95c2",
+      "role": "board panels and shot timing",
+      "stage": "board",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "tencent-ailab/IP-Adapter",
+      "url": "https://github.com/tencent-ailab/IP-Adapter",
+      "commit": "62e4af9d0c1ac7d5f8dd386a0ccf2211346af1a2",
+      "role": "character-reference conditioning",
+      "stage": "look",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "commit": "f0c5e28f8d8e083bff003c144175964b94e40eaf",
+      "role": "node graph execution",
+      "stage": "motion",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "Doubiiu/ToonCrafter",
+      "url": "https://github.com/Doubiiu/ToonCrafter",
+      "commit": "b0c47ff339c5e5ec45b84d0c6587850f242d41ef",
+      "role": "keyframe interpolation",
+      "stage": "motion",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "lllyasviel/FramePack",
+      "url": "https://github.com/lllyasviel/FramePack",
+      "commit": "97fe5dbe06ac1f337ece08935b1076a35eefeeb9",
+      "role": "longer image-to-video shots",
+      "stage": "motion",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "hzwer/Practical-RIFE",
+      "url": "https://github.com/hzwer/Practical-RIFE",
+      "commit": "0ad9b77d61b63121219e605f0c00649ad05aeab0",
+      "role": "frame-rate interpolation",
+      "stage": "motion",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "opentoonz/opentoonz",
+      "url": "https://github.com/opentoonz/opentoonz",
+      "commit": "376c65e9994f3dcc5792e60306c773d391ffe76a",
+      "role": "hand-drawn 2D ink and paint",
+      "stage": "finish",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "SkyTNT/anime-segmentation",
+      "url": "https://github.com/SkyTNT/anime-segmentation",
+      "commit": "55d874013a2811cdf59c365059174c7823acf5b4",
+      "role": "foreground alpha masks",
+      "stage": "finish",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "robbyant-research/AniDoc",
+      "url": "https://github.com/robbyant-research/AniDoc",
+      "commit": "77e0696cea9df7bb1cd2c254ba21639d3a6ab8f8",
+      "role": "reference-guided line-art color",
+      "stage": "finish",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "NatronGitHub/Natron",
+      "url": "https://github.com/NatronGitHub/Natron",
+      "commit": "c890d87b03019c9b0f33edc19acd0d5b6b960363",
+      "role": "shot compositing",
+      "stage": "finish",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "nagadomi/waifu2x",
+      "url": "https://github.com/nagadomi/waifu2x",
+      "commit": "cc385f97a9debfe611316aabfd5d8bb30ba2dbeb",
+      "role": "anime-oriented upscaling",
+      "stage": "finish",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    },
+    {
+      "repo": "Lightricks/LTX-Video",
+      "url": "https://github.com/Lightricks/LTX-Video",
+      "commit": "50f0aef1297574a4b29acbdb874e3a363a6d5f2e",
+      "role": "image/video shot generation",
+      "stage": "motion",
+      "status": "reference-only",
+      "rightsGate": "Review repository license, model weights and dependencies at this exact revision before use or distribution."
+    }
+  ]
+}

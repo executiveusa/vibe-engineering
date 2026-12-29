@@ -14,6 +14,8 @@ Every video skill lives under `skills/video/`. Owner order, Dec 10, 2026: "make 
 | [`blue-hour-world/`](blue-hour-world/SKILL.md)   | Interactive neon night-time city scenes for Yappyverse worlds: free three.js template, MP4 capture, and routes to Blender, Godot or Unity.                                                                                                                                                                 |
 | [`graybox-animatic/`](graybox-animatic/SKILL.md) | Shot list in, timed gray-box animatic out, drawn by a small Rust engine on fframes (MIT). No credits. Also fixes one wrong color in a finished clip. Use it before any paid video generation.                                                                                                              |
 
+For an original anime short, enter the [Anime Studio recipe](cinematic-video-studio/recipes/anime-studio/SKILL.md) inside Cinematic Video Studio through W8. It is one workflow, not a new studio installation.
+
 For approved briefs that need a shot list before production, use [Animation studio planning](animation-studio/PLANNING.md). It prepares a private handoff without running a renderer.
 
 ## Named external recipes (adopted Dec 9, screened live on GitHub)
