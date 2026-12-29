@@ -28,3 +28,5 @@ Video skills live together in one area: [skills/video](../video/) (owner order, 
 For a requested music lookup, use [Sample Lookup](../music/sample-lookup/SKILL.md). It uses MusicBrainz and Discogs; WhoSampled stays off without written permission.
 
 HumanLayer agent-loop skills (MIT, adopted Dec 10, 2026) live in [humanlayer/](humanlayer/) - standalone and excluded from workflow routing. Exact skill lookup can find their paths; read their PROVENANCE.md before opening one.
+
+Desktop helpers [OpenSky](../desktop/opensky/SKILL.md), [Voice Hooks](../desktop/voice-hooks/SKILL.md), and [TARS/BARS media](../desktop/tars-media/SKILL.md) are standalone, project-only sources. Exact lookup discovers their provenance; workflow routing never activates them automatically. Registered does not mean live or authorized.
