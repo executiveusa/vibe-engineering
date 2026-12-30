@@ -849,6 +849,17 @@
       "provenance": "skills/video/blue-hour-world/PROVENANCE.md"
     },
     {
+      "id": "cinematic-bible",
+      "title": "Cinematic Bible (shot and look lookup)",
+      "workflow": "w8-media-gen",
+      "when": "When choosing the shot size, angle, lens, light or camera move for an image, video, storyboard or shot list. Pointer to the owner's private Drive copy; planning only, never generates.",
+      "path": "skills/video/cinematic-bible/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand",
+      "provenance": "skills/video/cinematic-bible/PROVENANCE.md"
+    },
+    {
       "id": "anime-studio",
       "title": "Anime Studio (cinematic recipe)",
       "workflow": "w8-media-gen",
@@ -1365,7 +1376,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 72,
+    "inRepositorySkills": 73,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
