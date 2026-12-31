@@ -33,6 +33,7 @@ GPT-Live 1.2 hears you and sees your screen. A backend model turns what you say 
 1. On a Mac, clone the repo and check out the pinned commit.
 2. Copy `.env.example` to `.env` and add the key there, never in chat or git.
 3. `just install`, then `just check` (offline, no paid calls).
-4. Grant Screen Recording and Microphone, and use headphones.
-5. `just agent live display 20` for a 20 minute session.
-6. Say what you want. Check what the agents changed before keeping it; Proof and Judge gates still apply.
+4. Run `herdr integration install pi` once and make sure `herdr` is running.
+5. Grant Screen Recording and Microphone, and use headphones.
+6. `just agent live display 20` for a 20 minute session.
+7. Say what you want. Check what the agents changed before keeping it; Proof and Judge gates still apply.
