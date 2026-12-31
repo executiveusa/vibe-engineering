@@ -1163,6 +1163,17 @@
       "aliases": ["fast-anything"]
     },
     {
+      "id": "third-party/live-screen-agent",
+      "title": "Live screen agent (voice pairing)",
+      "workflow": "w2-build",
+      "when": "Only when the owner asks for a live voice and screen session. Mac only, paid.",
+      "path": "skills/third-party/live-screen-agent/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "at-step",
+      "aliases": ["live-screen-agent"]
+    },
+    {
       "id": "third-party/refero-design",
       "title": "Refero Design",
       "workflow": "w5-web-design",
@@ -1376,7 +1387,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 73,
+    "inRepositorySkills": 74,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
