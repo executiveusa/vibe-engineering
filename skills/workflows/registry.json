@@ -860,6 +860,17 @@
       "provenance": "skills/video/cinematic-bible/PROVENANCE.md"
     },
     {
+      "id": "blender-anything",
+      "title": "Blender Anything (phone video to Blender)",
+      "workflow": "w8-media-gen",
+      "when": "When a real room, place or object must be rebuilt in Blender from a phone video or scan, camera-matched or measured. Cinematic studio recipe; pinned upstream, never auto-install or auto-run.",
+      "path": "skills/video/cinematic-video-studio/recipes/blender-anything/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand",
+      "provenance": "skills/video/cinematic-video-studio/recipes/blender-anything/PROVENANCE.md"
+    },
+    {
       "id": "anime-studio",
       "title": "Anime Studio (cinematic recipe)",
       "workflow": "w8-media-gen",
@@ -1387,7 +1398,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 74,
+    "inRepositorySkills": 75,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
