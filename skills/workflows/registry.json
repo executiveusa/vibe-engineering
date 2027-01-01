@@ -882,6 +882,16 @@
       "provenance": "skills/video/cinematic-video-studio/recipes/anime-studio/PROVENANCE.md"
     },
     {
+      "id": "google-ads",
+      "title": "Google Ads (Ben Heath library)",
+      "workflow": "w1-intake-to-spec",
+      "when": "When planning, drafting or auditing Google Ads. Draft only.",
+      "path": "skills/google-ads/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
       "id": "contagious-campaign-director",
       "title": "Contagious Campaign Director",
       "workflow": "w1-intake-to-spec",
@@ -1398,7 +1408,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 75,
+    "inRepositorySkills": 76,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."

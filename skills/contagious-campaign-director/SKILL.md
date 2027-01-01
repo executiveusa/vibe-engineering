@@ -3,7 +3,7 @@ name: contagious-campaign-director
 description: Orchestrate ethical marketing experiments for an existing business.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: '1.0.0'
   family: contagious-guerrilla-growth
 ---
 
@@ -19,6 +19,10 @@ Orchestrate ethical marketing experiments for an existing business.
 4. Rank three reversible experiments for customer value, cost and risk.
 5. Obtain approval for publishing, outreach and spending.
 6. Route implementation through Vibe House; measure conversion against baseline.
+
+## Paid search
+
+For Google Ads, or when a campaign needs paid traffic, load the [Google Ads skill](../google-ads/SKILL.md). Drafts only.
 
 ## Controls
 
