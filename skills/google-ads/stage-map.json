@@ -1,0 +1,18 @@
+{
+  "schema": "vibe-google-ads-icm/1",
+  "entry": "skills/google-ads/SKILL.md",
+  "context": "skills/google-ads/CONTEXT.md",
+  "authority": "existing House lifecycle; draft-only specialty",
+  "stages": [
+    {"id":"INTENT","folder":"00_intake","artifact":"intent.json","next":"SPEC"},
+    {"id":"SPEC","folder":"01_vision","artifact":"economics.json","next":"PLAN"},
+    {"id":"PLAN","folder":"02_blueprint","artifact":"measurement-plan.json","next":"BUILD"},
+    {"id":"BUILD","folder":"03_build","artifact":"campaign-draft.json","next":"PROOF"},
+    {"id":"PROOF","folder":"04_verify","artifact":"readiness-proof.json","next":"COUNCIL"},
+    {"id":"COUNCIL","folder":"05_council","artifact":"council-review.json","next":"JUDGE"},
+    {"id":"JUDGE","folder":"06_judge","artifact":"judge-verdict.json","next":"SHIP"},
+    {"id":"SHIP","folder":"07_ship","artifact":"owner-handoff.json","next":"OPERATE"},
+    {"id":"OPERATE","folder":"08_improve","artifact":"weekly-observation.json","next":null}
+  ],
+  "rules": {"oneStageBodyAtATime":true,"noAutomaticTransition":true,"liveMutationsAllowed":false,"unknownMeansNull":true}
+}

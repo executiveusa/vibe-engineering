@@ -1,0 +1,2766 @@
+{
+  "schema": "ben-heath-source-topic-index/1",
+  "archiveObserved": "2026-12-31",
+  "indexed": "2027-01-01",
+  "coverage": {
+    "full": 240,
+    "partial": 4,
+    "missing": 1
+  },
+  "method": "Keyword-topic presence from an automated pass of the private source archive. Not a factual adjudication or close reading of every video. Titles and public YouTube IDs only. Open authorized source at current stage; no transcript text or private document identifiers included.",
+  "records": [
+    {
+      "videoId": "mmK-SNu6Aac",
+      "title": "2026-04-30 This is WHEN to Run Performance Max Google Ads Campaign",
+      "date": "2026-04-30",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "other"
+      ]
+    },
+    {
+      "videoId": "4jFVgpwijpg",
+      "title": "2026-05-06 Is Demand Gen Worth It Google Ads",
+      "date": "2026-05-06",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "other"
+      ]
+    },
+    {
+      "videoId": "zogTotLoCH4",
+      "title": "2026-05-08 Has Performance Max improved in 2026",
+      "date": "2026-05-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "uVx2hwn8tVc",
+      "title": "2026-05-19 Google Ads Campaigns Ranked",
+      "date": "2026-05-19",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "other"
+      ]
+    },
+    {
+      "videoId": "vKgZqdvLEeM",
+      "title": "2026-06-07 5 Negative Keywords every Google ad campaign needs",
+      "date": "2026-06-07",
+      "transcriptStatus": "full",
+      "topics": [
+        "search"
+      ]
+    },
+    {
+      "videoId": "5vMHxOwcY1Q",
+      "title": "undated I Found An AI That Runs Your ENTIRE Google Ads Account groas",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "_RTd76T6LnE",
+      "title": "2026-04-16 The BEST Google Ads Tutorial for Beginners in 2026",
+      "date": "2026-04-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "UN2HRw0jRFQ",
+      "title": "2026-04-09 Google Ads in 2026 New Secrets Tips  Strategies",
+      "date": "2026-04-09",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "QtNulfExUSo",
+      "title": "2026-04-23 HUGE New Google Ads Update",
+      "date": "2026-04-23",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "d8dG3kp_g3g",
+      "title": "2026-04-30 The BEST Way To Optimize Performance Max Campaigns",
+      "date": "2026-04-30",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "wNwLivKs1v8",
+      "title": "undated The Easy Way To Test Google Ads in 2026",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "IQ4oQw0UfC4",
+      "title": "undated How To Spy On Your Competitors Google Ads for FREE",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "tZal4lCFG38",
+      "title": "undated The Google Ads Formula Top 1 Marketers Use",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "hJgR4Uu2VMo",
+      "title": "2025-08-21 How AI is Rapidly Changing Google Ads This Will Continue",
+      "date": "2025-08-21",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "wgarK6aci_I",
+      "title": "undated The Google Ads Strategy Thats Printing Money in 2026",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "XHzet_N5R6M",
+      "title": "2022-12-23 These Keyword Types EXPLODE Your Clicks Google Ads",
+      "date": "2022-12-23",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "N1bqDcjRkdc",
+      "title": "undated You NEED To Do THIS To Succeed With Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "SJZNi8pZZzA",
+      "title": "2023-01-27 Google is Killing Similar Segments",
+      "date": "2023-01-27",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "VrexynB_Fug",
+      "title": "2023-02-16 How To Set Up A Google Ads Account",
+      "date": "2023-02-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "ZrPyI1FIESM",
+      "title": "2023-03-09 The BEST Google Ads Tutorial for Beginners",
+      "date": "2023-03-09",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "82ogyUwvA8M",
+      "title": "undated Google Ads is not what you think it is",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "ifxob69AqEs",
+      "title": "2026-08-28 What You Need To Know BEFORE Starting Google Ads",
+      "date": "2026-08-28",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "8zPdUvenk-0",
+      "title": "2026-10-22 New Google Ads Bidding Update is INSANE",
+      "date": "2026-10-22",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "_ohVgj5mIyA",
+      "title": "2026-11-26 The ONLY Google Ads Metrics That Matter Copy My Setup",
+      "date": "2026-11-26",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "GxtrO7OheEg",
+      "title": "2023-11-24 The BEST Google Ads Bidding Strategy EASY",
+      "date": "2023-11-24",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "fpmx0duz9LM",
+      "title": "2026-12-17 How To CRUSH Google Ads with a Small Budget in 2027",
+      "date": "2026-12-17",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "z8PsudeYI2Y",
+      "title": "2024-04-04 How To Use Google Ads Display Campaigns The RIGHT Way",
+      "date": "2024-04-04",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "RCMJyi48F78",
+      "title": "2024-07-11 How To Improve Google Ads Quality Score for Cheaper Clicks",
+      "date": "2024-07-11",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "xNlHgOxJzL4",
+      "title": "2024-07-25 How To Rank Higher  Get More Clicks with Google Ads",
+      "date": "2024-07-25",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "EBSfojCzn_8",
+      "title": "undated Should You Actually Use Google Ads Broad Match Keywords",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "FuZCQj_ofg4",
+      "title": "undated 5 Levels of Google Ads Strategy",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "KbZofs6q7R8",
+      "title": "undated The Google Ads Playbook",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "u7ZaFBfzIco",
+      "title": "undated Ill change the way you think about Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "EU8nSx0u5ns",
+      "title": "undated How To Get More Clicks On Your Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "6IDEmhusmoo",
+      "title": "undated How To Put Your Google Ads In Gemini",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "OaPJC2Z9iGY",
+      "title": "2024-08-22 Which Products Should You Advertise with Google Ads",
+      "date": "2024-08-22",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "BCjgWC6T6W4",
+      "title": "2024-09-05 Will Google Ads Work For Your Business",
+      "date": "2024-09-05",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "i3-Dvy4Wjb4",
+      "title": "2024-09-23 The BEST Google Ads Beginners Tutorial Step By Step",
+      "date": "2024-09-23",
+      "transcriptStatus": "partial (cut off by the fetch limit)",
+      "topics": [
+        "tracking",
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "WNXCC-62TKc",
+      "title": "undated What ACTUALLY Is A Google Ads Keyword",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "LsnBlGvqeas",
+      "title": "2024-09-30 How To CRUSH Google Ads with a Small Budget",
+      "date": "2024-09-30",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Z4pW4JJNvZQ",
+      "title": "2025-02-06 BEST Google Ads Campaign Objectives for Better Results",
+      "date": "2025-02-06",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "MvSrAdXd0Dc",
+      "title": "2025-02-13 Google Search Ads Will Never Be The Same Again",
+      "date": "2025-02-13",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "gsc83TyoUtQ",
+      "title": "2025-02-20 The RIGHT WAY To Find  Add Negative Keywords Google Ads",
+      "date": "2025-02-20",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "FR4OsXrKJBs",
+      "title": "undated The BEST Way To Scale Google Ads in 2026",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "rxNIFL7uMQw",
+      "title": "2026-04-16 This is why your Google ads arent optimising properly",
+      "date": "2026-04-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "-tFWJYyyNAE",
+      "title": "undated The BEST Google Ads Tip For Local Businesses",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "FemTam80Br0",
+      "title": "2026-04-21 Should you use Google AI Max Heres the truth",
+      "date": "2026-04-21",
+      "transcriptStatus": "full",
+      "topics": [
+        "search"
+      ]
+    },
+    {
+      "videoId": "k24V8pEmSNc",
+      "title": "2026-04-23 How to Stop Google Ads Wasting Budget on the Wrong Results",
+      "date": "2026-04-23",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "QpHEPB8lcs8",
+      "title": "2026-04-24 Why more campaigns dont always mean better Google Ads results",
+      "date": "2026-04-24",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "OWw-8iYbNgM",
+      "title": "2026-04-28 Do YouTube Shorts Ads actually work",
+      "date": "2026-04-28",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "p1XhoUGkHh4",
+      "title": "2023-07-18 How will AI affect Google Ads shorts",
+      "date": "2023-07-18",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "KF-bBusktus",
+      "title": "2023-07-24 Why Google Ad campaigns fail shorts",
+      "date": "2023-07-24",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "LLNSDMll2bQ",
+      "title": "2023-08-07 Are Google ad extensions worth it shorts",
+      "date": "2023-08-07",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "jD3giKdoPzg",
+      "title": "2023-07-31 Where should you start with Google ads shorts",
+      "date": "2023-07-31",
+      "transcriptStatus": "full",
+      "topics": [
+        "search"
+      ]
+    },
+    {
+      "videoId": "Wfq6jXL6nuA",
+      "title": "2023-08-14 I thought Google ads was easy shorts",
+      "date": "2023-08-14",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "LJmE4YexCUQ",
+      "title": "2024-10-24 How To Write Google Ads Copy That CONVERTS",
+      "date": "2024-10-24",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "1gcjYJLUyf8",
+      "title": "2024-10-31 The BEST Way To Get Call Leads From Google Ads",
+      "date": "2024-10-31",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "2YLibZjYsdo",
+      "title": "undated No Conversions from Google Ads Do THIS",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "ty_v5P7TSzs",
+      "title": "undated How To Optimize Performance Max Campaigns Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Lt5voIsKJJA",
+      "title": "2024-11-21 Google Ads NEW Secrets Tips  Strategies",
+      "date": "2024-11-21",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "vrDz9oC8lzk",
+      "title": "2025-01-03 How To Optimize Google Ads Search Campaigns",
+      "date": "2025-01-03",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "m3ZqjhEKik0",
+      "title": "undated How To Use Demand Gen to get BETTER Google Ads Results",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "fE_ihtgkDS0",
+      "title": "undated How To MASSIVELY Reduce Google Ads Cost Per Click",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "8cOTS8H9Lbs",
+      "title": "2025-01-23 How To CRUSH Google Ads as a Beginner",
+      "date": "2025-01-23",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "fgw0QROtu2E",
+      "title": "2025-01-30 This 1 Setting Could Triple Your Google Ad Results",
+      "date": "2025-01-30",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "V7aPPZW6b1U",
+      "title": "2022-07-14 How To Write Google Ads Headlines That Get CLICKS",
+      "date": "2022-07-14",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative"
+      ]
+    },
+    {
+      "videoId": "_yQoKaP3n_4",
+      "title": "undated How To Choose The RIGHT Google Ads Keyword Match Type",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "used65pYFyA",
+      "title": "2022-07-16 Google Ads Sitelink Extensions - Examples  Best Practices",
+      "date": "2022-07-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative"
+      ]
+    },
+    {
+      "videoId": "5vG9ma30Vr0",
+      "title": "2022-07-17 How To Create A NEGATIVE Keyword List For Google Ads",
+      "date": "2022-07-17",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "XrVzI1JfcBs",
+      "title": "2022-07-20 How To Promote YouTube Videos With Google Ads  Grow Your Channel FAST",
+      "date": "2022-07-20",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "budget",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "VGdkvoXnQUU",
+      "title": "2026-01-22 Use THIS If Youre Generating Leads From Google Ads",
+      "date": "2026-01-22",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "hWRNf2ASJqY",
+      "title": "2026-01-29 How To Create Google Ads Sitelinks That Actually Work in 2026",
+      "date": "2026-01-29",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "EIAM1OUTMUY",
+      "title": "2026-02-05 How to Create a Negative Keyword List for Google Ads in 2026",
+      "date": "2026-02-05",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "S3hS490AOD4",
+      "title": "undated Watch Out For This Sneaky AI Max Setting Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "xW-SMAjHJLo",
+      "title": "2026-02-19 Most Google Ads Location Targeting is Wrong Heres The Fix",
+      "date": "2026-02-19",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "2_gydJX6RVs",
+      "title": "2026-01-19 The best FREE Google Ads resource advertisers dont use enough",
+      "date": "2026-01-19",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative"
+      ]
+    },
+    {
+      "videoId": "tyrc7ZKla1w",
+      "title": "2026-01-21 The most Overrated Google Ads metric",
+      "date": "2026-01-21",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "JJ28qdmTmPo",
+      "title": "2026-01-26 Are Google Search Ads dead",
+      "date": "2026-01-26",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "heC5JkHLBpQ",
+      "title": "2026-02-02 Running Google Ads on a small budget Watch THIS",
+      "date": "2026-02-02",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "L8GT7x79uJU",
+      "title": "2026-02-09 Running Google Ads on a small budget Watch THIS",
+      "date": "2026-02-09",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "nvEZo_P_p1Q",
+      "title": "undated I found a BETTER WAY to do Google Ads Keywords",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Osil0UbaAU0",
+      "title": "undated Will AI Kill Google ChatGPT vs Bard",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "3g_9oT1CrJE",
+      "title": "2023-05-19 Working Out The SMALLEST Google Ads Budget That Still Gets Results",
+      "date": "2023-05-19",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "2xLsl23legw",
+      "title": "2023-06-29 The BEST Google Ads Campaign Objective",
+      "date": "2023-06-29",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "AiGk5IFOMxo",
+      "title": "2023-06-08 Google Ads NEW Secrets Tips  Strategies",
+      "date": "2023-06-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "nCfYGOJDXx4",
+      "title": "2022-11-17 The EASY TRICK that DOUBLES your Click Through Rate",
+      "date": "2022-11-17",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "rPTY45nalpM",
+      "title": "undated Avoid THIS Google Ads Recommendation",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "LfkAXL16vWg",
+      "title": "2022-12-01 QUICK TIPS for building the PERFECT Landing Page",
+      "date": "2022-12-01",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "lnOuMGdCezc",
+      "title": "2022-12-08 This Google Ads Mistake ALWAYS Catches Out Beginners",
+      "date": "2022-12-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "creative",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "Gjl3zi9HoNg",
+      "title": "2022-12-15 Google Ads Not Converting Do This Instead",
+      "date": "2022-12-15",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "upjvixOGxWA",
+      "title": "2025-06-08 What is Performance Max Google Ads",
+      "date": "2025-06-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "other"
+      ]
+    },
+    {
+      "videoId": "k-ygUIPiaz0",
+      "title": "2025-06-07 Dont be a lazy Google Advertiser",
+      "date": "2025-06-07",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "LO51te7SiLA",
+      "title": "2025-06-09 The Google Ads secret nobody talks about",
+      "date": "2025-06-09",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "Eav_ncKzptc",
+      "title": "2025-06-10 Watch Out for Brand Awareness Google Advertisers",
+      "date": "2025-06-10",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "8bcwbGwYRa4",
+      "title": "2026-02-16 How to start Google Ads in 2026",
+      "date": "2026-02-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "cwTp2tiZjVA",
+      "title": "2025-06-11 What is Demand Gen Google Ads",
+      "date": "2025-06-11",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Zo_5KAtPtag",
+      "title": "2026-03-06 Should you follow Googles ad recommendations",
+      "date": "2026-03-06",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "ryzYQYZ0irE",
+      "title": "2026-03-09 Good vs Bad Google Advertisers",
+      "date": "2026-03-09",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "PaUZSbkvwGc",
+      "title": "2026-03-12 Can you improve your Google Ads without spending more",
+      "date": "2026-03-12",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "-kaXspK4d6E",
+      "title": "2026-03-16 Whats the smallest budget you can run on Google Ads",
+      "date": "2026-03-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "UBu8_wnIEdc",
+      "title": "2025-09-04 Google Ads Optimization Checklist 2026 Edition",
+      "date": "2025-09-04",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "9iDmP7Buj9U",
+      "title": "2025-09-11 The Secret to Lowering Google Ads Costs in 2026",
+      "date": "2025-09-11",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "_WVUEl6NJ4w",
+      "title": "undated Should You ACTUALLY Use AI Max for Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "3UO1VcidoMk",
+      "title": "2025-09-25 10 Google Ads Hacks Id Use If I Had To Start Over Today",
+      "date": "2025-09-25",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "F2_itN2G0QE",
+      "title": "2025-10-02 How to STOP Click Fraud on Google Ads and get better results",
+      "date": "2025-10-02",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Hk1oZrePLxY",
+      "title": "2025-05-26 The biggest lie about Google Ads",
+      "date": "2025-05-26",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget"
+      ]
+    },
+    {
+      "videoId": "NbwJlrKOcNA",
+      "title": "2025-05-27 The Keys To Google Ads Success",
+      "date": "2025-05-27",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "sCb1zizeQoQ",
+      "title": "2025-05-28 What should I sell with Google Ads",
+      "date": "2025-05-28",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "PZen4Z4uDBY",
+      "title": "2025-05-30 How much should I spend on Google Ads",
+      "date": "2025-05-30",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "V8pYUCZ6fx0",
+      "title": "2025-05-31 How to spend 100x more on Google Ads",
+      "date": "2025-05-31",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "YaMO1eqlNxo",
+      "title": "2025-07-21 New to Google Ads Watch out for THIS",
+      "date": "2025-07-21",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "ZWf1mhvxn6k",
+      "title": "2025-07-28 Wondering if Google Ads is worth it for your business",
+      "date": "2025-07-28",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "0RpJOmggp18",
+      "title": "2025-08-04 Dont scale your Google Ads until",
+      "date": "2025-08-04",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "2D9x60eOMFs",
+      "title": "2025-08-11 Free is better than discounts in Google Ads",
+      "date": "2025-08-11",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "wRsr19fD0Xo",
+      "title": "2025-08-18 The easy way to write better Google ad copy",
+      "date": "2025-08-18",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative"
+      ]
+    },
+    {
+      "videoId": "nDxVLz40Fmk",
+      "title": "2025-09-29 Google Ads For Beginners Start Here",
+      "date": "2025-09-29",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "other"
+      ]
+    },
+    {
+      "videoId": "R14btWmUHx0",
+      "title": "2025-10-06 How to use AI to get better Google Ad results",
+      "date": "2025-10-06",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative"
+      ]
+    },
+    {
+      "videoId": "TsXoLsYQ65M",
+      "title": "2025-10-13 Want Cheaper Leads Do THIS in Google Ads",
+      "date": "2025-10-13",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search"
+      ]
+    },
+    {
+      "videoId": "a5cuJDhgv-E",
+      "title": "2025-10-20 Google Ads Made Easy Even If Youre New",
+      "date": "2025-10-20",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "tNs9_f_qazw",
+      "title": "2025-10-27 3 Google Ads Hacks Every Business Should Know",
+      "date": "2025-10-27",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "w_5b2tGUpxg",
+      "title": "2025-11-20 How To CRUSH Google Ads with a Small Budget in 2026",
+      "date": "2025-11-20",
+      "transcriptStatus": "partial (cut off by the fetch limit)",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "cBTMbSHWyks",
+      "title": "undated A NEW Era of Google Search Ads Has Arrived",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "u0r3y1q0fLQ",
+      "title": "2025-12-11 The BEST Google Ads Performance Max Tutorial for 2026",
+      "date": "2025-12-11",
+      "transcriptStatus": "partial (cut off by the fetch limit)",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "S92eNTuxlSg",
+      "title": "2026-01-08 How to Set Up a Google Ads Account in 2026",
+      "date": "2026-01-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "creative",
+        "other"
+      ]
+    },
+    {
+      "videoId": "jA07A1RWkN8",
+      "title": "2026-01-15 The EASIEST Way To Massively Improve Google Ad Results",
+      "date": "2026-01-15",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "2TQcCcKD9Os",
+      "title": "2023-09-25 Cant scale Google ads Try this shorts",
+      "date": "2023-09-25",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "F7fkF7F073o",
+      "title": "2023-10-02 Dont edit Google Ads shorts",
+      "date": "2023-10-02",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "h9mzXmg9-iY",
+      "title": "2025-05-05 Why most people fail at Google Ads",
+      "date": "2025-05-05",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "lR4ORMjYl98",
+      "title": "2025-05-12 Stop over complicating your Google ad campaigns",
+      "date": "2025-05-12",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "other"
+      ]
+    },
+    {
+      "videoId": "wxg0ZPssX40",
+      "title": "2025-05-19 The only Google Ads metric that matters",
+      "date": "2025-05-19",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "OUuJ1Jpkhag",
+      "title": "2025-08-25 Do you want Google to change your ad campaigns",
+      "date": "2025-08-25",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "R2GebvQefmw",
+      "title": "2025-09-01 Have you heard of AI Max",
+      "date": "2025-09-01",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "5TImPZdWeYc",
+      "title": "2025-09-08 1 change that doubles Google Ads conversions",
+      "date": "2025-09-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative"
+      ]
+    },
+    {
+      "videoId": "gd4rOR2ALmQ",
+      "title": "2025-09-15 3 google ad hacks that actually work",
+      "date": "2025-09-15",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "h324i7GbT2A",
+      "title": "2025-09-22 Do broad match keywords ACTUALLY work",
+      "date": "2025-09-22",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "eM48cPX8EeI",
+      "title": "2023-08-21 The most effective Google Ad campaign type shorts",
+      "date": "2023-08-21",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "dUxqiih-XMQ",
+      "title": "2023-08-28 The EASY way to make Google ads work shorts",
+      "date": "2023-08-28",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "_6iz6erQIvo",
+      "title": "2023-09-04 How much should you spend on Google ads shorts",
+      "date": "2023-09-04",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "0SmH5lJGyTk",
+      "title": "2023-09-11 How effective are Google ads shorts",
+      "date": "2023-09-11",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "nroO5MKp_A4",
+      "title": "2023-09-18 Simple Google ads tip that 2x results shorts",
+      "date": "2023-09-18",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "1Tt5xHUSJPk",
+      "title": "2025-11-03 AI Max vs Regular Search Campaigns - The Truth",
+      "date": "2025-11-03",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "search"
+      ]
+    },
+    {
+      "videoId": "5sSCS9CSeO0",
+      "title": "2025-11-17 3 Underrated Google Ad Formats",
+      "date": "2025-11-17",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "292SPp0rwvM",
+      "title": "2025-11-10 Google ads not converting Try this",
+      "date": "2025-11-10",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "OXO1x4NZ1dY",
+      "title": "2025-11-24 Google Ads tip for 2026",
+      "date": "2025-11-24",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "QEKRtjcjGNE",
+      "title": "2025-12-01 How to track your competition on Google Ads for free",
+      "date": "2025-12-01",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "HDgoDXxu-R8",
+      "title": "2026-06-30 The biggest mistake marketers make with Google Ads",
+      "date": "2026-06-30",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "ufP8D4MUo5E",
+      "title": "2026-07-13 Google Ads Metrics TIER LIST",
+      "date": "2026-07-13",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "nZO3YRGhacY",
+      "title": "2026-07-14 20M worth of Google Ad Advice in 60 seconds",
+      "date": "2026-07-14",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "OORf3UROs78",
+      "title": "2026-10-29 5 Google Ad mistakes killing your results",
+      "date": "2026-10-29",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "sk7LTDwu1EU",
+      "title": "2026-11-16 Try THIS targeting for your Google Ads",
+      "date": "2026-11-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "rsHCQkYjzUA",
+      "title": "2026-02-26 ChatGPT Ads Could Affect Google Ads More Than You Think",
+      "date": "2026-02-26",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "rwUCOmzR2M4",
+      "title": "2026-03-05 How To Use Google Ads To Get More Views on YouTube",
+      "date": "2026-03-05",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "w8YEShYY2kg",
+      "title": "undated The Hidden Google Ads Feature Nobody Uses But Should",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "pYKHOU1LW_0",
+      "title": "2026-03-19 Why Most Businesses Lose Money on Google Ads",
+      "date": "2026-03-19",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "PcWcunTE_qo",
+      "title": "2026-03-26 The BEST Google Ads Budget in 2026",
+      "date": "2026-03-26",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "ZM5PkgMKbM8",
+      "title": "2022-07-28 How To Optimize Google Ad Campaigns - Google Ads Tips  Best Practices",
+      "date": "2022-07-28",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "cLdM7M8NmQo",
+      "title": "2022-08-04 Google Ads Callout Extensions - Examples  Best Practices",
+      "date": "2022-08-04",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "creative",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "c2RJdGLVAfQ",
+      "title": "2022-08-11 How To Structure Google Ads Campaigns The RIGHT Way",
+      "date": "2022-08-11",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "doalS2uxXdc",
+      "title": "2022-08-18 You NEED TO KNOW These Google Ads Metrics",
+      "date": "2022-08-18",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "T2eDoOY9sR0",
+      "title": "2025-06-01 How long to assess Google Ad results",
+      "date": "2025-06-01",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "46wFxKlw9Zw",
+      "title": "2022-08-25 This 1 Google Ads Tip Can DOUBLE Your Results",
+      "date": "2022-08-25",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative"
+      ]
+    },
+    {
+      "videoId": "bsgeAkPTUfc",
+      "title": "2025-06-02 Do this simple trick for better results with your Google Ads",
+      "date": "2025-06-02",
+      "transcriptStatus": "full",
+      "topics": [
+        "search"
+      ]
+    },
+    {
+      "videoId": "uhq54gmiuMo",
+      "title": "2025-06-03 The Google Ads factor no one ever talks about",
+      "date": "2025-06-03",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "FA7U-6A4NQY",
+      "title": "2025-06-04 You HAVE To Get THIS Right to Succeed With Google Ads",
+      "date": "2025-06-04",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Myv0rI_fyR8",
+      "title": "2025-06-06 Watch Out for Google Ads CTR",
+      "date": "2025-06-06",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "aoxxHsyFTlY",
+      "title": "2024-10-03 The RIGHT Way To Do Google Ads Targeting For Local Businesses",
+      "date": "2024-10-03",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "8g3IVte6uvE",
+      "title": "undated The BEST Google Ads Campaign Structure",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "aB_TW-xkmPk",
+      "title": "2024-10-10 How To Do Google Ads Keyword Research",
+      "date": "2024-10-10",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "3j55w3FyAaE",
+      "title": "undated How To Optimize Your Website For Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "Xg0SZ4knZ_w",
+      "title": "2024-10-17 How I Generated a 413x ROAS with Google Ads",
+      "date": "2024-10-17",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "eS9jPqC2xY8",
+      "title": "2025-04-17 How To Expand To Google Ads from Meta Ads or other platform",
+      "date": "2025-04-17",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "2BE8aiGzmbU",
+      "title": "2025-04-24 The Keys To Success with Google Ads in 2026",
+      "date": "2025-04-24",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "EXulCRg926Q",
+      "title": "2025-05-01 BIG New Update To Performance Max Google Ads",
+      "date": "2025-05-01",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "U1pa1Pyf5_g",
+      "title": "2025-05-08 ONE Google Ads Tip To Double Your Results",
+      "date": "2025-05-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "5NkfVvJ_3GA",
+      "title": "2025-05-15 Google Ad Costs Are Up Heres the ONLY Solution",
+      "date": "2025-05-15",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "NoNWbKzVBnU",
+      "title": "2025-07-03 The BEST Google Ads Bidding Strategy in 2026",
+      "date": "2025-07-03",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Kmm3XGbYkj8",
+      "title": "2025-06-26 How To HACK Google Ads With a Small Budget",
+      "date": "2025-06-26",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "0aclvubLfFc",
+      "title": "undated AI Max is here HUGE Google Ads Update",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "pS0q4OGeLdc",
+      "title": "2025-07-17 The NEW WAY To Run Google Ads with AI Mode",
+      "date": "2025-07-17",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "t_pLvU9H_Qk",
+      "title": "2025-12-08 3 Google Ad Hacks for Beginners",
+      "date": "2025-12-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "CxlAea109_0",
+      "title": "undated Is Google Ads Keyword Research a Waste of Time Now",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "IwtIytusObU",
+      "title": "2025-12-15 The MOST underrated Google Ad Format",
+      "date": "2025-12-15",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "6L5dt8FHSz0",
+      "title": "2025-12-29 The 2 biggest mistakes experienced Google Advertisers make",
+      "date": "2025-12-29",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative"
+      ]
+    },
+    {
+      "videoId": "tAWpjxWv2S0",
+      "title": "2026-01-05 If Your Google Ads Arent Working Ask These 3 Questions",
+      "date": "2026-01-05",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "other"
+      ]
+    },
+    {
+      "videoId": "EKNf5MwUsA0",
+      "title": "2026-01-12 Are Google Search Ads Dying",
+      "date": "2026-01-12",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "Enzbe0A_9iM",
+      "title": "undated How To Succeed with a NEW Google Ads Account",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "KUwBSVl9l2M",
+      "title": "undated Google Ads Now in Gemini",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "1Gpk704s5XU",
+      "title": "undated Google Ads Not Working Heres Why",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "QbIIAH-S6xU",
+      "title": "2026-05-29 17 Years of Google Ads Advice in 31 Minutes",
+      "date": "2026-05-29",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "jqhCN63n5o0",
+      "title": "2026-06-04 6 Expert Tips To Get More Google Ads Sales",
+      "date": "2026-06-04",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "n1-1IXkXqxs",
+      "title": "2022-10-13 Google Ads Call Extensions - How To Set Up Call Extensions",
+      "date": "2022-10-13",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "QRnDyICvbs8",
+      "title": "2022-10-20 How To Use Google Ads Auction Insights Report",
+      "date": "2022-10-20",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "ipHXqz0ya9I",
+      "title": "undated When To Pause Google Ads Keywords",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "1is-9OqmtTc",
+      "title": "undated Promotion Extensions Google Ads Tutorial",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "creative"
+      ]
+    },
+    {
+      "videoId": "fWp50oOJmVA",
+      "title": "2022-11-10 The PAINFUL Truth About Google Ads Keywords",
+      "date": "2022-11-10",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "search",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "MeggsvN9WT4",
+      "title": "2026-11-17 Capture new customers before they search",
+      "date": "2026-11-17",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "b9KmQc66T5E",
+      "title": "2026-11-20 Make your existing creative work harder",
+      "date": "2026-11-20",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "dCqKVcx7_SY",
+      "title": "2026-11-23 Demand Gen Set Up Demo",
+      "date": "2026-11-23",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "-pYDTAN3vH8",
+      "title": "undated How To Use The Google Keyword Planner Beginners Keyword Tutorial",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "hDMW83VvJEc",
+      "title": "undated How To Link Google Ads to Google Analytics Step-by-Step",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "creative"
+      ]
+    },
+    {
+      "videoId": "sUQi-ErCkTo",
+      "title": "2024-11-28 Please STOP Making This Google Ads Mistake",
+      "date": "2024-11-28",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "RUIf9ss5vlU",
+      "title": "undated How I Grew A Business From 0 To 421k with Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "LmUFgCe3bms",
+      "title": "undated 15 Years of No BS Google Ads Advice in 31 Mins",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Yaniuwsxd60",
+      "title": "undated The Biggest Google Ads Lies Killing Results",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "TPbgaNFtpY8",
+      "title": "2024-12-27 The Best Google Ads Campaign Types",
+      "date": "2024-12-27",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "tbCCXR_qwWQ",
+      "title": "2022-09-01 Google Ads Location Targeting - Expert Tips  Strategies",
+      "date": "2022-09-01",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "budget",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "d-t96YZuYTw",
+      "title": "undated BIG MISTAKES Google Advertisers MUST Stop Making",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "j5wZMwkvao0",
+      "title": "2022-09-15 How To Set Up A PERFORMANCE MAX Google Ads Campaign",
+      "date": "2022-09-15",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "5lMSk-u7tIY",
+      "title": "2022-09-22 Google Ads Structured Snippet Extensions - Examples  Best Practices",
+      "date": "2022-09-22",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "3tPILCmr-ms",
+      "title": "2022-09-29 How To Create Google Ads PRICE Extensions",
+      "date": "2022-09-29",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "wRYz8emkm8M",
+      "title": "2025-10-09 How To Run Ads on Google Maps Step-By-Step Tutorial",
+      "date": "2025-10-09",
+      "transcriptStatus": "none",
+      "topics": []
+    },
+    {
+      "videoId": "Ms5mfsukaBk",
+      "title": "undated The Sneaky Way To Steal Customers With Google Ads",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "other"
+      ]
+    },
+    {
+      "videoId": "GKtKgLx1FaQ",
+      "title": "undated The Complete Playbook To Running Google Ads in 2026",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "_hG4Yofn66M",
+      "title": "undated Gary Vee thinks Google Search is DEAD Advertiser Reacts",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "lIWnroGE0IY",
+      "title": "2025-06-16 Is this Google Ads setting costing you money",
+      "date": "2025-06-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "other"
+      ]
+    },
+    {
+      "videoId": "ABnQ4Dc93sQ",
+      "title": "2025-11-06 The BEST Google Ads Campaign Structure for 2026",
+      "date": "2025-11-06",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "7F9LjTbFIQA",
+      "title": "2025-06-18 How to cope with Google Ads Seasonality",
+      "date": "2025-06-18",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "f57Wx-dA6KQ",
+      "title": "2025-06-23 Want to instantly boost your Google Ads ROAS Do this",
+      "date": "2025-06-23",
+      "transcriptStatus": "full",
+      "topics": [
+        "search"
+      ]
+    },
+    {
+      "videoId": "Y-BEYNAYjNE",
+      "title": "2025-06-30 The lazy way to DOUBLE your conversion rate of your landing page",
+      "date": "2025-06-30",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "ox60yIrrzow",
+      "title": "2025-06-25 My Favourite Google Ad Campaign Type",
+      "date": "2025-06-25",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "5M_qGNTw8ag",
+      "title": "2025-05-22 Google Ads For Ecommerce 9 Keys To Success",
+      "date": "2025-05-22",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "EIZqdG7Yg54",
+      "title": "2025-05-29 The Most Important Google Ads Settings in 2026",
+      "date": "2025-05-29",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "Uoj5CvMZS60",
+      "title": "undated Brutally Honest Google Ads Advice To Give You An Unfair Advantage",
+      "date": null,
+      "transcriptStatus": "partial (cut off by the fetch limit)",
+      "topics": [
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "1gaR0UCtHc4",
+      "title": "2025-06-19 Best Way To Write Google Ads Headlines incl examples",
+      "date": "2025-06-19",
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "creative",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "HiR-dkLNo1I",
+      "title": "2025-06-12 Performance Max Not Working Do THIS",
+      "date": "2025-06-12",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "qqPMMc3onAY",
+      "title": "2025-07-07 The biggest mistake holding back new Google Advertisers",
+      "date": "2025-07-07",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "XB0_AF8fZHk",
+      "title": "2025-07-02 Dont Make THIS Google Ads Mistake",
+      "date": "2025-07-02",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "x0nCOkvHFsc",
+      "title": "2025-07-14 Heres how AI will affect Google Advertising",
+      "date": "2025-07-14",
+      "transcriptStatus": "full",
+      "topics": []
+    },
+    {
+      "videoId": "sYrhXX1Qeek",
+      "title": "2025-07-09 Google Ad Campaign Type EVERY Advertiser Must Try",
+      "date": "2025-07-09",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "qq1fYj_GHks",
+      "title": "2025-07-16 Google Ads for Ecommerce",
+      "date": "2025-07-16",
+      "transcriptStatus": "full",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "lKpaIkKDsmk",
+      "title": "2025-03-13 Best Google Ads Strategy for 2026",
+      "date": "2025-03-13",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "EjJMg-VffKM",
+      "title": "2025-03-20 Google Search Ads just got MORE Powerful",
+      "date": "2025-03-20",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "0W1mR6b3WwM",
+      "title": "undated Should You Listen To Google Ads Recommendations",
+      "date": null,
+      "transcriptStatus": "full",
+      "topics": [
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "2hbLz0cmWnQ",
+      "title": "2025-04-03 How To Improve Google Ads Lead Quality",
+      "date": "2025-04-03",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "local",
+        "search",
+        "creative",
+        "optimization",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "-SYWDPiCDqk",
+      "title": "2025-04-10 Should You Use Optimized Targeting in Google Ads",
+      "date": "2025-04-10",
+      "transcriptStatus": "full",
+      "topics": [
+        "budget",
+        "creative",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "HF5-9l1EVio",
+      "title": "2026-03-23 How To Use The Display Network on Cold Audiences in Google Ads",
+      "date": "2026-03-23",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "W9InNQffvtc",
+      "title": "2026-03-27 Double Google Ads Sales Without Doubling Budget",
+      "date": "2026-03-27",
+      "transcriptStatus": "full",
+      "topics": [
+        "other"
+      ]
+    },
+    {
+      "videoId": "qO-DRyes9to",
+      "title": "2026-04-08 No one uses this Google Ads Feature but they should",
+      "date": "2026-04-08",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking"
+      ]
+    },
+    {
+      "videoId": "drBDc2Bt8Rc",
+      "title": "2026-04-10 How to Fix Your Google Ads Location Targeting",
+      "date": "2026-04-10",
+      "transcriptStatus": "full",
+      "topics": [
+        "local"
+      ]
+    },
+    {
+      "videoId": "Y-w8ZFyS9ww",
+      "title": "2023-07-14 I Found An EASIER Way To Scale Google Ads",
+      "date": "2023-07-14",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "search",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "oKxXuey27l4",
+      "title": "2026-04-14 Google Ads Beginners Are Obsessing Over the Wrong Thing",
+      "date": "2026-04-14",
+      "transcriptStatus": "full",
+      "topics": [
+        "search",
+        "measurement"
+      ]
+    },
+    {
+      "videoId": "Mb8CPxeNUk4",
+      "title": "2023-11-09 Huge Google Ads Change Partnership With X Twitter",
+      "date": "2023-11-09",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "budget",
+        "optimization",
+        "other"
+      ]
+    },
+    {
+      "videoId": "e98ndUDcjmA",
+      "title": "2023-08-17 The AI Tool that Transforms Google Ads Literally",
+      "date": "2023-08-17",
+      "transcriptStatus": "full",
+      "topics": [
+        "creative",
+        "optimization"
+      ]
+    },
+    {
+      "videoId": "qyqkv-TfCBU",
+      "title": "2023-10-19 The Future of Google Ads New Data",
+      "date": "2023-10-19",
+      "transcriptStatus": "full",
+      "topics": [
+        "tracking",
+        "optimization",
+        "measurement",
+        "other"
+      ]
+    },
+    {
+      "videoId": "9bz5BlwOuxY",
+      "title": "2023-10-05 Dont Run Google Ads Until You Know THIS",
+      "date": "2023-10-05",
+      "transcriptStatus": "full",
+      "topics": [
+        "optimization",
+        "measurement"
+      ]
+    }
+  ]
+}

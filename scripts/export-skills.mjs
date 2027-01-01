@@ -16,9 +16,16 @@ async function hasNonEmptyFile(file) {
   }
 }
 
+// Preflight before writing any generated files, including force runs.
+if (!(await hasNonEmptyFile(path.join(root, 'google-ads', 'SKILL.md')))) {
+  throw new Error('Missing authored Google Ads SKILL.md; restore from the approved House revision.');
+}
+
 for (const skill of SKILLS) {
   const dir = path.join(root, skill.id);
   const target = path.join(dir, 'SKILL.md');
+  // Google Ads is an authored ICM recipe; this catalog adapter must never regenerate its canonical router.
+  if (skill.id === 'google-ads') continue;
   await mkdir(dir, { recursive: true });
   if (!force && await hasNonEmptyFile(target)) {
     throw new Error(`Refusing to overwrite non-empty skill file: ${path.relative(process.cwd(), target)}. Re-run with --force to replace generated skill files.`);
@@ -48,4 +55,5 @@ for (const skill of SKILLS) {
   await writeFile(target, body);
 }
 
-console.log(`Exported ${SKILLS.length} Vibe skills to ${root}${force ? ' with --force' : ''}`);
+console.log(`Exported ${SKILLS.length - 1} Vibe skills to ${root}${force ? ' with --force' : ''}; preserved authored Google Ads recipe.`);
+

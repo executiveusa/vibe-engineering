@@ -1,5 +1,6 @@
 import { SKILLS as CORE_SKILLS } from './catalog.mjs';
 import { CONTAGIOUS_SKILLS } from './contagious.mjs';
+import googleAdsStageMap from '../../skills/google-ads/stage-map.json' with { type: 'json' };
 
 const SETUP_VIBE = Object.freeze({
   id: 'setup-vibe',
@@ -133,6 +134,23 @@ const VIBE_SEO = Object.freeze({
   attribution: 'First-party Vibe Engineering workbench; search semantics are linked in the skill.',
 });
 
+const GOOGLE_ADS = Object.freeze({
+  id: 'google-ads',
+  title: 'Google Ads — Ben Heath ICM',
+  summary: 'Route any business to the current draft-only Google Ads ICM stage, with evidence and owner controls.',
+  invocation: 'both',
+  category: 'growth',
+  aliases: ['vibe-ads', 'google-growth', 'publicidad-en-google'],
+  outputs: ['selected Google Ads stage pointer', 'draft-only evidence receipt'],
+  steps: [
+    'Read skills/google-ads/SKILL.md at the approved House revision, then CONTEXT.md and only the stage selected by stage-map.json.',
+    'Keep business facts, account authority, client receipts and reporting in the approved tenant workspace. This adapter accepts only a stage selector, not private data or credentials.',
+    'Load only relevant Ben Heath source material and current official Google documentation as needed. Use the existing W1, W3, W4 and Council/Judge gates; no new authority or dispatch.',
+    'Return a draft or HOLD with evidence and the next decision. Never publish, change bids or budgets, upload identifiers or spend.',
+  ],
+  attribution: 'Ben Heath source library (private authorized transcript access, no transcripts copied); first-party Vibe ICM routing and Google official policy.',
+});
+
 const TOKEN_EFFICIENCY = Object.freeze({
   id: 'token-efficiency',
   title: 'Token Efficiency',
@@ -151,7 +169,7 @@ const TOKEN_EFFICIENCY = Object.freeze({
 
 const ORDERED_CORE_SKILLS = CORE_SKILLS.map((item) => item.id === 'review' ? DOMINANT_REVIEW : item);
 
-export const SKILLS = Object.freeze([SETUP_VIBE, PROJECT_REVIEW, LOOP_ENGINEERING, MASTER_MODE, PROMPT_ARCHITECT, VIBE_SEO, TOKEN_EFFICIENCY, ...ORDERED_CORE_SKILLS, ...CONTAGIOUS_SKILLS]);
+export const SKILLS = Object.freeze([SETUP_VIBE, PROJECT_REVIEW, LOOP_ENGINEERING, MASTER_MODE, PROMPT_ARCHITECT, VIBE_SEO, GOOGLE_ADS, TOKEN_EFFICIENCY, ...ORDERED_CORE_SKILLS, ...CONTAGIOUS_SKILLS]);
 
 const BY_ID = new Map(SKILLS.map((item) => [item.id, item]));
 for (const item of SKILLS) for (const alias of item.aliases ?? []) BY_ID.set(alias, item);
@@ -167,12 +185,24 @@ export function getSkill(id) {
 export function runSkill(id, input = {}) {
   const found = getSkill(id);
   if (!found) return null;
+  let googleStage = null;
+  if (found.id === 'google-ads') {
+    if (!input || Object.getPrototypeOf(input) !== Object.prototype ||
+        Object.keys(input).some((key) => key !== 'stage') ||
+        (input.stage !== undefined && (typeof input.stage !== 'string' || !/^[A-Za-z0-9_]{1,32}$/.test(input.stage)))) {
+      throw new TypeError('Google Ads accepts only an optional stage selector; keep client facts in the authorized project workspace');
+    }
+    const requested = input.stage ?? 'INTENT';
+    googleStage = googleAdsStageMap.stages.find((entry) => entry.id === requested || entry.folder === requested);
+    if (!googleStage) throw new TypeError('Unknown Google Ads ICM stage');
+    input = { stage: googleStage.id };
+  }
   return {
     skill: found,
     input,
     execution: {
       mode: 'agent-procedure',
-      instructions: found.steps,
+      instructions: googleStage ? [...found.steps, 'Current stage: skills/google-ads/stages/' + googleStage.folder + '/CONTEXT.md. Read this stage only.'] : found.steps,
       completionRule: 'Do not claim completion until the requested outcome is satisfied and relevant proof is attached.',
       next: null,
     },

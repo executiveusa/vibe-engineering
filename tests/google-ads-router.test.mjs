@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import {getSkillSource,routeWorkflow,listWorkflows,listSkillSources} from '../src/workflows/skill-router.mjs';
+test('same existing nine workflows, one Google specialist registry entry',()=>{assert.equal(listWorkflows().length,9);assert.equal(listSkillSources().filter(s=>s.id==='google-ads').length,1)});
+test('exact source and aliases find existing Google recipe',()=>{for(const n of ['google-ads','vibe-ads','google-growth','publicidad-en-google']){let x=getSkillSource(n);assert.equal(x.id,'google-ads');assert.equal(x.nextRead,'skills/google-ads/SKILL.md');assert.equal(x.activation,'on-demand')}});
+test('English and Spanish paid-intent route without new workflow',()=>{for(const q of ['Google Ads strategy for a local business','Google Shopping','publicidad en Google','anuncios de Google','paid search','vibe-ads','google-growth','publicidad-en-google']){let x=routeWorkflow({request:q,icmStage:'INTENT'});assert.equal(x.workflow.id,'w1-intake-to-spec');assert.ok(x.availableLocalSkills.some(s=>s.id==='google-ads'));assert.equal(x.readOrder.filter(p=>p.endsWith('WORKFLOW.md')).length,1)}});
+test('unrelated design and proof route unaffected',()=>{assert.equal(routeWorkflow({request:'Fix layout shift',icmStage:'BUILD'}).workflow.id,'w5-web-design');assert.equal(routeWorkflow({request:'Review animations',icmStage:'PROOF'}).workflow.id,'w3-proof-and-review')});
+test('router and exact lookup never read a skill markdown body',()=>{const sync=fs.readFileSync,cb=fs.readFile,async=fsp.readFile;let attempted=[];const watch=(f)=>function(path,...rest){if(typeof path==='string'&&path.endsWith('.md')) attempted.push(path);return f.call(this,path,...rest)};fs.readFileSync=watch(sync);fs.readFile=watch(cb);fsp.readFile=watch(async);try{routeWorkflow({request:'Google Ads',icmStage:'SPEC'});getSkillSource('google-ads');assert.deepEqual(attempted,[])}finally{fs.readFileSync=sync;fs.readFile=cb;fsp.readFile=async}});
+import {getSkill,runSkill} from '../src/skills/index.mjs';
+test('callable exact skill and aliases route same draft-only adapter',()=>{for(const cmd of ['google-ads','vibe-ads','google-growth','publicidad-en-google']){assert.equal(getSkill(cmd).id,'google-ads');const packet=runSkill(cmd,{stage:'PLAN'});assert.equal(packet.execution.next,null);assert.match(packet.execution.instructions.join(' '),/skills\/google-ads\/SKILL\.md/);assert.match(packet.execution.instructions.join(' '),/Never publish/)}});
+test('callable adapter refuses client fields and injected path before echoing',()=>{assert.throws(()=>runSkill('google-ads',{patient:'example'}),/only an optional stage/);assert.throws(()=>runSkill('google-ads',{stage:'../../x'}),/only an optional stage/);assert.throws(()=>runSkill('google-ads',{apiKey:'example'}),/only an optional stage/)});
+
+test('callable defaults to intake, canonical stage pointer and unknown fails',()=>{assert.equal(runSkill('google-ads').input.stage,'INTENT');assert.ok(runSkill('google-ads',{stage:'02_blueprint'}).execution.instructions.at(-1).includes('02_blueprint/CONTEXT.md'));assert.throws(()=>runSkill('google-ads',{stage:'UNKNOWN'}),/Unknown Google Ads ICM stage/)});
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, readdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+test('export --force preserves Google authored router instead of flattening the ICM recipe',()=>{let temp=mkdtempSync(join(tmpdir(),'vibe-gads-export-'));try{const f=join(temp,'skills','google-ads','SKILL.md');mkdirSync(join(temp,'skills','google-ads'),{recursive:true});const body=readFileSync('skills/google-ads/SKILL.md','utf8');writeFileSync(f,body);execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/export-skills.mjs',import.meta.url)),'--force'],{cwd:temp,encoding:'utf8'});assert.equal(readFileSync(f,'utf8'),body)}finally{rmSync(temp,{recursive:true,force:true})}});
+test('missing authored Google router aborts before template writes',()=>{let temp=mkdtempSync(join(tmpdir(),'vibe-gads-missing-'));try{assert.throws(()=>execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/export-skills.mjs',import.meta.url)),'--force'],{cwd:temp,stdio:'pipe'}),/Command failed/);assert.deepEqual(readdirSync(temp),[])}finally{rmSync(temp,{recursive:true,force:true})}});

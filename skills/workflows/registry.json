@@ -28,7 +28,16 @@
         "spec",
         "prd",
         "requirement",
-        "plan"
+        "plan",
+        "google ads",
+        "google adwords",
+        "publicidad en google",
+        "anuncios de google",
+        "google shopping",
+        "paid search",
+        "vibe-ads",
+        "google-growth",
+        "publicidad-en-google"
       ],
       "entry": "skills/workflows/w1-intake-to-spec/WORKFLOW.md",
       "steps": [
@@ -885,11 +894,12 @@
       "id": "google-ads",
       "title": "Google Ads (Ben Heath library)",
       "workflow": "w1-intake-to-spec",
-      "when": "When planning, drafting or auditing Google Ads. Draft only.",
+      "when": "Google Ads or publicidad/anuncios en Google: any-business intake, economics, measurement, draft, proof and optimization. One current stage only; draft-only.",
       "path": "skills/google-ads/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",
-      "activation": "at-step"
+      "activation": "on-demand",
+      "aliases": ["vibe-ads", "google-growth", "publicidad-en-google"]
     },
     {
       "id": "contagious-campaign-director",
@@ -1557,3 +1567,4 @@
     }
   ]
 }
+
