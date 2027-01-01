@@ -1,0 +1,5 @@
+# COUNCIL — independent challenge
+Job: route through existing Council method. Ben Heath source-grounded acquisition lens, commercial discovery/value lens, privacy/policy and reproducibility reviewers; real independent reviewer rather than pretending expert participation. Choose relevant seats only, no additional swarm.
+Inputs: exact candidate, evidence, budget hypotheses, selected sources, explicit risk class.
+Actions: challenge customer fit, source quality, contribution/capacity, account policy, goal tracking, keyword/creative/landing match, opportunity cost, attribution, assumptions, downside and rollback. Reconcile conflicts; newest dated advice is not authority over official current policy. Record exact reviewed revision and actual reviewer identity/model/provider plus findings. If no live Council runner exists, label the advisory analysis; it is not independent review.
+Output: council-review.json with evidence and open findings. Gate: unresolved material findings or missing independent proof -> HOLD. Next JUDGE only under House law.

@@ -1,0 +1,5 @@
+# PLAN — conversion and measurement
+Job: make real customer outcomes measurable without sensitive data.
+Inputs: approved intent/economics, current platform/CRM/merchant/booking capabilities, consent and privacy constraints, available aggregate receipts, channel attribution window.
+Actions: define primary versus diagnostic goals, deduplicate within approved scope, test event with synthetic owned data, reconcile booked/attended/settled cohorts and platform vs business aggregate. Google Ads MCP read-only explicit namespace config and account-bound allowlist; optional source-side merchant/CRM adapter supplies only approved reviewed aggregate. No raw queries, real customer IDs, patient details, person-level tracking or customer lists. Check policy/current Google docs and source-of-truth mapping; don't infer from total sales. Record API access and current status, no credential handling here.
+Output: measurement-plan.json, privacy review, exact event definitions, test receipt checklist and attribution window/denominator. Gate: real goal measurement proof before budget/bid recommendation. Unknown/no connector -> HOLD live, draft test plan only. Next BUILD.
