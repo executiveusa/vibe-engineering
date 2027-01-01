@@ -35,11 +35,14 @@ This file only routes. Rules live in `_shared/`; each stage's job lives in its o
 - [\_shared/gemini.md](_shared/gemini.md): the one home for Nano Banana model ids, the endpoint, the key, limits and cost. Nothing else in this skill names a model id.
 - [\_shared/prompts.md](_shared/prompts.md): prompt patterns for plates, consistent subjects, splits and single-layer variants.
 - [\_shared/truth.md](_shared/truth.md): what generated images may and may not show.
+- [\_shared/walker.md](_shared/walker.md): a filmed subject that moves as you scroll (frame scrub, enter and exit, no 3D).
+- [\_shared/story-scroll.md](_shared/story-scroll.md): an infinite-scroll story where the next chapter loads by itself.
 
 ## Tools
 
 - `scripts/nano-banana.mjs`: generate, edit, decompose, segment, upscale and depth through the Gemini API. Node 18+, no dependencies, key from `$GEMINI_API_KEY`.
 - `scripts/check_layers.py`: proves a layer stack is registered and its cutouts are real alpha. Needs Pillow.
+- `walker/`: walker and story engines, the frame cutter and the browser check. No dependencies in the page.
 - `vendor/scroll-craft/`: ScrollCraft 0.3.1 by Nate Herk (MIT): engine, references, preflight, screenshot harness. Its `UPSTREAM-SKILL.md` is read only where a stage points to it.
 - `vendor/scroll-world/`: Scroll World by cyw (MIT), as kept in executiveusa/pauli-scroll-world: the camera-flight pipeline and scrub engine.
 
