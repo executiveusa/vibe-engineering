@@ -301,3 +301,24 @@ test('closeout distinguishes unverified scope from artifact-only work and execut
   assert.equal(ship.review.closeout.state, 'REVIEW_REQUIRED');
   assert.equal(ship.review.codeReview.status, 'NOT_EXECUTED');
 });
+
+test('local growth audit and comment-to-DM resolve to a single on-demand campaign reference', () => {
+  for (const request of ['local audit', 'local growth audit', 'local-audit', 'comment-to-dm', 'comment to dm']) {
+    const route = routeWorkflow({ request, icmStage: 'INTENT' });
+    assert.equal(route.workflow.id, 'w1-intake-to-spec', request);
+    assert.equal(route.selection, 'task-match', request);
+    const entry = route.availableLocalSkills.find((item) => item.id === 'contagious-campaign-director');
+    assert.equal(entry.load, 'on-demand');
+    assert.ok(!route.readOrder.includes(entry.source));
+    assert.ok(route.readOrder.every((file) => !file.endsWith('team-local-growth.md')));
+  }
+  for (const alias of ['local-audit', 'comment-to-dm']) {
+    const source = getSkillSource(alias);
+    assert.equal(source.id, 'contagious-campaign-director');
+    assert.equal(source.nextRead, 'skills/contagious-campaign-director/SKILL.md');
+    assert.ok(!('body' in source));
+  }
+  const skill = readFileSync('skills/contagious-campaign-director/SKILL.md', 'utf8');
+  assert.match(skill, /references\/team-local-growth\.md/);
+  assert.ok(existsSync('skills/contagious-campaign-director/references/team-local-growth.md'));
+});
