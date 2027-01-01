@@ -32,6 +32,9 @@ test('MCP discovery advertises current stateless protocol and tools', async () =
     'vibe_detect',
     'vibe_compile_icmr',
     'vibe_validate_icmr',
+    'vibe_registry',
+    'vibe_skill_source',
+    'vibe_route_workflow',
   ]);
 });
 

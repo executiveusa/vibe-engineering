@@ -1,10 +1,12 @@
 import { getSkill, listSkills, runSkill } from '../skills/index.mjs';
 import { getIcmBackendMap } from '../../icm/backend/map.mjs';
 import { runIcmWalk } from '../../icm/backend/walk.mjs';
+import { handleRegistryTool } from './registry-bridge.mjs';
 
 const PROTOCOL_VERSION = '2026-07-28';
-const SERVER_INFO = { name: 'vibe-engineering', version: '2.3.0' };
+const SERVER_INFO = { name: 'vibe-engineering', version: '2.4.0' };
 const METHOD_ID = 'method.vibe-engineering-v2';
+const HOUSE_PIN = { type: 'string', pattern: '^[0-9a-fA-F]{40}$' };
 
 function complete(id, result) {
   return {
@@ -41,6 +43,10 @@ function toolCatalog() {
     { name: 'vibe_detect', title: 'Detect ICMR Topology', description: 'Classify arbitrary work before planning.', inputSchema: { type: 'object', properties: WORK_INPUT_PROPERTIES, required: ['description'], additionalProperties: false } },
     { name: 'vibe_compile_icmr', title: 'Compile ICMR', description: 'Compile arbitrary work into the canonical ICM Runtime Representation.', inputSchema: { type: 'object', properties: WORK_INPUT_PROPERTIES, required: ['description'], additionalProperties: false } },
     { name: 'vibe_validate_icmr', title: 'Validate ICMR', description: 'Validate an ICMR object or compiled YAML against Vibe Step 0 invariants.', inputSchema: { type: 'object', properties: { icmr: { oneOf: [{ type: 'object' }, { type: 'string', minLength: 1 }] } }, required: ['icmr'], additionalProperties: false } },
+    { name: 'vibe_registry', title: 'Discover ICM Skill Registry', description: 'List local and external reference metadata, workflow families, source provenance and House pin status. Does not load skill bodies or authorize execution.', inputSchema: { type: 'object', properties: { offset: { type: 'integer', minimum: 0 }, limit: { type: 'integer', minimum: 1, maximum: 50 }, workflowId: { type: 'string' }, houseCommit: HOUSE_PIN }, additionalProperties: false } },
+    { name: 'vibe_skill_source', title: 'Resolve One Pinned Skill Source', description: 'Resolve one skill or reference against the caller-approved House pin. Block stale or unknown pins and retain blocked-source status; no external source is fetched.', inputSchema: { type: 'object', properties: { id: { type: 'string', minLength: 1, maxLength: 80 }, houseCommit: HOUSE_PIN }, required: ['id','houseCommit'], additionalProperties: false } },
+    { name: 'vibe_route_workflow', title: 'Route a Current ICM Stage', description: 'Select one workflow and return a lazy-loading packet at the caller-approved House pin. No code, spend, review, task claim, or deployment occurs.', inputSchema: { type: 'object', properties: { request: { type: 'string', minLength: 1, maxLength: 4000 }, icmStage: { type: 'string', enum: ['INTENT','SPEC','PLAN','BUILD','PROOF','COUNCIL','JUDGE','SHIP','OPERATE'] }, workflowId: { type: 'string' }, houseCommit: HOUSE_PIN }, required: ['request','icmStage','houseCommit'], additionalProperties: false } },
+
   ];
 }
 
@@ -51,7 +57,7 @@ export async function handleMcpRpc(api, request = {}) {
   if (method === 'server/discover') {
     return complete(id, {
       supportedVersions: [PROTOCOL_VERSION], capabilities: { tools: {} },
-      instructions: 'Start with vibe_icm_map or vibe_walk when repository orientation is needed. Before substantial work, read the applicable AGENTS.md and lifecycle references. Follow DEFINE → PLAN → BUILD → VERIFY → REVIEW → SHIP. Start Step 0 with vibe_detect, compile with vibe_compile_icmr, and validate with vibe_validate_icmr before planning or execution. Then use vibe_skills to choose the smallest procedure. Use stop-slop and proof before a done claim. Use ship only after an explicit authorized SHIP decision. No Vibe tool authorizes production release by itself.',
+      instructions: 'Start with vibe_icm_map or vibe_walk when repository orientation is needed. Before substantial work, read the applicable AGENTS.md and lifecycle references. Follow DEFINE → PLAN → BUILD → VERIFY → REVIEW → SHIP. Start Step 0 with vibe_detect, compile with vibe_compile_icmr, and validate with vibe_validate_icmr before planning or execution. Then use vibe_registry for metadata and pin status, vibe_skill_source for one exact source, and vibe_route_workflow for one ICM stage. vibe_skills remains the legacy callable procedure catalog. Use stop-slop and proof before a done claim. Use ship only after an explicit authorized SHIP decision. No Vibe tool authorizes production release by itself.',
       ttlMs: 300000, cacheScope: 'public',
     });
   }
@@ -109,6 +115,8 @@ export async function handleMcpRpc(api, request = {}) {
     const result = api.validateIcmr(args);
     return result.status === 200 ? textResult(id, result.body) : error(id, -32602, 'ICMR validation failed', result.body);
   }
+  const registryResult = handleRegistryTool(api, name, args);
+  if (registryResult) return registryResult.ok ? textResult(id, registryResult.value) : error(id, registryResult.code, registryResult.message, registryResult.data);
   return error(id, -32602, 'Unknown tool', { name });
 }
 
