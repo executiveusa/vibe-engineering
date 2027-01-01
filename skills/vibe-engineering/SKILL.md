@@ -61,7 +61,8 @@ Before material work, load the [mandatory activation spine](references/activatio
 2. Confirm the pinned House version in `.vibe/manifest.json`. If upstream is newer, note it for a reviewed upgrade; keep working on the pinned version.
 3. Read project-local `AGENTS.md`, `ICMR.yaml`, and `CONTEXT.md` when present.
 4. Read only the current ICM stage contract and references that stage names.
-5. If Vibe MCP is available, use `vibe_method` for the canonical method or `vibe_context` for task-scoped context instead of loading every artifact.
+5. For Cascadia work, load the operating map from `docs/architecture/CASCADIA-OPERATING-TOPOLOGY.md` at the pinned House root or the installed `.vibe/CASCADIA-OPERATING-TOPOLOGY.md`; declare role, scope and current task before handoff.
+6. If Vibe MCP is available, use `vibe_method` for the canonical method or `vibe_context` for task-scoped context instead of loading every artifact.
 
 For a read-only search readiness check on a repo or website, use [Vibe SEO](../vibe-seo/SKILL.md).
 

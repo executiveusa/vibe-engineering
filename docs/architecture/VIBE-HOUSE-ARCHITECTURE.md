@@ -18,6 +18,8 @@ Council + Judge     = independent review and release authority
 Git + CI + evidence = durable proof and rollback substrate
 ```
 
+For a portable, concrete example of routing and agent takeover, see [Cascadia operating topology](CASCADIA-OPERATING-TOPOLOGY.md).
+
 ## Canonical lifecycle
 
 Every substantial project maps to this lifecycle:

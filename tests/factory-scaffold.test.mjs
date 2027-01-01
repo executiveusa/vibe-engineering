@@ -49,6 +49,9 @@ test('one-click factory creates and validates an ICM workspace safely', async ()
         await readFile(path.join(repoRoot, 'skills', relative)), relative);
     }
     const manifest = JSON.parse(await readFile(path.join(target, '.vibe/manifest.json'), 'utf8'));
+    assert.equal(manifest.cascadiaTopology, '.vibe/CASCADIA-OPERATING-TOPOLOGY.md');
+    assert.deepEqual(await readFile(path.join(target, manifest.cascadiaTopology)), await readFile(path.join(repoRoot, 'docs/architecture/CASCADIA-OPERATING-TOPOLOGY.md')));
+    assert.match(await readFile(path.join(target, 'AGENTS.md'), 'utf8'), /CASCADIA-OPERATING-TOPOLOGY\.md/);
     assert.equal(manifest.houseSkill, '.vibe/skills/vibe-engineering/SKILL.md');
     assert.equal(manifest.mode, 'greenfield');
     assert.ok(manifest.sourceCommit === null || /^[0-9a-f]{40}$/.test(manifest.sourceCommit));
@@ -59,6 +62,11 @@ test('one-click factory creates and validates an ICM workspace safely', async ()
     assert.equal(result.checks.catalog, true);
     assert.equal(result.status, 'HOLD', 'Absent runtime or ledger must not pass');
     await assert.rejects(access(path.join(target, '.beads')), { code: 'ENOENT' });
+    const topologyPath = path.join(target, manifest.cascadiaTopology);
+    const topologySource = await readFile(topologyPath);
+    await unlink(topologyPath);
+    assert.notEqual(run(doctorScript, [target]).status, 0, 'Missing map must be detected');
+    await writeFile(topologyPath, topologySource);
     const activationPath = path.join(target, '.vibe/skills/vibe-engineering/references/activation-spine.md');
     const activationSource = await readFile(activationPath);
     await unlink(activationPath);
@@ -318,7 +326,7 @@ test('source provenance is captured before generating an unignored in-tree works
   const source = path.join(root, 'source');
   try {
     await mkdir(source);
-    for (const rel of ['factory/icm/template', 'factory/vendor/security-audit-skill', 'skills',
+    for (const rel of ['factory/icm/template', 'factory/vendor/security-audit-skill', 'skills', 'docs/architecture/CASCADIA-OPERATING-TOPOLOGY.md',
       'scripts/factory-doctor.mjs', 'scripts/factory-control.mjs', 'scripts/security-audit-gate.mjs', 'package.json']) {
       await mkdir(path.dirname(path.join(source, rel)), { recursive: true });
       await cp(path.join(repoRoot, rel), path.join(source, rel), { recursive: true });

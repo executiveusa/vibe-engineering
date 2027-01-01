@@ -42,6 +42,7 @@ const REQUIRED_FILES = [
   '.vibe/manifest.json',
   '.vibe/skills/vibe-engineering/SKILL.md',
   '.vibe/skills/vibe-engineering/references/activation-spine.md',
+  '.vibe/CASCADIA-OPERATING-TOPOLOGY.md',
   '.vibe/skills/vibe-engineering/scripts/preflight.mjs',
   '.vibe/skills/INDEX.md',
   '.vibe/skills/workflows/INDEX.md',

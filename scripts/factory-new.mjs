@@ -188,6 +188,7 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
     // Match the portable installer's local skill location. Copy after token
     // substitution so vendored instructions and license bytes stay unchanged.
     await copyDirectory(path.join(sourceRoot, 'skills'), path.join(temporaryTarget, '.vibe', 'skills'));
+    await copyFile(path.join(sourceRoot, 'docs', 'architecture', 'CASCADIA-OPERATING-TOPOLOGY.md'), path.join(temporaryTarget, '.vibe', 'CASCADIA-OPERATING-TOPOLOGY.md'));
     const packageJson = JSON.parse(await readFile(path.join(sourceRoot, 'package.json'), 'utf8'));
     await writeFile(path.join(temporaryTarget, '.vibe', 'manifest.json'), JSON.stringify({
       schemaVersion: 2,
@@ -198,6 +199,7 @@ export async function createWorkspace(options, sourceRoot, hooks = {}) {
       pinStatus: sourceCommit ? 'SOURCE_OBSERVED_APPROVAL_REQUIRED' : 'UNVERIFIED_SOURCE',
       houseStandard: 'shared/VIBE_HOUSE_STANDARD.md',
       houseSkill: '.vibe/skills/vibe-engineering/SKILL.md',
+      cascadiaTopology: '.vibe/CASCADIA-OPERATING-TOPOLOGY.md',
       installedAt: replacements.CREATED_AT,
       mode: options.mode,
       canonicalEntry: ['AGENTS.md', 'ICMR.yaml', 'CONTEXT.md', 'shared/VIBE_HOUSE_STANDARD.md'],

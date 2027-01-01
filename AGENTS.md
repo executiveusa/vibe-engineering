@@ -24,6 +24,7 @@ This file only routes. It holds no rules of its own.
 | Generated-project doctrine | `factory/icm/template/shared/VIBE_HOUSE_STANDARD.md` |
 | Stage contracts for generated projects | `factory/icm/template/stages/NN_name/CONTEXT.md` |
 | Which workflow to load for a task | `skills/workflows/INDEX.md` |
+| Cascadia shared operating roles, cold takeover and receipts | `docs/architecture/CASCADIA-OPERATING-TOPOLOGY.md` |
 | Backend walk and map | `icm/README.md`, `icm/WALK.md` |
 | Software implementation procedure | `docs/governance/ENGINEERING-WORKFLOW.md` |
 | Architecture, design, operations, security boundaries | `ARCHITECTURE.md`, `DESIGN.md`, `RUNBOOK.md`, `SECURITY.md` |
@@ -34,5 +35,7 @@ This file only routes. It holds no rules of its own.
 Load `skills/vibe-engineering/references/activation-spine.md` at the current approved House revision before governed writes. This is the single entry contract for ICM Architect, Beads, Show Me, and skill discovery.
 
 Read `docs/governance/HOUSE-LAW.md` once per task. It governs; this file does not restate it.
+
+For Cascadia work, follow the operating topology and declare role/scope before taking a task; a new agent reads the private overlay only through authorized access.
 
 Load only what the current stage names. Do not load every method document into every task.
