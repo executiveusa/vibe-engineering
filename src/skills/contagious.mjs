@@ -16,7 +16,6 @@ export const CONTAGIOUS_SKILLS = Object.freeze([
     "steps": [
       "Identify one buyer, offer and owned destination.",
       "For a local audit or comment-to-DM draft, open skills/contagious-campaign-director/SKILL.md and its on-demand references/team-local-growth.md; do not install, connect or execute.",
-      "For a local audit or comment-to-DM draft, open skills/contagious-campaign-director/SKILL.md and its on-demand references/team-local-growth.md; do not install, connect or execute.",
       "Audit current conversion before changing anything.",
       "Select one lead STEPPS mechanism.",
       "Rank three reversible experiments for customer value, cost and risk.",

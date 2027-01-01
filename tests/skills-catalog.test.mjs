@@ -68,7 +68,7 @@ test('local-audit and comment-to-DM legacy CLI aliases route to the canonical di
   for (const alias of ['local-audit', 'comment-to-dm']) {
     assert.equal(getSkill(alias).id, 'contagious-campaign-director');
     const packet = runSkill(alias, { business: 'Example' });
-    assert.match(packet.execution.instructions.join(' '), /references\/team-local-growth\.md/);
+    assert.equal(packet.execution.instructions.filter((step) => /references\/team-local-growth\.md/.test(step)).length, 1);
     assert.equal(packet.execution.next, null);
   }
   assert.equal(getSkill('seo').id, 'vibe-seo');
