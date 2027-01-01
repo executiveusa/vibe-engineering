@@ -37,3 +37,7 @@ Original procedure informed by Jonah Berger's STEPPS (Social Currency, Triggers,
 ## Social Drops visual and distribution recipe
 
 For a recurring social campaign, an interactive lead experience, or a monthly client approval package, load [Social Drops reference](references/social-drops/README.md). It reuses the historical Webflow-derived template and the canonical `executiveusa/social-media-template` engine; use the existing video studio and Postiz adapter. Keep client assets isolated and all execution disabled until the applicable exact-artifact gates are satisfied. This is a specialist reference, not another House methodology.
+
+## Local growth and bilingual field audits
+
+For a local-business visibility audit, bilingual offer funnel, or customer-initiated comment-to-DM plan, load the [Team local growth playbook](references/team-local-growth.md). Reuse Vibe SEO for observed technical evidence, the existing campaign and media pathways for draft creative, and the approved client-specific configuration. This reference does not install software, send messages, edit listings, publish, or spend.

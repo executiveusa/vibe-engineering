@@ -28,7 +28,12 @@
         "spec",
         "prd",
         "requirement",
-        "plan"
+        "plan",
+        "local audit",
+        "local growth audit",
+        "local-audit",
+        "comment-to-dm",
+        "comment to dm"
       ],
       "entry": "skills/workflows/w1-intake-to-spec/WORKFLOW.md",
       "steps": [
@@ -895,7 +900,8 @@
       "id": "contagious-campaign-director",
       "title": "Contagious Campaign Director",
       "workflow": "w1-intake-to-spec",
-      "when": "When designing a growth campaign that needs a reason for people to share and a bounded test.",
+      "when": "When designing a growth campaign, evidence-based local audit, bilingual offer funnel, or customer-initiated comment-to-DM draft.",
+      "aliases": ["local-audit", "comment-to-dm"],
       "path": "skills/contagious-campaign-director/SKILL.md",
       "kind": "in-repository",
       "status": "canonical",

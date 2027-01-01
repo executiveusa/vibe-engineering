@@ -12,9 +12,11 @@ export const CONTAGIOUS_SKILLS = Object.freeze([
   {
     "id": "contagious-campaign-director",
     "title": "Contagious Campaign Director",
-    "summary": "Orchestrate ethical marketing experiments for an existing business.",
+    "summary": "Draft ethical growth campaigns, evidence-based local audits and customer-initiated comment-to-DM experiments for an existing business.",
     "steps": [
       "Identify one buyer, offer and owned destination.",
+      "For a local audit or comment-to-DM draft, open skills/contagious-campaign-director/SKILL.md and its on-demand references/team-local-growth.md; do not install, connect or execute.",
+      "For a local audit or comment-to-DM draft, open skills/contagious-campaign-director/SKILL.md and its on-demand references/team-local-growth.md; do not install, connect or execute.",
       "Audit current conversion before changing anything.",
       "Select one lead STEPPS mechanism.",
       "Rank three reversible experiments for customer value, cost and risk.",
@@ -25,7 +27,7 @@ export const CONTAGIOUS_SKILLS = Object.freeze([
     "family": "contagious-guerrilla-growth",
     "handcrafted": true,
     "invocation": "both",
-    "aliases": [],
+    "aliases": ["local-audit", "comment-to-dm"],
     "outputs": [
       "evidence",
       "bounded campaign proposal",
