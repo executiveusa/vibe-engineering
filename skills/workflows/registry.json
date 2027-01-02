@@ -776,6 +776,17 @@
   },
   "localSkills": [
     {
+      "id": "interface",
+      "title": "Interface (what kind of interface should this have)",
+      "aliases": ["interface-skill", "interface skill"],
+      "workflow": "w5-web-design",
+      "when": "Before wireframing any app, site or feature, decide between no interface, a message thread, tap cards, chat, one page or a full screen. Chat first; only what gets the job done.",
+      "path": "skills/interface/SKILL.md",
+      "kind": "in-repository",
+      "status": "optional",
+      "activation": "on-demand"
+    },
+    {
       "id": "token-efficiency",
       "title": "Token efficiency",
       "workflow": "w1-intake-to-spec",
@@ -1408,7 +1419,7 @@
     }
   ],
   "sourceCoverage": {
-    "inRepositorySkills": 76,
+    "inRepositorySkills": 77,
     "externalReferences": 31,
     "workflowFiles": 9,
     "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
