@@ -1,0 +1,6 @@
+# Synthetic turntable prop: 2 s, transparent background, no brand art.
+base = cyl(0.42, 0.06, z0=0) | mat("walnut")
+body = revolve([(0,0.06),(0.22,0.06),(0.26,0.2),(0.2,0.42),(0.23,0.5),(0.2,0.5),(0.18,0.42),(0,0.42)], segs=48) | mat("ceramic", color="#d9552c")
+a = radians(360*frame/48)
+camera((1.7*cos(a), 1.7*sin(a), 1.0), (0,0,0.25), fov=35)
+render(size=(720,720), spp=16, frames=48, fps=24, transparent=true)
